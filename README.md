@@ -88,4 +88,4 @@ Menu Pengeluaran bendahara menulis ke `transactions` dengan `arah='out'` ditamba
 
 ## Laporan mingguan
 
-Menu Laporan mingguan menyimpan salinan tetap ke `laporan_mingguan` lewat `kirim_laporan_mingguan()` (bendahara) dan membuat PDF di browser dengan `public/jspdf-4.2.1.umd.min.js` (jsPDF, lisensi MIT). Periode bawaannya Jumat sampai Kamis. Idarah membacanya dengan peran sekretariat.
+Menu Laporan mingguan menyimpan salinan tetap ke `laporan_mingguan` lewat `kirim_laporan_mingguan()` (bendahara) dan membuat PDF di browser dengan `public/jspdf-4.2.1.umd.min.js` (jsPDF, lisensi MIT). Periode bawaannya Jumat sampai Kamis. Idarah membacanya dengan peran sekretariat. PDF diunggah ke bucket publik `laporan-mingguan` di folder `token` yang acak, jadi siapa pun yang punya tautannya bisa membuka; mencabut tautan menghapus berkas dan mengganti token.
