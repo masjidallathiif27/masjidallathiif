@@ -118,6 +118,7 @@ label[hidden]{display:none}
 .org .box{background:var(--card);border-radius:16px;padding:14px 18px;text-align:center;min-width:160px}
 .org .cab{display:grid;gap:8px;justify-items:center;align-content:start}
 .org .lv .box{max-width:300px}
+.org .daftar{width:100%;margin-top:16px}
 .org .jalur{display:grid;gap:28px;width:100%;align-items:start}
 .org .div{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px;width:100%}
 .org .div .box,.org .unit .box{min-width:0;width:100%;padding:14px 10px;font-size:15px;overflow-wrap:anywhere}
@@ -518,7 +519,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <!-- ORGANISASI -->
 <section class="page band" id="p-organisasi" hidden><div class="wrap">
 <h1>Kepengurusan DKM</h1>
-<p class="mute">Nama personel ditampilkan setelah disetujui pihak terkait. Periode berjalan.</p>
+<p class="mute">Susunan kepengurusan MKM dan DKM Al Lathiif 2023–2026.</p>
 <div class="org" id="org"></div>
 </div></section>
 
@@ -761,13 +762,14 @@ $('#fItk').addEventListener('submit',e=>{e.preventDefault();const f=e.target,g=$
 /* organisasi */
 /* struktur dari fungsi struktur_publik() (diatur di web admin); pejabat null = belum diisi atau belum ada izin tampil */
 function renderOrg(d){const di=p=>d.filter(x=>x.posisi===p),grs='<svg width="2" height="16" aria-hidden="true"><rect width="2" height="16" fill="currentColor" opacity=".3"/></svg>';
- const kotak=x=>`<div class="box"><b>${esc(x.unit).replace(/\//g,'/<wbr>')}</b><div class="small mute" style="white-space:pre-line">${esc(x.pejabat||'Nama menyusul')}</div></div>`;
+ const panjang=x=>(x.pejabat||'').length>250; /* daftar panjang (misalnya jadwal imam) dipindah ke kartu lebar di bawah bagan */
+ const kotak=x=>`<div class="box"><b>${esc(x.unit).replace(/\//g,'/<wbr>')}</b><div class="small mute" style="white-space:pre-line">${esc(panjang(x)?'Daftar lengkap di bawah bagan':x.pejabat||'Nama menyusul')}</div></div>`;
  const cabang=x=>`<div class="cab">${kotak(x)}${di('pelaksana').filter(y=>y.induk===x.unit).map((y,i)=>(i?'':grs)+kotak(y)).join('')}</div>`;
  const ada=new Set(d.filter(x=>x.posisi!=='pelaksana').map(x=>x.unit)),lepas=di('pelaksana').filter(x=>!ada.has(x.induk));
  const baris=(l,c)=>l.length?`<div class="${c}">${l.map(cabang).join('')}</div>`:'';
  const atas=baris(di('majelis'),'lv'),unit=di('unit');
  const utama=[baris(di('pengawas'),'lv'),baris(di('pengurus'),'lv'),baris([...di('divisi'),...lepas],'div')].filter(Boolean).join(grs);
- $('#org').innerHTML=d.length?[atas,`<div class="jalur${unit.length&&utama?' dua':''}">${utama?`<div class="org">${utama}</div>`:''}${unit.length?`<div class="unit"><div class="small mute">Unit langsung di bawah Majelis</div>${unit.map(cabang).join('')}</div>`:''}</div>`].filter(Boolean).join(grs):'<p class="mute">Susunan pengurus menyusul.</p>'}
+ $('#org').innerHTML=d.length?[atas,`<div class="jalur${unit.length&&utama?' dua':''}">${utama?`<div class="org">${utama}</div>`:''}${unit.length?`<div class="unit"><div class="small mute">Unit langsung di bawah Majelis</div>${unit.map(cabang).join('')}</div>`:''}</div>`].filter(Boolean).join(grs)+d.filter(panjang).map(x=>`<div class="card daftar"><h3>${esc(x.unit)}</h3><div class="grid">${x.pejabat.split(/\n\s*\n/).map(b=>`<div class="small" style="white-space:pre-line">${esc(b.trim())}</div>`).join('')}</div></div>`).join(''):'<p class="mute">Susunan pengurus menyusul.</p>'}
 $('#org').innerHTML='<p class="mute">Memuat susunan pengurus...</p>';
 
 /* laporan */
