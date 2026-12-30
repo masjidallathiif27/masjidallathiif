@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Masjid Al Lathiif</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#424245);--blue:#0071e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+h2{margin:28px 0 10px}
+#view>h2:first-child{margin-top:0}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;max-width:100%}
+button{cursor:pointer}
+button.p,nav button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button.s{padding:5px 10px;margin:2px;font-size:13px}
+input:disabled{opacity:.6}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--alt);padding:14px;border-radius:14px;margin-bottom:16px}
+form.ubah{outline:2px solid var(--blue)}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute);flex:1 1 160px}
+label input,label select,label textarea{color:var(--ink);width:100%}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute)}
+.mute{color:var(--mute)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi div{background:var(--alt);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:26px}
+#login{max-width:360px;margin:8vh auto;display:grid}
+#msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:12px 18px;border-radius:12px;max-width:92vw;display:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b>Admin Masjid Al Lathiif</b><span><span id="who"></span> <a href="./" style="color:var(--blue)">Lihat web</a> <button id="out" class="s" hidden>Keluar</button></span></header>
+<main>
+<form id="login">
+  <label>Email<input type="email" id="email" required autocomplete="username"></label>
+  <label>Kata sandi<input type="password" id="pass" required autocomplete="current-password"></label>
+  <button class="p">Masuk</button>
+</form>
+<div id="app" hidden><nav id="tabs"></nav><section id="view"></section></div>
+</main>
+<div id="msg" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://bnxbfnsojlouzxsmckuy.supabase.co','sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr');
+const $=s=>document.querySelector(s);
+const say=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(say.h);say.h=setTimeout(()=>m.style.display='none',5000)};
+/* semua teks dimasukkan sebagai node teks, bukan HTML */
+function el(tag,attrs={},...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k.startsWith('on'))n[k]=v;else if(v!==false&&v!=null)n.setAttribute(k,v===true?'':v)}n.append(...kids.flat().filter(x=>x!=null&&x!==false));return n}
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const PERAN={super:'Super Admin',ketua:'Ketua DKM',sekretariat:'Sekretariat',bendahara:'Bendahara',panitia:'Panitia',konten:'Admin Konten',pengawas:'Pengawas'};
+/* nama harus sama persis dengan ACTS di index.html */
+const ACTS=['AFTER WORK','RE-LIFE','GOOD WAY SATURDAY','TAHSIN KOLOSAL','SABTU SUBUH WARGA','MAJELIS KONSPIRASI','KAJIAN AKHWAT AL LATHIIF','MEETING AKHWAT AL LATHIIF','NGAJI DI AL LATHIIF (NDA)','NDA KIDZ',"JUM'ATAN",'MT AL HIDAYAH','MT FATUN NISA','MT UMMUL KHAIR','MT MUSLIMAT AL LATHIIF','NDA PARA MENTOR'];
+const STATUS={pending:'Menunggu',verified:'Diverifikasi',approved:'Disetujui',rejected:'Ditolak'};
+const BENTUK={utama:'Kajian / acara utama',halaqah:'Halaqah kecil'};
+let me,tab='ringkas',edit=null;
+const boleh=(...p)=>me.peran==='super'||p.includes(me.peran);
+const TABS=[['ringkas','Ringkasan',()=>true],['daftar','Pendaftaran',()=>boleh('sekretariat','panitia')],['konten','Pengumuman & jadwal',()=>boleh('ketua','sekretariat','konten')],['uang','Keuangan ZISWAF',()=>boleh('ketua','bendahara','pengawas')],['ruang','Peminjaman ruangan',()=>boleh('ketua','sekretariat')],['ramadan','Ramadan',()=>true],['qurban','Qurban',()=>true],['dokumen','Dokumen',()=>true],['master','Data masjid',()=>true],['orang','Pengurus',()=>boleh()],['audit','Riwayat',()=>boleh('ketua','pengawas')]];
+
+const GALAT={'23P01':'Jadwal ruangan bentrok dengan yang sudah disetujui','23505':'Data dengan nama atau kode yang sama sudah ada','23503':'Data ini masih dipakai oleh data lain','23502':'Ada isian wajib yang masih kosong','23514':'Isian tidak sesuai ketentuan (cek angka dan tautan)','42501':'Peran Anda tidak berhak melakukan ini'};
+async function q(p){const{data,error}=await p;if(error)throw new Error(GALAT[error.code]||error.message);return data}
+async function semua(table,order,asc=false){return q(db.from(table).select('*').order(order,{ascending:asc}).limit(1000))}
+async function act(fn){try{const r=await fn();if(Array.isArray(r)&&!r.length)throw new Error('Tidak ada data yang berubah (cek hak akses)');edit=null;await render();say('Tersimpan')}catch(e){say('Gagal: '+e.message)}}
+const upd=(t,id,v)=>act(()=>q(db.from(t).update(v).eq('id',id).select()));
+const btn=(text,fn)=>el('button',{class:'s',type:'button',onclick:fn},text);
+const table=(head,rows)=>rows.length?el('div',{class:'scroll'},el('table',{},el('thead',{},el('tr',{},head.map(h=>el('th',{},h)))),el('tbody',{},rows.map(r=>el('tr',{},r.map(c=>el('td',{},c))))))):el('p',{},'Belum ada data.');
+function field(label,name,{options,area,value,...a}={}){const at={name,required:true,...a};
+ if(options)return el('label',{},label,el('select',at,options.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return el('option',{value:v,selected:value!=null&&String(value)===v},t)})));
+ if(area)return el('label',{},label,el('textarea',{rows:3,...at},value??''));
+ return el('label',{},label,el('input',{...at,value}))}
+const form=(fields,label,fn,batal)=>el('form',{class:batal&&'ubah',onsubmit:e=>{e.preventDefault();const b=e.submitter;b.disabled=true;act(()=>fn(Object.fromEntries(new FormData(e.target)))).finally(()=>b.disabled=false)}},fields,el('button',{class:'p'},label),batal&&el('button',{type:'button',onclick:batal},'Batal'));
+function csv(name,rows){if(!rows.length)return say('Belum ada data');const k=Object.keys(rows[0]);const cell=v=>{let s=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+ const a=el('a',{href:URL.createObjectURL(new Blob(['\ufeff'+[k.join(','),...rows.map(r=>k.map(c=>cell(r[c])).join(','))].join('\n')],{type:'text/csv'})),download:name+'.csv'});a.click();URL.revokeObjectURL(a.href)}
+
+/* Tabel sederhana: tambah, ubah, hapus. kolom = [label, nama kolom, opsi].
+   opsi.kunci: tidak bisa diubah setelah dibuat, karena data lain menyimpan namanya sebagai teks. */
+function kelola({judul,t,data,tulis,kolom,info,nama=r=>r.nama}){const bisa=boleh(...tulis),r=bisa&&edit?.t===t?data.find(x=>x.id===edit.id):null;
+ const isi=(c,o,x)=>{const v=x[c];if(v==null||v==='')return'-';if(o.options){const p=o.options.find(z=>Array.isArray(z)&&z[0]===String(v));if(p)return p[1]}
+  return /^https:\/\//.test(v)?el('a',{href:v,target:'_blank',rel:'noopener',style:'color:var(--blue)'},'Buka'):String(v)};
+ return[el('h2',{},judul),info&&el('p',{class:'mute'},info),
+  bisa&&form(kolom.map(([l,c,{kunci,...o}={}])=>field(l,c,{...o,value:r?r[c]:o.value,disabled:!!(r&&kunci)})),r?'Simpan perubahan':'Tambah',v=>{for(const k in v){v[k]=v[k].trim();if(v[k]==='')v[k]=null}
+    return q(r?db.from(t).update(v).eq('id',r.id).select():db.from(t).insert(v).select())},r&&(()=>{edit=null;render()})),
+  data.length?btn('Unduh CSV',()=>csv(t,data)):null,
+  table([...kolom.map(k=>k[0]),...(bisa?['Aksi']:[])],data.map(x=>[...kolom.map(([,c,o={}])=>isi(c,o,x)),...(bisa?[[btn('Ubah',async()=>{edit={t,id:x.id};await render();$('form.ubah')?.scrollIntoView({block:'center'})}),btn('Hapus',()=>confirm('Hapus "'+nama(x)+'"?')&&act(()=>q(db.from(t).delete().eq('id',x.id).select())))]]:[])]))]}
+const ops={required:false},angka={type:'number',min:0,step:'any',required:false};
+
+const VIEW={
+ async ringkas(){const c=[];
+  const hit=async(t,st)=>(await q(db.from(t).select('id').eq('status',st).limit(1000))).length;
+  if(boleh('sekretariat','panitia'))c.push(['Pendaftar menunggu',await hit('registrations','pending')]);
+  if(boleh('ketua','sekretariat'))c.push(['Permintaan ruangan',await hit('bookings','pending')]);
+  if(boleh('ketua','bendahara','pengawas')){const t=await semua('transactions','id');c.push(['Transaksi belum final',t.filter(x=>x.status==='draft'||x.status==='verified').length]);c.push(['Saldo dibukukan (1.000 transaksi terakhir)',rp(t.filter(x=>x.status==='posted').reduce((a,x)=>a+(x.arah==='in'?1:-1)*x.nominal,0))])}
+  return[el('h2',{},'Ringkasan'),c.length?el('div',{class:'kpi'},c.map(x=>el('div',{},el('b',{},String(x[1])),x[0]))):el('p',{},'Pilih menu di atas untuk mulai.')]},
+ async daftar(){const d=await semua('registrations','id');
+  return[el('h2',{},'Pendaftaran jamaah'),btn('Unduh CSV',()=>csv('pendaftaran',d)),table(['Nomor','Nama / WA','Program','Status','Aksi'],d.map(r=>[r.ref,[r.nama,el('br'),r.wa],[r.program,el('br'),[r.tanggal,r.detail.gender,r.detail.catatan,r.detail.bagian?'Ambil bagian daging':''].filter(Boolean).join(' · ')],r.status+(r.checkin_at?' · hadir':''),
+   [r.status!=='confirmed'&&btn('Konfirmasi',()=>upd('registrations',r.id,{status:'confirmed'})),r.status!=='rejected'&&btn('Tolak',()=>upd('registrations',r.id,{status:'rejected'})),r.jenis==='itikaf'&&r.status==='confirmed'&&!r.checkin_at&&btn('Check-in',()=>upd('registrations',r.id,{checkin_at:new Date().toISOString()})),boleh('sekretariat')&&btn('Hapus',()=>confirm('Hapus pendaftaran '+r.ref+'?')&&act(()=>q(db.from('registrations').delete().eq('id',r.id).select())))]]))]},
+ async konten(){const[n,k,p]=await Promise.all([semua('announcements','id'),semua('khatib','tanggal'),q(db.from('activity_publish').select('*'))]);
+  const off=new Set(p.filter(x=>!x.terbit).map(x=>x.nama));
+  return[el('h2',{},'Pengumuman'),
+   form([field('Judul','judul',{maxlength:160}),field('Isi','isi',{area:true,maxlength:3000})],'Terbitkan',v=>q(db.from('announcements').insert({...v,terbit:true}).select())),
+   table(['Tanggal','Judul','Status','Aksi'],n.map(a=>[a.tanggal,[el('b',{},a.judul),el('br'),a.isi],a.terbit?'Terbit':'Disembunyikan',[btn(a.terbit?'Sembunyikan':'Terbitkan',()=>upd('announcements',a.id,{terbit:!a.terbit})),btn('Hapus',()=>confirm('Hapus pengumuman ini?')&&act(()=>q(db.from('announcements').delete().eq('id',a.id).select())))]])),
+   el('h2',{},'Khatib Jumat'),
+   form([field('Tanggal Jumat','tanggal',{type:'date'}),field('Nama khatib','nama',{maxlength:120})],'Simpan',v=>{if(new Date(v.tanggal+'T12:00').getDay()!==5)throw new Error('Tanggal yang dipilih bukan hari Jumat');return q(db.from('khatib').upsert(v).select())}),
+   table(['Tanggal','Khatib','Aksi'],k.map(x=>[x.tanggal,x.nama,btn('Hapus',()=>act(()=>q(db.from('khatib').delete().eq('tanggal',x.tanggal).select())))])),
+   el('h2',{},'Kegiatan yang tampil di web'),
+   table(['Kegiatan','Tampil'],ACTS.map(a=>[a,el('input',{type:'checkbox',checked:!off.has(a),'aria-label':a,onchange:e=>act(()=>q(db.from('activity_publish').upsert({nama:a,terbit:e.target.checked}).select()))})]))]},
+ async uang(){const[d,pos]=await Promise.all([semua('transactions','id'),semua('pos_keuangan','id',true)]);
+  return[el('h2',{},'Keuangan ZISWAF'),
+   el('p',{},'Alur: draft, diverifikasi bendahara, lalu disetujui ketua DKM. Pemverifikasi dan penyetuju harus orang berbeda.'),
+   boleh('bendahara')&&form([field('Tanggal','tanggal',{type:'date'}),field('Arah','arah',{options:[['in','Pemasukan'],['out','Pengeluaran']]}),field('Pos','pos',{options:pos.map(x=>x.nama)}),field('Keterangan','keterangan',{maxlength:300}),field('Nominal (Rp)','nominal',{type:'number',min:1,step:1})],'Simpan draft',v=>q(db.from('transactions').insert({...v,nominal:Number(v.nominal)}).select())),
+   btn('Unduh CSV',()=>csv('transaksi',d)),
+   table(['Nomor','Tanggal','Pos / keterangan','Nominal','Status','Aksi'],d.map(t=>{const open=t.status==='draft'||t.status==='verified';return[t.ref,t.tanggal,[el('b',{},t.pos),el('br'),t.keterangan],(t.arah==='in'?'+ ':'- ')+rp(t.nominal),t.status,
+    [t.status==='draft'&&boleh('bendahara')&&btn('Verifikasi',()=>upd('transactions',t.id,{status:'verified'})),t.status==='verified'&&boleh('ketua')&&btn('Setujui',()=>upd('transactions',t.id,{status:'posted'})),open&&boleh('ketua','bendahara')&&btn('Tolak',()=>confirm('Tolak '+t.ref+'?')&&upd('transactions',t.id,{status:'rejected'}))]]}))]},
+ async ruang(){const[d,rs]=await Promise.all([semua('bookings','tanggal'),semua('ruangan','id',true)]);
+  const muat=r=>r.nama+' ('+[r.bisa_utama&&'utama',r.halaqah&&r.halaqah+' halaqah'].filter(Boolean).join(', ')+')';
+  return[el('h2',{},'Peminjaman ruangan'),
+   el('p',{class:'mute'},'Beberapa halaqah kecil boleh berbagi satu ruangan sampai kapasitasnya penuh. Acara utama memakai seluruh ruangan.'),
+   form([field('Ruang','ruang',{options:rs.map(r=>[r.nama,muat(r)])}),field('Bentuk','bentuk',{options:Object.entries(BENTUK)}),field('Tanggal','tanggal',{type:'date'}),field('Mulai','mulai',{type:'time'}),field('Selesai','selesai',{type:'time'}),field('Keperluan','keterangan',{maxlength:300})],'Ajukan',v=>{if(v.selesai<=v.mulai)throw new Error('Jam selesai harus setelah jam mulai');
+    const r=rs.find(x=>x.nama===v.ruang);if(v.bentuk==='utama'&&!r.bisa_utama)throw new Error('Ruangan ini hanya untuk halaqah kecil');if(v.bentuk==='halaqah'&&!r.halaqah)throw new Error('Ruangan ini tidak dipakai untuk halaqah kecil');
+    return q(db.from('bookings').insert(v).select())}),
+   table(['Tanggal','Jam','Ruang','Keperluan','Status','Aksi'],d.map(b=>[b.tanggal,b.mulai.slice(0,5)+'-'+b.selesai.slice(0,5),[b.ruang,el('br'),el('span',{class:'mute'},BENTUK[b.bentuk])],b.keterangan,STATUS[b.status],[b.status!=='approved'&&btn('Setujui',()=>upd('bookings',b.id,{status:'approved'})),b.status!=='rejected'&&btn(b.status==='approved'?'Batalkan':'Tolak',()=>upd('bookings',b.id,{status:'rejected'}))]]))]},
+ async ramadan(){const[p,j]=await Promise.all([semua('ramadan_program','id',true),semua('ramadan_jadwal','tanggal',true)]),tulis=['ketua','panitia'];
+  return[...kelola({judul:'Jadwal Ramadan',t:'ramadan_jadwal',data:j,tulis,info:'Satu baris per tanggal dan program: imam dan penceramah tarawih, menu dan porsi iftar atau sahur, pengisi kajian.',nama:x=>x.program+(x.tanggal?' '+x.tanggal:''),
+    kolom:[['Program','program',{options:p.map(x=>x.nama)}],['Tanggal','tanggal',{type:'date',required:false}],['Imam','imam',ops],['Penceramah / pengisi','pengisi',ops],['Menu','menu',ops],['Vendor','vendor',ops],['Porsi','porsi',{...angka,step:1}],['Catatan','catatan',ops]]}),
+   ...kelola({judul:'Program Ramadan',t:'ramadan_program',data:p,tulis,kolom:[['Nama','nama'],['Keterangan','keterangan',ops]]})]},
+ async qurban(){const[h,d,o,i]=await Promise.all([semua('qurban_hewan','kode',true),semua('qurban_distribusi','id'),semua('qurban_panitia','id',true),semua('info_program','id',true)]),tulis=['panitia','sekretariat'];
+  return[...kelola({judul:'Hewan qurban',t:'qurban_hewan',data:h,tulis,info:'Berat dalam kilogram.',nama:x=>x.kode,
+    kolom:[['Kode','kode'],['Tipe','tipe',{placeholder:'Sapi / domba'}],['Bobot','bobot',angka],['Kelompok','kelompok',ops],['Atas nama','atas_nama',ops],['Jam sembelih','jam_sembelih',ops],['LO mudohy','lo_mudohy',ops],['Daging murni','daging_murni',angka],['Tulang','tulang',angka],['Jeroan','jeroan',angka],['Kepala','kepala',angka],['Kaki','kaki',angka],['Ekor','ekor',angka],['Catatan','catatan',ops]]}),
+   ...kelola({judul:'Distribusi daging',t:'qurban_distribusi',data:d,tulis,nama:x=>x.penerima,
+    kolom:[['Kategori','kategori',{options:['Lembaga/Yayasan/Panti/Komunitas/Ponpes','Mudohy','Ustadz, Guru TKA/TPA, DKM, Warga','Mustahiq (kupon)','Panitia dan Volunteer']}],['Penerima','penerima'],['Jumlah','jumlah',ops],['Nomor kupon','nomor_kupon',ops],['Tautan surat','surat_tautan',{type:'url',pattern:'https://.*',placeholder:'https://',required:false}],['Status','status',{options:Object.entries(STATUS)}],['Catatan','catatan',ops]]}),
+   ...kelola({judul:'Panitia qurban',t:'qurban_panitia',data:o,tulis,nama:x=>x.peran,kolom:[['Peran','peran'],['Nama','nama',ops]]}),
+   ...kelola({judul:'Catatan program',t:'info_program',data:i,tulis:['ketua','panitia','sekretariat'],nama:x=>x.judul,kolom:[['Judul','judul'],['Isi','isi']]})]},
+ async dokumen(){const[j,d]=await Promise.all([semua('jenis_dokumen','id',true),semua('dokumen','tanggal')]);
+  return[...kelola({judul:'Arsip dokumen',t:'dokumen',data:d,tulis:['ketua','sekretariat'],info:'Simpan berkasnya di Google Drive DKM, lalu tempel tautannya di sini.',nama:x=>x.judul,
+    kolom:[['Jenis','jenis',{options:j.map(x=>[x.nama,x.kategori+': '+x.nama])}],['Judul','judul'],['Tanggal','tanggal',{type:'date'}],['Tautan','tautan',{type:'url',pattern:'https://.*',placeholder:'https://',required:false}],['Catatan','catatan',ops]]}),
+   ...kelola({judul:'Jenis dokumen',t:'jenis_dokumen',data:j,tulis:['sekretariat'],kolom:[['Kategori','kategori',{options:['Arsip dan surat','Keputusan','Rapat','Laporan']}],['Nama','nama'],['Keterangan','keterangan',ops]]})]},
+ async master(){const[k,r,p,s]=await Promise.all(['kegiatan','ruangan','pos_keuangan','struktur'].map(t=>semua(t,'id',true)));
+  return[...kelola({judul:'Kegiatan',t:'kegiatan',data:k,tulis:['ketua','sekretariat','konten'],info:'Daftar internal. Yang tampil di web diatur di menu Pengumuman & jadwal.',kolom:[['Nama','nama'],['Jenis','jenis',{options:[['rutin','Rutin DKM'],['kolaborasi','Kolaborasi']]}],['Catatan','catatan',ops]]}),
+   ...kelola({judul:'Ruangan',t:'ruangan',data:r,tulis:['ketua','sekretariat'],kolom:[['Nama','nama',{kunci:true}],['Kapasitas halaqah','halaqah',{type:'number',min:0,step:1,value:0}],['Bisa acara utama','bisa_utama',{options:[['true','Ya'],['false','Tidak']]}],['Catatan','catatan',ops]]}),
+   ...kelola({judul:'Pos keuangan',t:'pos_keuangan',data:p,tulis:['bendahara'],info:'Nama pos tidak bisa diubah karena dipakai transaksi dan form donasi.',kolom:[['Nama','nama',{kunci:true,maxlength:80}]]}),
+   ...kelola({judul:'Struktur organisasi',t:'struktur',data:s,tulis:['ketua','sekretariat'],nama:x=>x.unit,kolom:[['Unit','unit'],['Induk','induk',ops],['Pejabat','pejabat',ops]]})]},
+ async orang(){const d=await semua('admins','nama',true);
+  return[el('h2',{},'Pengurus'),el('p',{},'Buat dulu akunnya di Supabase (Authentication, Users, Add user), lalu beri peran di sini.'),
+   form([field('Email akun','email',{type:'email'}),field('Nama','nama'),field('Peran','peran',{options:Object.entries(PERAN)})],'Simpan',v=>q(db.rpc('tambah_pengurus',{p_email:v.email,p_nama:v.nama,p_peran:v.peran}))),
+   table(['Nama','Peran','Aksi'],d.map(a=>[a.nama,PERAN[a.peran],a.user_id!==me.user_id&&btn('Cabut akses',()=>confirm('Cabut akses '+a.nama+'?')&&act(()=>q(db.from('admins').delete().eq('user_id',a.user_id).select())))]))]},
+ async audit(){const[d,a]=await Promise.all([q(db.from('audit').select('*').order('id',{ascending:false}).limit(200)),q(db.from('admins').select('*'))]);
+  const nama=Object.fromEntries(a.map(x=>[x.user_id,x.nama]));
+  return[el('h2',{},'Riwayat perubahan (200 terakhir)'),table(['Waktu','Oleh','Aksi','Data'],d.map(x=>[new Date(x.waktu).toLocaleString('id-ID'),x.user_id?nama[x.user_id]||'Akun lain':'Form publik / sistem',x.aksi+' '+x.tabel,['ref','judul','nama','kode','penerima','unit','peran','program','keterangan'].map(k=>x.data?.[k]).find(Boolean)||'']))]}
+};
+let seq=0;
+async function render(){const n=++seq,v=$('#view');
+ $('#tabs').replaceChildren(...TABS.filter(t=>t[2]()).map(([k,name])=>el('button',{type:'button','aria-pressed':String(k===tab),onclick:()=>{tab=k;edit=null;render()}},name)));
+ try{const nodes=await VIEW[tab]();if(n===seq)v.replaceChildren(...nodes.filter(Boolean))}catch(e){if(n===seq)v.replaceChildren(el('p',{},'Gagal memuat: '+e.message))}}
+function keluarTampilan(){me=null;tab='ringkas';edit=null;seq++;$('#app').hidden=true;$('#view').replaceChildren();$('#login').hidden=false;$('#out').hidden=true;$('#who').textContent=''}
+async function masuk(){const{data:{session}}=await db.auth.getSession();if(!session)return keluarTampilan();
+ const{data,error}=await db.from('admins').select('*').eq('user_id',session.user.id).maybeSingle();
+ if(error||!data){await db.auth.signOut();keluarTampilan();return say(error?'Gagal: '+error.message:'Akun ini belum terdaftar sebagai pengurus')}
+ me=data;$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;$('#who').textContent=me.nama+' · '+PERAN[me.peran];render()}
+$('#login').addEventListener('submit',async e=>{e.preventDefault();const{error}=await db.auth.signInWithPassword({email:$('#email').value,password:$('#pass').value});if(error)return say('Gagal masuk: email atau kata sandi salah');$('#pass').value='';masuk()});
+$('#out').addEventListener('click',async()=>{await db.auth.signOut();keluarTampilan()});
+masuk();
+</script>
+</body>
+</html>

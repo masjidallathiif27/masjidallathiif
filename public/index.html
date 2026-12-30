@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masjid Al Lathiif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm product-launch page: each service of the mosque presented like a product tile
+   IDEA apple.com/id landing: thin glass nav, stacked full-width tiles, centred headline, two pill links, object on plain ground
+   PICTURE the mosque drawn as a clean object on soft grey; a lantern still-life on black for Ramadan
+   COLOUR white and #f5f5f7 grounds, near-black ink #1d1d1f, link blue #0071e3, emerald #0b6b50 and lantern gold only inside the drawings
+   TYPE Inter 600 headlines with tight tracking, Inter text
+   LAYOUT laptop: one hero tile full width, a dark tile, then a 2-up tile grid; phone: tiles stack, text above the drawing */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#161617);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--link:light-dark(#0066cc,#2997ff);--blue:#0071e3;--em:light-dark(#0b6b50,#30c48d);--gold:#e3a21a;--card:light-dark(#f5f5f7,#1d1d1f);--line:light-dark(#d2d2d7,#424245);--ok:light-dark(#1d8348,#30d158);--bad:light-dark(#d70015,#ff6961);--warn:light-dark(#b25000,#ffb340)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-weight:600;line-height:1.07;letter-spacing:-.025em;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:21px;letter-spacing:-.015em}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1024px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.tint{background:var(--alt)}
+.deep{background:#000;color:#f5f5f7}
+.deep a{color:#2997ff}
+.deep a.btn:not(.ghost){color:#fff}
+.deep .mute{color:#a1a1a6}
+.mute{color:var(--mute)}
+.small{font-size:14px;letter-spacing:-.005em}
+.nw{white-space:nowrap}
+.top{position:sticky;top:0;z-index:20;background:light-dark(rgba(250,250,252,.8),rgba(22,22,23,.8));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:0 max(4vw,16px);min-height:48px;flex-wrap:wrap;max-width:1060px}
+.logo{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;font-size:15px;margin-right:auto}
+.logo:hover{text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:0 2px;align-items:center}
+.nav a{color:var(--ink);opacity:.8;padding:12px 9px;font-size:13px}
+.nav a:hover,.nav a[aria-current=page]{opacity:1;text-decoration:none}
+.nav a[aria-current=page]{font-weight:600}
+.nav a.cta{opacity:1;background:var(--blue);color:#fff;border-radius:99px;padding:5px 13px;margin-left:6px}
+.menu{display:none;background:none;border:0;color:var(--ink);min-height:44px;padding:0 8px;font:500 15px Inter,sans-serif}
+@media(max-width:900px){.menu{display:block}.nav{display:none;width:100%;padding-bottom:12px}.nav.open{display:grid}.nav a,.ddb{font-size:24px;font-weight:600;padding:8px 0;opacity:1}.ddp{position:static;box-shadow:none;background:none;padding:0 0 6px 14px;backdrop-filter:none}.ddp a{font-size:19px !important;padding:8px 0 !important}.nav a.cta{justify-self:start;font-size:17px;margin:8px 0 0;padding:10px 20px}}
+.proto{background:var(--alt);color:var(--mute);font-size:13px;text-align:center;padding:10px 16px}
+.tile{text-align:center;padding:clamp(44px,6vw,64px) 16px 0;overflow:hidden}
+.tile h2{font-size:clamp(34px,5vw,56px);margin-bottom:6px}
+.tile .sub{font-size:clamp(19px,2.2vw,28px);font-weight:400;letter-spacing:-.015em;margin:0 auto 18px;max-width:30ch;line-height:1.2}
+.tile .links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.tile svg{display:block;margin:0 auto;width:min(100%,980px);height:auto}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.tiles .tile{border-radius:0;min-height:520px;display:flex;flex-direction:column;align-items:center}
+.tiles .tile h2{font-size:clamp(30px,3.6vw,40px)}
+.tiles .tile .sub{font-size:clamp(17px,1.8vw,21px)}
+.tiles .tile>.art{margin-top:auto;width:100%;display:grid;place-items:center;padding-bottom:28px}
+@media(max-width:734px){.tiles{grid-template-columns:minmax(0,1fr);padding:12px 0}.tiles .tile{min-height:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid transparent;background:var(--blue);color:#fff;font:400 17px Inter,sans-serif;letter-spacing:-.01em;cursor:pointer;text-decoration:none}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.gold{background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--blue);color:var(--link)}
+.deep .btn.ghost{border-color:#2997ff;color:#2997ff}
+.btn.sm{min-height:34px;padding:0 14px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 60%,transparent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:18px;padding:22px}
+.deep .card{background:#1d1d1f}
+.tint .card{background:var(--bg)}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:0;color:var(--warn);white-space:nowrap}
+.tag.gold{color:var(--warn)}
+.tag.blue{color:var(--link)}
+.tag.bad{color:var(--bad)}
+.tag.ok{color:var(--ok)}
+.tag:not(.gold):not(.blue):not(.bad):not(.ok){color:var(--em)}
+.frieze{display:none}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sched .t{font-size:24px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.sched .d{font-size:14px;color:var(--mute)}
+.sched b{font-size:17px;font-weight:600}
+@media(max-width:600px){.sched li{grid-template-columns:4.8em minmax(0,1fr)}.sched li>.tag{grid-column:2;justify-self:start}.sched .t{font-size:20px}}
+.day{font-weight:600;margin:26px 0 2px;color:var(--mute);font-size:14px}
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:6px;font-weight:500;font-size:14px;color:var(--mute)}
+input,select,textarea{font:17px/1.35 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;font-weight:400}
+.chk input{width:22px;min-height:22px;margin-top:2px;flex:none}
+.note{background:var(--alt);padding:14px 16px;border-radius:14px;font-size:14px;color:var(--mute)}
+.tint .note{background:var(--bg)}
+.result{background:#000;color:#f5f5f7;border-radius:22px;padding:28px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap;background:linear-gradient(90deg,#f5d27a,#e3a21a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-bottom:22px;background:var(--alt);padding:4px;border-radius:99px}
+.tabs button{min-height:40px;padding:0 16px;border-radius:99px;border:0;background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}
+.kpi{background:var(--card);border-radius:18px;padding:18px}
+.kpi b{display:block;font-size:32px;font-weight:600;letter-spacing:-.02em}
+.org{display:grid;gap:14px;justify-items:center}
+.org .lv{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.org .box{background:var(--card);border-radius:16px;padding:14px 18px;text-align:center;min-width:160px}
+.adm{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px}
+.side{display:grid;gap:2px;align-content:start}
+.side button{text-align:left;min-height:42px;padding:0 14px;border-radius:12px;border:0;background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.side button[aria-pressed=true]{background:var(--alt);font-weight:600}
+.side button:disabled{opacity:.3;cursor:not-allowed}
+@media(max-width:760px){.adm{grid-template-columns:minmax(0,1fr)}.side{display:flex;flex-wrap:wrap}.side button{flex:1 1 40%}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(29,29,31,.92);color:#f5f5f7;backdrop-filter:blur(12px);padding:14px 20px;border-radius:16px;max-width:min(92vw,520px);z-index:50;font-size:15px;display:none}
+details summary{cursor:pointer}
+.foot{background:var(--alt);color:var(--mute);font-size:12px;line-height:1.5}
+.foot b{color:var(--ink);font-size:12px;display:block;margin-bottom:8px}
+.foot a{color:var(--mute);display:block;padding:3px 0}
+.foot a:hover{color:var(--ink)}
+.foot .legal{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.regf{max-width:none;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:8px}
+@media(max-width:760px){.regf{grid-template-columns:minmax(0,1fr)}}
+.fcol{display:grid;gap:14px}
+.cal{margin-top:14px;background:var(--card);border-radius:24px;padding:clamp(14px,2.4vw,24px)}
+.calhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.calhd b{font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:-.02em}
+.calhd span{display:flex;gap:8px}
+.calhd button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font:500 22px/1 Inter,sans-serif;cursor:pointer}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.8vw,8px)}
+.calg .wd{text-align:center;font-size:12px;color:var(--mute);font-weight:600;padding-bottom:6px}
+.calg button{aspect-ratio:1;min-height:40px;border:0;border-radius:clamp(10px,1.4vw,16px);background:transparent;color:var(--ink);font:600 clamp(15px,2vw,21px)/1 Inter,sans-serif;position:relative;padding:0;display:grid;place-content:center;gap:3px}
+.calg button small{font-size:11px;font-weight:500;opacity:.9}
+.calg button.on{background:#ff3b30;color:#fff;cursor:pointer}
+.calg button.on:hover{filter:brightness(1.1)}
+.calg button.on.past{opacity:.4;cursor:not-allowed}
+.calg button.sel{box-shadow:0 0 0 3px var(--card),0 0 0 6px #ff3b30}
+.calg button.today::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.calg button:not(.on){color:var(--mute);font-weight:500}
+@media(max-width:520px){.calg button small{display:none}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#ff3b30;vertical-align:-1px}
+.pick{background:var(--card);border-radius:16px;padding:14px 16px;font-size:15px}
+.pick b{display:block;font-size:20px;color:#ff3b30;font-weight:600;letter-spacing:-.015em}
+input[type=checkbox]{accent-color:var(--blue)}
+.chips a{background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:500}
+.chips a:hover{text-decoration:none;background:var(--blue);color:#fff}
+.logo img{display:block;height:30px;width:auto}
+.ddb{display:flex;align-items:center;gap:5px;background:none;border:0;color:var(--ink);opacity:.8;padding:12px 9px;font:400 13px Inter,sans-serif;cursor:pointer;min-height:44px}
+.ddb:hover,.ddb[aria-current=page]{opacity:1}
+.ddb[aria-current=page]{font-weight:600}
+.dd{position:relative}
+.ddp{display:none;position:absolute;top:100%;left:-8px;min-width:210px;padding:10px;border-radius:18px;background:light-dark(rgba(250,250,252,.96),rgba(29,29,31,.96));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 40px rgba(0,0,0,.16);z-index:30}
+.ddp a{display:block;padding:10px 12px !important;border-radius:10px;font-size:15px !important;opacity:1 !important;font-weight:500}
+.ddp a:hover{background:var(--alt)}
+@media(min-width:901px){.dd:hover .ddp,.dd:focus-within .ddp,.dd.open .ddp{display:block}}
+.dd.open .ddp{display:block}
+.misi{list-style:none;counter-reset:m;padding:0;margin:16px 0;display:grid;gap:0}
+.misi li{counter-increment:m;display:grid;grid-template-columns:2.4em minmax(0,1fr);column-gap:12px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.misi li::before{content:counter(m);grid-row:span 2;font-size:28px;font-weight:600;color:var(--em);line-height:1}
+.misi li b{color:var(--ink);font-size:19px;font-weight:600;display:block;margin-bottom:2px}
+.svc{display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.svc:hover{text-decoration:none;background:color-mix(in srgb,var(--alt) 70%,var(--line))}
+.svc .go{color:var(--link);margin-top:auto;font-size:15px}
+.post{display:flex;flex-direction:column;gap:10px;color:var(--ink);padding:0;overflow:hidden}
+.post:hover{text-decoration:none}
+.post .pic{aspect-ratio:4/3;display:grid;place-items:center;padding:22px;color:#fff;font-weight:600;font-size:21px;line-height:1.15;letter-spacing:-.02em;text-align:center}
+.post .meta{padding:0 18px 18px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.ddb{font-size:24px;font-weight:600;padding:8px 0;opacity:1;pointer-events:none}.ddb svg{display:none}.ddp{display:block;position:static;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 0 6px 14px}.ddp a{font-size:19px !important;padding:8px 0 !important}}
+:root[data-theme=dark] .logoimg{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logoimg{filter:invert(1)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lk-top{background:var(--alt);padding:20px max(4vw,16px) 22px}
+.lk-top .wrap{max-width:1180px}
+.lk-search{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 14px;max-width:none;margin-bottom:16px;color:var(--mute)}
+.lk-search input{border:0;background:transparent;padding:12px 0;min-height:48px}
+.lk-search input:focus-visible{outline:none}
+.lk-search:focus-within{outline:3px solid color-mix(in srgb,var(--blue) 50%,transparent)}
+.lk-ban{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+.lk-ban::-webkit-scrollbar{display:none}
+.lk-ban>a{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.poster{position:relative;width:100%;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,3vw,36px);background-color:var(--c)}
+.poster::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2796%27%20height%3D%2796%27%20viewBox%3D%270%200%2096%2096%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M48%2014l10%2024%2024%2010-24%2010-10%2024-10-24-24-10%2024-10z%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2730%27%20width%3D%2736%27%20height%3D%2736%27%20transform%3D%27rotate%2845%2048%2048%29%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2730%27%20width%3D%2736%27%20height%3D%2736%27/%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2748%27%20r%3D%277%27/%3E%3C/g%3E%3C/svg%3E") center/96px 96px,linear-gradient(160deg,rgba(255,255,255,.18),transparent 45%,rgba(0,0,0,.38));-webkit-mask-image:linear-gradient(105deg,transparent 18%,#000 70%);mask-image:linear-gradient(105deg,transparent 18%,#000 70%)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent 55%)}
+.poster>*{position:relative;z-index:1}
+.poster .pk{font-size:13px;font-weight:600;opacity:.9}
+.poster .pt{font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+.lk-ban .poster{aspect-ratio:2.6/1;min-height:200px;border-radius:18px}
+.lk-ban .pt{font-size:clamp(26px,4.4vw,52px);max-width:16ch}
+.lk-ban .pd{font-size:clamp(14px,1.6vw,18px);margin-top:6px}
+.lk-ban a:hover{text-decoration:none}
+.lk-dots{display:flex;gap:6px}
+.lk-dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .2s}
+.lk-dots i.on{width:22px;background:var(--blue)}
+.lk-arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.lk-cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.lk-cats button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px;padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+.lk-cats button i{width:34px;height:34px;border-radius:50%;background:var(--c)}
+.lk-cats button[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg));color:var(--link);font-weight:600}
+.lk-sel{width:auto;min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px}
+.lk-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+#agHome .band .wrap{max-width:1180px}
+@media(max-width:600px){.lk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ev .poster{padding:10px}.ev .pt{font-size:15px}.ev .pk{font-size:11px}.ev .bd{padding:10px}.ev .nm{font-size:14px}.ev .dt{font-size:12px}.ev .og{padding:8px 10px;font-size:12px;gap:6px}.av{width:22px;height:22px;font-size:10px}.lk-cats button{min-width:72px}}
+.ev{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);transition:box-shadow .2s,transform .2s}
+.ev:hover{text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.12);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.ev{transition:none}.ev:hover{transform:none}}
+.ev .poster{aspect-ratio:16/9;padding:14px 16px}
+.ev .pt{font-size:20px}
+.ev .bd{padding:14px 16px;display:grid;gap:4px;flex:1}
+.ev .nm{font-weight:600;font-size:16px;line-height:1.3}
+.ev .dt{font-size:14px;color:var(--mute)}
+.ev .pr{font-weight:700;font-size:15px;margin-top:4px}
+.ev .og{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 16px;font-size:13px;color:var(--mute)}
+.av{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;background:var(--c)}
+.lk-det{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,36px);align-items:start;margin-top:20px}
+@media(max-width:860px){.lk-det{grid-template-columns:minmax(0,1fr)}}
+.lk-det .poster{aspect-ratio:2.4/1;border-radius:18px;min-height:180px}
+.lk-det .pt{font-size:clamp(28px,4.6vw,52px)}
+.tix{position:sticky;top:64px;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px;background:var(--bg)}
+.tix .meta{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;align-items:start}
+.tix .meta svg{margin-top:2px;color:var(--mute)}
+.tix .price{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.dtabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:24px 0 16px}
+.dtabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;font:600 16px Inter,sans-serif;color:var(--mute);cursor:pointer}
+.dtabs button[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+.crumb{font-size:14px;color:var(--mute)}
+.sketch{margin:4px auto 0;width:min(100%,1180px);border-radius:28px 28px 0 0;overflow:hidden;position:relative;aspect-ratio:21/9;background:#e9e9ec}
+.sketch img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;filter:contrast(1.05)}
+.sketch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--alt) 0,transparent 16%),radial-gradient(ellipse at 50% 120%,transparent 55%,rgba(0,0,0,.18));pointer-events:none}
+@media(max-width:734px){.sketch{aspect-ratio:4/3;border-radius:20px 20px 0 0;width:calc(100% - 24px)}}
+:root[data-theme=dark] .sketch img{filter:contrast(1.05) brightness(.86)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sketch img{filter:contrast(1.05) brightness(.86)}}
+.mcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:20px}
+@media(max-width:860px){.mcols{grid-template-columns:minmax(0,1fr)}}
+.mh{font-size:15px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:4px}
+.mlist{display:grid;margin-bottom:12px}
+.mi{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);align-items:start}
+.mi:hover{text-decoration:none}
+.mi:hover b{color:var(--link)}
+.mi b{font-size:15px;font-weight:600;line-height:1.3;display:block;color:var(--ink)}
+.mi span{font-size:13px;color:var(--mute)}
+.mi .th{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:600;text-align:center;padding:6px;line-height:1.15;background:var(--c)}
+.mi .yt{aspect-ratio:16/10;border-radius:10px;background:#1d1d1f;display:grid;place-items:center;position:relative;overflow:hidden}
+.mi .yt::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ff3b30 0,#7a0f0a 100%);opacity:.85}
+.mi .yt svg{position:relative}
+.art{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.art:hover{text-decoration:none}
+.art:hover b{color:var(--link)}
+.art b{font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.art p{margin:0;font-size:14px;color:var(--mute)}
+.art span{font-size:12px;color:var(--mute)}
+.vgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.vc{display:grid;gap:8px;color:var(--ink)}
+.vc:hover{text-decoration:none}
+.vc .yt{aspect-ratio:16/9;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff;background:linear-gradient(135deg,#2c2c2e,#000)}
+.vc .yt::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,59,48,.55),transparent 55%)}
+.vc .yt>*{position:relative}
+.vc .yt b{font-size:clamp(18px,2vw,22px);line-height:1.1;letter-spacing:-.02em;max-width:85%}
+.vc .yt i{align-self:flex-end;width:44px;height:30px;border-radius:9px;background:#ff0000;display:grid;place-items:center}
+.vc .sp{font-weight:600;font-size:15px}
+.vc .mt{font-size:13px;color:var(--mute)}
+.page[hidden]{display:none}
+.lantern{transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.lantern{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#beranda" aria-label="Masjid Al Lathiif, beranda"><img class="logoimg" src="logo.png" alt="Al Lathiif" width="121" height="30"></a>
+<button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav">
+<div class="dd" id="dd"><button type="button" class="ddb" id="ddBtn" aria-expanded="false" aria-controls="ddp" data-g="profil">Profile<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+<div class="ddp" id="ddp"><a href="#sejarah">Sejarah</a><a href="#visi">Visi</a><a href="#misi">Misi</a><a href="#kepengurusan">Kepengurusan</a><a href="#bidang">Bidang</a></div></div>
+<a href="#kegiatan" data-g="kegiatan">Kegiatan</a><a href="#layanan" data-g="layanan">Layanan</a><a href="#ramadhan" data-g="ramadhan">Ramadhan</a><a href="#qurban" data-g="qurban">Qurban</a><a href="#media" data-g="media">Media</a><a class="cta" href="#donasi" data-g="donasi">Donasi</a>
+</nav></div></header>
+
+<main>
+<!-- BERANDA -->
+<section class="page" id="p-beranda">
+<div class="tile tint">
+<h1 style="margin:0 0 10px"><img class="logoimg" src="logo.png" alt="Masjid Al Lathiif" style="width:min(80vw,440px);height:auto"></h1>
+<p class="sub">Kajian, ngaji, dan pelayanan jamaah. Semuanya di satu tempat.</p>
+<div class="links"><a class="btn" href="#kegiatan">Lihat kegiatan</a><a class="btn ghost" href="#donasi">Salurkan ZISWAF</a></div>
+<figure class="sketch"><img src="img/sketsa.webp" width="1448" height="1086" alt="Sketsa pensil suasana malam di pelataran Masjid Al Lathiif: jamaah berkerumun di bawah tenda dan papan nama Al Lathiif"></figure>
+</div><div class="band" id="umum" hidden><div class="wrap"><h2>Pengumuman</h2><div class="grid" id="umumList"></div></div></div>
+
+<div class="tile deep">
+<h2>Ramadan 1448 H</h2>
+<p class="sub" style="color:#a1a1a6">Tarawih 30 malam, iftar, Tasmi Idol, hingga itikaf 10 malam terakhir.</p>
+<div class="links"><a class="btn" href="#ramadan">Lihat program</a><a class="btn ghost" href="#itikaf">Reservasi itikaf</a></div>
+<svg viewBox="0 0 980 340" role="img" aria-label="Tiga lentera Ramadan menyala dengan bulan sabit">
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f0a920"/></linearGradient>
+<linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#f5d27a"/><stop offset=".5" stop-color="#c98a12"/><stop offset="1" stop-color="#6b4605"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#f0a920" stop-opacity=".45"/><stop offset="1" stop-color="#f0a920" stop-opacity="0"/></radialGradient>
+<g id="lamp"><line x1="0" y1="-400" x2="0" y2="0" stroke="#6b4605" stroke-width="2"/><circle cx="0" cy="110" r="130" fill="url(#glow)"/><path d="M-30 0h60l10 26h-80z" fill="url(#brass)"/><path d="M-40 26h80l-8 120h-64z" fill="url(#glass)"/><path d="M-20 26v120M0 26v120M20 26v120" stroke="#c98a12" stroke-width="3" opacity=".7"/><path d="M-36 146h72l-18 26h-36z" fill="url(#brass)"/><circle cx="0" cy="180" r="6" fill="#c98a12"/></g>
+</defs>
+<path d="M770 40a52 52 0 1 0 40 90a42 42 0 1 1-40-90z" fill="#f5d27a"/>
+<g transform="translate(300 40)"><g class="lantern"><use href="#lamp"/></g></g>
+<g transform="translate(490 110) scale(1.15)"><g class="lantern" style="animation-delay:-1.6s"><use href="#lamp"/></g></g>
+<g transform="translate(680 60) scale(.9)"><g class="lantern" style="animation-delay:-3.2s"><use href="#lamp"/></g></g>
+</svg>
+</div>
+
+<div class="tiles">
+<div class="tile tint"><h2>Kalkulator zakat</h2><p class="sub">Fitrah, maal, perdagangan, dan fidyah, dihitung dengan parameter yang sudah disahkan.</p><div class="links"><a class="btn" href="#kalkulator">Hitung sekarang</a></div>
+<div class="art"><div class="result" style="width:min(100%,380px);text-align:left"><div class="small" style="color:#a1a1a6">Zakat fitrah, 4 jiwa</div><div class="big" id="homeCalc" style="font-size:clamp(36px,4.2vw,52px)">Rp 180.000</div></div></div></div>
+<div class="tile tint"><h2>Kegiatan pekan ini</h2><p class="sub">Kajian, NDA, majelis taklim, dan Jum'atan.</p><div class="links"><a class="btn" href="#kegiatan">Semua kegiatan</a></div>
+<div class="art" style="text-align:left;padding-inline:max(4vw,20px)"><ul class="sched" id="homeAgenda" style="width:min(100%,420px)"></ul></div></div>
+<div class="tile tint"><h2>Program kolaborasi</h2><p class="sub">Tumbuh bersama 12 komunitas dakwah, dari SF Mengaji sampai Soul Sister.</p><div class="links"><a class="btn" href="#program">Jelajahi program</a><a class="btn ghost" href="#daftar" data-prog="SF MENGAJI">Daftar</a></div>
+<div class="art"><div id="homeChips" class="chips" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px;padding:0 16px"></div></div></div>
+<div class="tile deep"><h2>Donasi dan ZISWAF</h2><p class="sub" style="color:#a1a1a6">Setiap rupiah tercatat di pos dananya, diverifikasi bendahara.</p><div class="links"><a class="btn" href="#donasi">Donasi</a><a class="btn ghost" href="#laporan">Lihat laporan</a></div>
+<div class="art"><div id="camps" style="width:min(100%,380px);text-align:left;padding:0 16px"></div></div></div>
+</div>
+
+<div class="band"><div class="wrap" style="max-width:1180px">
+<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Media</h2><a href="#media">Semua media ›</a></div>
+<div class="mcols">
+<div><h3 class="mh">Artikel</h3><div class="mlist" id="hmArt"></div></div>
+<div><h3 class="mh">Instagram terbaru</h3><div class="mlist" id="hmIg"></div><a class="small" href="https://www.instagram.com/masjidallathiif/">Buka Instagram ›</a></div>
+<div><h3 class="mh">YouTube terbaru</h3><div class="mlist" id="hmYt"></div><a class="small" href="https://www.youtube.com/@masjidallathiif">Buka kanal YouTube ›</a></div>
+</div>
+</div></div>
+</section>
+<!-- PROFIL -->
+<section class="page" id="p-profil" hidden>
+<div class="tile tint" style="padding-bottom:clamp(40px,5vw,64px)"><img class="logoimg" src="logo.png" alt="Al Lathiif" style="width:min(78vw,420px);height:auto"><p class="sub" style="margin-top:22px">Diambil dari Asmaul Husna, Al-Lathiif: Yang Maha Lembut.</p>
+<div class="links" style="margin:0"><a class="btn ghost sm" href="#sejarah">Sejarah</a><a class="btn ghost sm" href="#visi">Visi</a><a class="btn ghost sm" href="#misi">Misi</a><a class="btn ghost sm" href="#kepengurusan">Kepengurusan</a><a class="btn ghost sm" href="#bidang">Bidang</a></div></div>
+<div class="band" id="s-sejarah"><div class="wrap two">
+<div><h2>Sejarah</h2>
+<p>Masjid Al Lathiif tumbuh sebagai masjid warga yang dikelola DKM bersama majelis RW 04, RW 05, dan RW 06. Dari shalat berjamaah dan majelis taklim ibu-ibu, masjid berkembang menjadi rumah kajian pemuda seperti After Work, Re-Life, dan Good Way Saturday, serta ngaji pekanan NDA untuk dewasa dan anak.</p>
+<p>Kini Al Lathiif berkolaborasi dengan belasan komunitas dakwah dan menyapa jamaah lewat Instagram yang diikuti sekitar 156 ribu orang.</p>
+<p class="note">Naskah sejarah lengkap (tahun berdiri, para perintis, dan tonggak penting) menunggu dari DKM.</p></div>
+<div class="card"><h3>Fasilitas</h3><p class="small">Ruang shalat utama, ruang kajian dan meeting yang dipakai lewat ploting ruangan, area itikaf saat Ramadhan, dan ruang ngaji anak.</p><p class="small mute" style="margin:0">Daftar ruang dan kapasitas menunggu data sekretariat.</p></div>
+</div></div>
+<div class="band deep" id="s-visi"><div class="wrap" style="text-align:center">
+<h2>Visi</h2>
+<p class="sub" style="font-size:clamp(22px,3vw,34px);line-height:1.2;margin:0 auto 14px;max-width:26ch">Masjid yang lembut merangkul jamaah dari anak hingga lansia, menjadi pusat ilmu, ibadah, dan pelayanan warga.</p>
+<p class="small mute" style="margin:0 auto">Draf usulan, menunggu pengesahan DKM.</p></div></div>
+<div class="band" id="s-misi"><div class="wrap"><h2>Misi</h2>
+<ol class="misi">
+<li><b>Memakmurkan ibadah dan ilmu</b>Kajian rutin, ngaji, dan tahsin yang terjadwal dan terbuka untuk warga.</li>
+<li><b>Membina generasi muda</b>Ruang belajar yang dekat dengan keseharian pemuda dan anak-anak.</li>
+<li><b>Bergandeng dengan komunitas</b>Kolaborasi dengan komunitas dan lembaga dakwah.</li>
+<li><b>Mengelola dana dengan amanah</b>Setiap dana tercatat per pos, diverifikasi, dan dilaporkan.</li>
+<li><b>Melayani jamaah dan warga</b>Ramadhan, qurban, dan program sosial yang tertata dan tepat sasaran.</li>
+</ol><p class="small mute">Draf usulan, menunggu pengesahan DKM.</p></div></div>
+<div class="band tint" id="s-bidang"><div class="wrap"><h2>Bidang</h2><p class="mute">Bidang kerja DKM dan kegiatan yang dikelolanya.</p><div class="grid" id="bidang"></div></div></div>
+</section>
+
+<!-- LAYANAN -->
+<section class="page band" id="p-layanan" hidden><div class="wrap">
+<h1>Layanan</h1><p class="mute">Semua layanan untuk jamaah, di satu tempat.</p>
+<div class="grid" id="layanan" style="margin-top:20px"></div>
+</div></section>
+
+<!-- QURBAN -->
+<section class="page" id="p-qurban" hidden>
+<div class="tile tint" style="padding-bottom:0"><h1>Qurban 1448 H</h1><p class="sub">Idul Adha diperkirakan jatuh pada 16 Mei 2027, menunggu ketetapan pemerintah.</p>
+<div class="links"><a class="btn" href="#qform">Daftar shohibul qurban</a><a class="btn ghost" href="#daftar">Cek status</a></div>
+<svg viewBox="0 0 900 260" role="img" aria-label="Ilustrasi sapi dan kambing qurban" style="width:min(100%,820px)">
+<defs><linearGradient id="cow" x1="0" x2="1"><stop offset="0" stop-color="#8a5a3b"/><stop offset="1" stop-color="#5b3a25"/></linearGradient><linearGradient id="goat" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6d6db"/></linearGradient></defs>
+<ellipse cx="450" cy="252" rx="380" ry="10" fill="#000" opacity=".1"/>
+<g><rect x="170" y="200" width="22" height="50" rx="6" fill="#5b3a25"/><rect x="215" y="205" width="22" height="45" rx="6" fill="#4a2f1e"/><rect x="330" y="200" width="22" height="50" rx="6" fill="#5b3a25"/><rect x="375" y="205" width="22" height="45" rx="6" fill="#4a2f1e"/>
+<rect x="150" y="110" width="270" height="110" rx="50" fill="url(#cow)"/><path d="M230 120c30 10 50 40 40 80-20-10-50-30-40-80z" fill="#f5f5f7" opacity=".9"/>
+<path d="M410 120q50-30 80 0l10 50q-10 25-45 25t-50-30z" fill="url(#cow)"/><ellipse cx="480" cy="178" rx="22" ry="15" fill="#e8b4a0"/><circle cx="448" cy="135" r="5" fill="#1d1d1f"/>
+<path d="M420 100q-10-25 10-30M480 98q15-22 0-32" stroke="#f5f5f7" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M150 130q-30 10-25 60" stroke="#5b3a25" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(560 60)"><rect x="40" y="130" width="14" height="58" rx="5" fill="#a1a1a6"/><rect x="66" y="134" width="14" height="54" rx="5" fill="#8e8e93"/><rect x="140" y="130" width="14" height="58" rx="5" fill="#a1a1a6"/><rect x="166" y="134" width="14" height="54" rx="5" fill="#8e8e93"/>
+<rect x="28" y="70" width="170" height="80" rx="38" fill="url(#goat)"/><path d="M190 80q30-30 60-10l6 40q-8 20-36 18t-40-28z" fill="url(#goat)"/><circle cx="225" cy="88" r="4" fill="#1d1d1f"/><path d="M215 62q-5-30 20-34" stroke="#8e8e93" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M240 128q4 20-4 30" stroke="#d6d6db" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+</svg></div>
+<div class="band"><div class="wrap">
+<h2>Pilihan hewan</h2><div class="grid" id="qOpts" style="margin-top:12px"></div>
+<p class="small mute" style="margin-top:12px">Harga contoh, menunggu ketetapan panitia qurban.</p>
+<div class="two" style="margin-top:36px">
+<div><h2>Kelompok sapi patungan</h2><p class="mute small">Satu sapi untuk tujuh shohibul qurban. Kelompok baru dibuka saat kelompok sebelumnya penuh.</p><div id="qGroups"></div>
+<h2 style="margin-top:32px">Alur</h2><ol class="misi" style="margin-top:8px">
+<li><b>Daftar dan bayar</b>Paling lambat 7 hari sebelum Idul Adha.</li>
+<li><b>Hewan diterima panitia</b>Pemeriksaan kesehatan dan umur hewan.</li>
+<li><b>Penyembelihan</b>10 Dzulhijjah ba'da shalat Id, boleh disaksikan shohibul qurban.</li>
+<li><b>Distribusi</b>Daging dibagikan ke warga RW 04, 05, 06 dan mustahik di hari yang sama.</li></ol></div>
+<div id="qform"><h2>Daftar shohibul qurban</h2><form id="fQ">
+<label for="qJenis">Jenis<select id="qJenis"></select></label>
+<label for="qNama">Atas nama (yang berqurban)<input id="qNama" required></label>
+<label for="qWa">Nomor WhatsApp<input id="qWa" inputmode="tel" required></label>
+<label class="chk"><input type="checkbox" id="qBagian"> Saya ingin menerima bagian daging (sepertiga).</label>
+<label class="chk"><input type="checkbox" id="qOk" required> Saya memahami rekening pembayaran diumumkan panitia setelah disahkan.</label>
+<button class="btn">Daftar</button></form><div id="qOut" style="margin-top:14px"></div></div>
+</div></div></div>
+</section>
+
+<!-- MEDIA -->
+<section class="page" id="p-media" hidden>
+<div class="tile deep" style="padding-bottom:clamp(40px,5vw,64px)"><h1>Media</h1><p class="sub" style="color:#a1a1a6">Kajian, pengingat, dan kabar Al Lathiif, setiap hari.</p>
+<div class="links" style="margin:0"><a class="btn" href="https://www.instagram.com/masjidallathiif/">Instagram @masjidallathiif</a><a class="btn ghost" href="https://www.youtube.com/@masjidallathiif">YouTube</a><a class="btn ghost" href="https://www.whatsapp.com/channel/0029VbC6KIc6mYPFVl5Odq0d">WhatsApp Channel</a></div>
+<div class="kpis" style="max-width:780px;margin:28px auto 0;text-align:left"><div class="kpi" style="background:#1d1d1f"><b>156 rb</b><span class="small" style="color:#a1a1a6">pengikut Instagram</span></div><div class="kpi" style="background:#1d1d1f"><b>12</b><span class="small" style="color:#a1a1a6">unggahan Instagram sepekan</span></div><div class="kpi" style="background:#1d1d1f"><b>8</b><span class="small" style="color:#a1a1a6">video YouTube sebulan</span></div></div></div>
+<div class="band"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Video YouTube terbaru</h2><a href="https://www.youtube.com/@masjidallathiif">Kanal YouTube ›</a></div><p class="small mute">Dari kanal YouTube Masjid Al Lathiif, 27 Oktober sampai 17 November 2026.</p><div class="vgrid" id="vids" style="margin-top:16px"></div></div></div>
+<div class="band tint"><div class="wrap"><h2>Artikel</h2><div id="arts" style="max-width:760px"></div></div></div>
+<div class="band"><div class="wrap"><h2>Unggahan Instagram terbaru</h2><p class="small mute">Diambil dari Instagram @masjidallathiif, 30 November sampai 5 Desember 2026. Ketuk untuk membuka unggahan.</p><div class="grid" id="posts" style="margin-top:16px"></div></div></div>
+</section>
+
+<!-- AGENDA -->
+<section class="page" id="p-agenda" hidden>
+<div id="agHome">
+<div class="lk-top"><div class="wrap">
+<form class="lk-search" id="agSearchF" role="search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="agQ" type="search" placeholder="Cari kajian, ngaji, atau komunitas" aria-label="Cari kegiatan"></form>
+<div class="lk-ban" id="agBan" tabindex="0" aria-label="Kegiatan pilihan"></div>
+<div class="row" style="justify-content:space-between;margin-top:10px"><div class="lk-dots" id="agDots"></div><span class="row"><button type="button" class="lk-arrow" id="banPrev" aria-label="Sebelumnya">‹</button><button type="button" class="lk-arrow" id="banNext" aria-label="Berikutnya">›</button></span></div>
+</div></div>
+<div class="band" style="padding-top:28px"><div class="wrap">
+<div class="lk-cats" id="agCats"></div>
+<div class="row" style="justify-content:space-between;margin:22px 0 14px"><h2 style="margin:0" id="agTitle">Kegiatan terdekat</h2>
+<div class="row"><label for="agWhen" class="sr">Waktu</label><select id="agWhen" class="lk-sel"><option value="60">Semua waktu</option><option value="1">Hari ini</option><option value="2">Sampai besok</option><option value="7">Pekan ini</option><option value="30">Bulan ini</option></select>
+<label for="agSort" class="sr">Urutkan</label><select id="agSort" class="lk-sel"><option value="d">Terdekat</option><option value="a">Nama A–Z</option></select></div></div>
+<div class="lk-grid" id="agGrid"></div>
+<p class="small mute" style="margin-top:18px">Jam kegiatan dan jadwal kolaborasi adalah contoh sampai disahkan DKM. Zona waktu WIB.</p>
+<h2 style="margin-top:40px">Khatib Jumat</h2><div class="lk-grid" id="khatib"></div>
+</div></div>
+</div>
+<div id="agDetail" hidden></div>
+</section>
+
+<!-- PROGRAM -->
+<section class="page band" id="p-program" hidden><div class="wrap">
+<h1>Program dan kolaborasi</h1>
+<h2 style="margin-top:20px">Kegiatan rutin DKM</h2><div class="grid" id="progDkm"></div>
+<h2 style="margin-top:36px">Kolaborasi rutin</h2><p class="mute">Program bersama komunitas dan lembaga mitra.</p><div class="grid" id="progCollab"></div>
+</div></section>
+
+<!-- RAMADAN -->
+<section class="page" id="p-ramadan" hidden>
+<div class="band deep"><div class="wrap two">
+<div><h1>Ramadan 1448 H</h1><p>Perkiraan 1 Ramadan jatuh sekitar 8 Februari 2027, menunggu sidang isbat. Program di bawah dibuka bertahap oleh panitia.</p>
+<div class="row"><a class="btn gold" href="#itikaf">Reservasi itikaf</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#daftar">Daftar program</a></div></div>
+<div class="kpis" id="ramKpi"></div></div></div>
+<div class="band"><div class="wrap">
+<h2>Program Ramadan</h2><div class="grid" id="ramProg"></div>
+<h2 style="margin-top:36px">Jadwal tarawih 30 malam</h2><p class="mute small">Imam dan penceramah adalah contoh susunan panitia.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Malam</th><th>Tanggal</th><th>Imam</th><th>Penceramah</th></tr></thead><tbody id="tarawih"></tbody></table></div>
+<h2 style="margin-top:36px">Iftar dan sahur</h2><p class="mute small">Ringkasan porsi per hari. Ajakan dukungan makanan bisa lewat halaman donasi.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tanggal</th><th>Layanan</th><th>Menu</th><th class="n">Porsi target</th><th class="n">Dukungan masuk</th></tr></thead><tbody id="meals"></tbody></table></div>
+</div></div></section>
+
+<!-- DONASI -->
+<section class="page band" id="p-donasi" hidden><div class="wrap two">
+<div><h1>Donasi dan ZISWAF</h1><p>Pilih kategori agar dana tercatat di pos yang tepat. Setelah transfer, isi konfirmasi; bendahara memverifikasi lalu mengabari Anda.</p>
+<form id="fDon">
+<label for="donCat">Kategori<select id="donCat"></select></label>
+<label for="donAmt">Nominal (Rp)<input id="donAmt" inputmode="numeric" required placeholder="100000"></label>
+<label for="donName">Nama (boleh "Hamba Allah")<input id="donName" required></label>
+<label for="donWa">Nomor WhatsApp untuk konfirmasi<input id="donWa" inputmode="tel" required></label>
+<p class="small mute">Unggah bukti belum tersedia. Kirim bukti transfer ke bendahara lewat WhatsApp.</p>
+<label class="chk"><input type="checkbox" id="donOk" required> Saya setuju data ini dipakai untuk verifikasi donasi.</label>
+<button class="btn">Kirim konfirmasi</button></form></div>
+<div><div class="card"><h3>Rekening penerima</h3><p class="small">Nomor rekening dan payment gateway belum ditetapkan (keputusan D-06). Jangan transfer berdasarkan halaman prototipe ini.</p></div>
+<div class="card" style="margin-top:16px"><h3>Kampanye aktif</h3><div id="camps2"></div></div></div>
+</div></section>
+
+<!-- KALKULATOR -->
+<section class="page band" id="p-kalkulator" hidden><div class="wrap">
+<h1>Kalkulator zakat dan fidyah</h1>
+<div class="tabs" id="calcTabs"></div>
+<div class="two"><form id="fCalc" onsubmit="return false"></form>
+<div class="result" aria-live="polite"><div class="small" id="cLabel" style="color:#cfe3db"></div><div class="big" id="cOut">Rp 0</div><p class="small" id="cWork" style="color:#e9f4ef;margin-top:12px"></p><p class="small" id="cVer" style="color:#a9c9bd;margin:0"></p></div></div>
+<p class="note" style="margin-top:20px">Hasil adalah estimasi. Nilai, satuan, dan rumus resmi ditetapkan otoritas yang ditunjuk DKM (keputusan D-07); parameter di sini contoh dan dapat diubah di menu Admin.</p>
+</div></section>
+
+<!-- DAFTAR -->
+<section class="page band" id="p-daftar" hidden><div class="wrap">
+<h1>Pendaftaran program</h1>
+<p class="mute">Pilih program, lalu ketuk tanggal merah di kalender. Kami hanya meminta data yang diperlukan untuk pelaksanaan program.</p>
+<form id="fReg" class="regf">
+<div>
+<label for="regProg">Program<select id="regProg"></select></label>
+<div class="cal" id="cal" aria-label="Kalender jadwal program"></div>
+<p class="small mute" style="margin:10px 0 0"><span class="dot"></span> Tanggal merah: ada sesi program. Jadwal kolaborasi dan Ramadan adalah contoh.</p>
+</div>
+<div class="fcol">
+<div class="pick" id="regPick" aria-live="polite"></div>
+<label for="regName">Nama peserta<input id="regName" required autocomplete="name"></label>
+<label for="regWa">Nomor WhatsApp<input id="regWa" inputmode="tel" required autocomplete="tel"></label>
+<label for="regNote">Catatan (usia anak, kebutuhan khusus)<textarea id="regNote" rows="3"></textarea></label>
+<label class="chk"><input type="checkbox" id="regOk" required> Saya memahami data dipakai panitia program ini saja.</label>
+<button class="btn">Daftar</button>
+<div class="card" style="margin-top:12px"><h3>Cek status pendaftaran</h3><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end"><label for="cekRef">Nomor referensi<input id="cekRef" placeholder="REG-XXXXX"></label><button type="button" class="btn ghost" id="cekBtn">Cek</button></div><div id="cekOut" style="margin-top:12px"></div></div>
+</div>
+</form>
+</div></section>
+
+<!-- ITIKAF -->
+<section class="page band" id="p-itikaf" hidden><div class="wrap two">
+<div><h1>Reservasi itikaf</h1><p>Sepuluh malam terakhir Ramadan. Dengan skema satu kali check-in, Anda cukup check-in sekali di malam pertama dan status hadir berlaku untuk paket 10 malam.</p>
+<form id="fItk">
+<label for="itkName">Nama<input id="itkName" required></label>
+<label for="itkWa">Nomor WhatsApp<input id="itkWa" inputmode="tel" required></label>
+<label for="itkG">Jamaah<select id="itkG"><option>Ikhwan</option><option>Akhwat</option></select></label>
+<label class="chk"><input type="checkbox" id="itkOk" required> Saya akan menjaga ketertiban dan kebersihan area itikaf.</label>
+<button class="btn">Kirim reservasi</button></form></div>
+<div><div class="kpis" id="itkKpi"></div><div class="note" style="margin-top:16px">Kuota, syarat, pembatalan, dan mode check-in ditetapkan panitia (keputusan D-08). Kuota contoh: 120 ikhwan, 80 akhwat.</div><div id="itkTicket" style="margin-top:16px"></div></div>
+</div></section>
+
+<!-- ORGANISASI -->
+<section class="page band" id="p-organisasi" hidden><div class="wrap">
+<h1>Kepengurusan DKM</h1>
+<p class="mute">Nama personel ditampilkan setelah disetujui pihak terkait. Periode berjalan.</p>
+<div class="org" id="org"></div>
+</div></section>
+
+<!-- LAPORAN -->
+<section class="page band" id="p-laporan" hidden><div class="wrap">
+<h1>Laporan per pos dana</h1>
+<p class="mute">Hanya transaksi berstatus posted yang dihitung. Angka contoh sampai format laporan publik disahkan (keputusan D-10).</p>
+<div class="scroll"><table><thead><tr><th>Pos dana</th><th class="n">Masuk</th><th class="n">Keluar</th><th class="n">Selisih</th><th style="width:30%">Porsi penerimaan</th></tr></thead><tbody id="rep"></tbody></table></div>
+</div></section>
+
+<!-- KONTAK -->
+<section class="page band" id="p-kontak" hidden><div class="wrap two">
+<div><h1>Kontak dan bantuan</h1>
+<p>Instagram: <a href="https://www.instagram.com/masjidallathiif/">instagram.com/masjidallathiif</a></p>
+<p>WhatsApp Channel: <a href="https://www.whatsapp.com/channel/0029VbC6KIc6mYPFVl5Odq0d">Masjid Al Lathiif</a></p>
+<p class="mute small">Alamat, nomor sekretariat, dan email resmi menunggu data DKM.</p>
+<h3>Pemberitahuan privasi</h3><p class="small">Data dari form dipakai hanya untuk tujuan program yang Anda pilih, diakses panitia terkait, dan dihapus sesuai masa simpan yang ditetapkan DKM. Bukti transfer tidak pernah tampil publik.</p></div>
+<div><h3>Pertanyaan umum</h3>
+<details class="card"><summary><b>Bagaimana cara meminjam ruangan?</b></summary><p class="small">Ajukan ke sekretariat. Sistem menolak pengajuan yang bentrok dengan booking yang sudah disetujui.</p></details>
+<details class="card" style="margin-top:8px"><summary><b>Kapan donasi saya terverifikasi?</b></summary><p class="small">Setelah bendahara mencocokkan bukti dengan mutasi rekening. Status bisa dicek dengan nomor referensi.</p></details>
+<details class="card" style="margin-top:8px"><summary><b>Apakah anak boleh ikut NDA Kidz?</b></summary><p class="small">Boleh. Daftar lewat halaman pendaftaran dan tulis usia anak di catatan.</p></details>
+</div></div></section>
+
+<!-- ADMIN -->
+<section class="page band" id="p-admin" hidden><div class="wrap"><h1>Admin</h1><p>Halaman khusus pengurus.</p><a class="btn" href="admin.html">Masuk web admin</a></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<footer class="foot band"><div class="wrap">
+<img class="logoimg" src="logo.png" alt="Al Lathiif" style="width:130px;height:auto;margin-bottom:14px">
+<p>Jam kegiatan, nominal, nama vendor, dan parameter kalkulator di situs ini adalah contoh sampai disahkan DKM. Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:20px">
+<div><b>Jelajahi</b><a href="#kegiatan">Kegiatan</a><a href="#program">Program kolaborasi</a><a href="#ramadhan">Ramadhan</a><a href="#qurban">Qurban</a><a href="#media">Media</a></div>
+<div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a></div>
+<div><b>Profile</b><a href="#sejarah">Sejarah</a><a href="#visi">Visi dan misi</a><a href="#kepengurusan">Kepengurusan</a><a href="#bidang">Bidang</a><a href="#laporan">Laporan dana</a></div>
+<div><b>Terhubung</b><a href="https://www.instagram.com/masjidallathiif/">Instagram</a><a href="https://www.whatsapp.com/channel/0029VbC6KIc6mYPFVl5Odq0d">WhatsApp Channel</a><a href="#kontak">Kontak dan bantuan</a><a href="#admin">Masuk pengurus</a></div>
+</div>
+<div class="legal">DKM Masjid Al Lathiif bersama majelis RW 04, RW 05, dan RW 06. <a href="#kontak" style="display:inline">Privasi</a></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const fmtD=d=>d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ref=p=>p+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3600)};
+
+/* rule: w = weekday, nth = n-th weekday of month */
+const ACTS=[
+['AFTER WORK','Kajian',[{w:2,t:'19.30'}],'Kajian ringan sepulang kerja'],
+['RE-LIFE','Kajian',[{w:1,t:'19.30'}],'Kajian pemuda tentang hidup sehari-hari'],
+['GOOD WAY SATURDAY','Pemuda',[{w:6,t:'16.00'}],'Pertemuan pemuda akhir pekan'],
+['TAHSIN KOLOSAL','Ngaji',[{w:0,t:'06.30'}],'Perbaikan bacaan Al-Qur\'an bersama'],
+['SABTU SUBUH WARGA','Kajian',[{w:6,t:'04.45'}],'Kajian ba\'da subuh untuk warga'],
+['MAJELIS KONSPIRASI','Kajian',[{w:2,nth:4,t:'20.00'}],'Selasa pekan ke-4 setiap bulan'],
+['KAJIAN AKHWAT AL LATHIIF','Akhwat',[{w:4,t:'09.00'}],'Kajian muslimah pekanan'],
+['MEETING AKHWAT AL LATHIIF','Akhwat',[{w:5,t:'13.30'}],'Rapat akhwat, memakai ploting ruangan'],
+['NGAJI DI AL LATHIIF (NDA)','Ngaji',[{w:3,t:'19.30'}],'Bawaan hari Rabu; hari lain lewat ploting ruangan'],
+['NDA KIDZ','Anak',[{w:0,t:'09.00'}],'Ngaji anak-anak'],
+['JUM\'ATAN','Jumat',[{w:5,t:'11.45'}],'Shalat Jumat, jadwal khatib di bawah'],
+['MT AL HIDAYAH','Ibu-ibu',[{w:1,t:'09.00'}],'Majelis taklim ibu-ibu warga'],
+['MT FATUN NISA','Ibu-ibu',[{w:3,t:'09.00'}],'Majelis taklim ibu-ibu warga'],
+['MT UMMUL KHAIR','Ibu-ibu',[{w:4,t:'13.00'}],'Majelis taklim ibu-ibu warga'],
+['MT MUSLIMAT AL LATHIIF','Ibu-ibu',[{w:6,t:'09.00'}],'Majelis taklim ibu-ibu warga'],
+['NDA PARA MENTOR','Ngaji',[{w:4,t:'20.00'}],'Pembinaan mentor NDA']];
+const COLLAB=['TRIPELQUL PROJECT','FUN TA\'LIM','MT AL MUHAJIRAT','TETANGGA SESURGA','SF MENGAJI','SHALAT CENTRE BANDUNG','JEJAK SAHABAT','MARKAZ ILMU','AL BAZZI','LIQO AHAD','SOUL SISTER','HALAQAH KECIL (NDA, TARBITAH, LIQO)'];
+const POS=['Operasional rutin','Zakat','Wakaf','Pelayanan jemaah','Bank infaq','Unit usaha wakaf produktif'];
+const ZIS=[['Zakat fitrah','Zakat'],['Zakat maal','Zakat'],['Zakat perdagangan','Zakat'],['Infaq','Bank infaq'],['Sedekah','Pelayanan jemaah'],['Wakaf','Wakaf'],['Fidyah','Zakat'],['Operasional masjid','Operasional rutin']];
+const RPROG=[['Donasi Ramadan','Kampanye dana untuk seluruh program Ramadan'],['Iftar dan takjil','Buka puasa bersama setiap hari'],['Sahur','Sahur bersama, termasuk 10 malam terakhir'],['Tasmi Idol','Tasmi hafalan Qur\'an 1 hari 1 juz, 30 juz'],['Pesantren Pemuda','Pesantren kilat untuk pemuda'],['Sharing is Caring','Sesi berbagi dengan pemateri dan peserta'],['Ngabuburit','Kegiatan menjelang berbuka'],['Pesantren Kidz','Pesantren kilat anak'],['Bukber sosial','Untuk yatim piatu, dhuafa, penghafal Qur\'an, dan difabel'],['Muhasabah','Malam renungan'],['Itikaf','Reservasi dan check-in 10 malam terakhir'],['Idul Fitri','Shalat Id dan silaturahmi']];
+const ROLES={'Super Admin':['dash','agenda','ruang','keu','ramadan','itikaf','peserta','param','audit'],'Ketua DKM':['dash','agenda','ruang','keu','ramadan','audit'],'Sekretariat':['dash','agenda','ruang','peserta'],'Bendahara':['dash','keu'],'Panitia Ramadan':['dash','ramadan','itikaf','peserta'],'Admin Konten':['dash','agenda'],'Pengawas':['dash','keu','audit']};
+const MENU={dash:'Dashboard',agenda:'Kegiatan & publikasi',ruang:'Ploting ruangan',keu:'Keuangan',ramadan:'Tarawih & konsumsi',itikaf:'Check-in itikaf',peserta:'Pendaftar',param:'Parameter kalkulator',audit:'Audit log'};
+const ROOMS=['Ruang utama','Ruang kajian lantai 2','Ruang akhwat','Ruang anak'];
+
+const R0=new Date(2027,1,8);
+const IMAM=['Ust. Fulan A.','Ust. Fulan B.','Ust. Fulan C.','Ust. Fulan D.','Ust. Fulan E.'];
+const seed=()=>({
+ pub:Object.fromEntries(ACTS.map(a=>[a[0],true])),
+ news:[['Undangan Kajian Kamis','Kajian pekanan Kamis terbuka untuk umum. Ajak keluarga dan tetangga.','2026-12-01'],['SF Mengaji kembali','Kelas SF Mengaji dibuka lagi. Siapkan waktu untuk mengisi amunisi hati.','2026-12-05'],['Pendaftaran panitia Ramadan','DKM membuka pendaftaran relawan panitia Ramadan 1448 H.','2026-12-06']],
+ khatib:Array.from({length:4},(_,i)=>IMAM[(i+2)%5]),
+ tx:[
+  ['2026-12-01','in','Bank infaq','Kotak infaq Jumat',4850000,'posted','Bendahara','Pengawas'],
+  ['2026-12-02','out','Operasional rutin','Listrik dan air November',2125000,'posted','Bendahara','Ketua DKM'],
+  ['2026-12-03','in','Zakat','Zakat maal jamaah',12500000,'posted','Bendahara','Ketua DKM'],
+  ['2026-12-03','in','Wakaf','Wakaf sound system',3000000,'verified','Bendahara',''],
+  ['2026-12-04','in','Pelayanan jemaah','Sedekah konsumsi kajian',1750000,'posted','Bendahara','Ketua DKM'],
+  ['2026-12-04','out','Pelayanan jemaah','Konsumsi Sabtu Subuh Warga',900000,'posted','Bendahara','Ketua DKM'],
+  ['2026-12-05','in','Unit usaha wakaf produktif','Hasil sewa kios wakaf',2400000,'posted','Bendahara','Ketua DKM'],
+  ['2026-12-06','in','Operasional rutin','Transfer jamaah',500000,'draft','Bendahara','']].map((t,i)=>({id:'TX-'+(1001+i),d:t[0],dir:t[1],pos:t[2],ket:t[3],amt:t[4],st:t[5],by:t[6],ap:t[7]})),
+ book:[{room:'Ruang akhwat',d:'2026-12-11',s:'13:30',e:'15:00',ket:'Meeting Akhwat',st:'approved'},{room:'Ruang kajian lantai 2',d:'2026-12-10',s:'19:00',e:'21:00',ket:'NDA hari Kamis',st:'pending'}],
+ tar:Array.from({length:30},(_,i)=>({imam:IMAM[i%5],pen:IMAM[(i+2)%5]})),
+ meals:Array.from({length:6},(_,i)=>({d:i,type:i%2?'Sahur':'Iftar',menu:['Nasi ayam bakar, kurma','Nasi telur balado','Nasi rendang, kolak','Nasi soto, susu','Nasi ikan goreng, es buah','Nasi rawon, teh'][i],target:i%2?150:300,in:i%2?90:240,vendor:'Katering contoh '+(i%3+1)})),
+ reg:[{ref:'REG-7KQ2M',prog:'NDA KIDZ',name:'Aisyah',wa:'0812xxxx',st:'confirmed'}],
+ itk:[{ref:'ITK-4RT9A',name:'Hamzah',wa:'0813xxxx',g:'Ikhwan',st:'confirmed',ci:null},{ref:'ITK-8PL3D',name:'Maryam',wa:'0857xxxx',g:'Akhwat',st:'pending',ci:null}],
+ don:[],
+ param:[{v:1,from:'2026-12-01',fitrah:45000,beras:2.5,emas:2300000,nisabG:85,fidyah:60000,by:'Super Admin'}],
+ audit:[['2026-12-06 09:12','Bendahara','Membuat transaksi TX-1008']]
+});
+let S;
+if(!S||!S.param)S=seed();
+const save=()=>{};
+S.tx=[];S.reg=[];S.itk=[];S.don=[];S.khatib=[];S.audit=[];S.book=[];
+const db=window.supabase&&window.supabase.createClient('https://bnxbfnsojlouzxsmckuy.supabase.co','sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr',{auth:{persistSession:false,storageKey:'publik'}});
+async function rpc(fn,args){if(!db)throw new Error('Server tidak terjangkau');const{data,error}=await db.rpc(fn,args);if(error)throw new Error(error.message);return data}
+async function kirim(form,fn){const b=form.querySelector('button.btn:last-of-type')||form.querySelector('button');if(b.disabled)return;b.disabled=true;
+ try{await fn()}catch(x){toast('Belum terkirim: '+x.message)}finally{b.disabled=false}}
+
+const now=()=>{const d=new Date();return ymd(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let role='Sekretariat';
+const log=m=>{S.audit.unshift([now(),role,m]);save()};
+const P=()=>S.param[S.param.length-1];
+
+/* occurrences */
+function occ(days){const out=[],t=new Date();t.setHours(0,0,0,0);
+ for(let i=0;i<days;i++){const d=new Date(t);d.setDate(t.getDate()+i);
+  ACTS.forEach(a=>a[2].forEach(r=>{if(r.w!==d.getDay()||!S.pub[a[0]])return;if(r.nth&&Math.ceil(d.getDate()/7)!==r.nth)return;out.push({d,t:r.t,name:a[0],cat:a[1],desc:a[3]})}))}
+ return out.sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t))}
+const li=o=>`<li><span class="t">${o.t}</span><div><b>${esc(o.name)}</b><div class="d">${esc(o.desc)}</div></div><span class="tag">${esc(o.cat)}</span></li>`;
+
+function renderHome(){const o=occ(7).filter(x=>x.d>=new Date(new Date().setHours(0,0,0,0)));let last='',h='';
+ o.slice(0,4).forEach(x=>{const k=fmtD(x.d);if(k!==last)h+=`<li style="display:block;border:0;padding:12px 0 0" class="day">${k}</li>`;last=k;h+=li(x)});$('#homeAgenda').innerHTML=h;}
+
+function renderProgram(){
+ $('#progDkm').innerHTML=ACTS.map(a=>`<div class="card"><span class="tag">${esc(a[1])}</span><h3 style="margin-top:8px">${esc(a[0])}</h3><p class="small mute" style="margin:0">${esc(a[3])}. ${a[2].map(r=>(r.nth?'Selasa pekan 4':'Setiap '+HARI[r.w])+', '+r.t).join('')}</p></div>`).join('');
+ $('#progCollab').innerHTML=COLLAB.map(c=>`<div class="card"><span class="tag blue">Kolaborasi</span><h3 style="margin-top:8px">${esc(c)}</h3><p class="small mute">${CSCHED[c].map(r=>(r.nth?'Pekan '+r.nth+', ':'Setiap ')+HARI[r.w]+', '+r.t).join('')} (contoh)</p><a class="btn sm" href="#daftar" data-prog="${esc(c)}">Daftar</a></div>`).join('')}
+
+const rDate=i=>{const d=new Date(R0);d.setDate(d.getDate()+i);return d};
+function renderRamadan(){
+ const itk=S.itk.filter(x=>x.st!=='rejected').length;
+ $('#ramKpi').innerHTML=[['30','malam tarawih'],['12','program'],[S.meals.reduce((a,m)=>a+m.target,0),'porsi direncanakan'],[itk+'/200','reservasi itikaf']].map(k=>`<div class="card"><b style="font-size:30px;color:#f5d27a;display:block">${k[0]}</b><span class="small">${k[1]}</span></div>`).join('');
+ $('#ramProg').innerHTML=RPROG.map(p=>`<div class="card"><h3>${esc(p[0])}</h3><p class="small mute" style="margin:0">${esc(p[1])}</p></div>`).join('');
+ $('#tarawih').innerHTML=S.tar.map((t,i)=>`<tr><td data-l="Malam">${i+1}</td><td data-l="Tanggal" class="nw">${rDate(i-1).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td data-l="Imam">${esc(t.imam)}</td><td data-l="Penceramah">${esc(t.pen)}</td></tr>`).join('');
+ $('#meals').innerHTML=S.meals.map(m=>`<tr><td data-l="Tanggal" class="nw">${rDate(m.d).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td data-l="Layanan">${m.type}</td><td data-l="Menu">${esc(m.menu)}</td><td data-l="Porsi target" class="n">${m.target}</td><td data-l="Dukungan masuk" class="n">${m.in}</td></tr>`).join('')}
+
+/* donasi */
+$('#donCat').innerHTML=ZIS.map(z=>`<option>${z[0]}</option>`).join('');
+function renderChips(){$('#homeChips').innerHTML=COLLAB.map(c=>`<a href="#daftar" data-prog="${esc(c)}">${esc(c.split(' (')[0])}</a>`).join('');$('#homeCalc').textContent=rp(4*P().fitrah)}
+function renderCamps(){const h='<p class="small" style="margin-top:12px">Target kampanye belum ditetapkan.</p>';$('#camps').innerHTML=h;$('#camps2').innerHTML=h}
+$('#fDon').addEventListener('submit',e=>{e.preventDefault();const f=e.target,amt=+$('#donAmt').value.replace(/\D/g,'');if(!amt)return toast('Nominal belum diisi.');
+ const cat=$('#donCat').value;kirim(f,async()=>{const r=await rpc('donasi',{p_pos:ZIS.find(z=>z[0]===cat)[1],p_kategori:cat,p_nama:$('#donName').value,p_nominal:amt,p_wa:$('#donWa').value});
+ f.reset();toast('Terima kasih. Nomor referensi '+r+'. Status: menunggu verifikasi bendahara.')})});
+
+/* kalkulator */
+const CALC={fitrah:{n:'Zakat fitrah',f:[['jiwa','Jumlah jiwa',4]]},maal:{n:'Zakat maal',f:[['tab','Tabungan dan deposito (Rp)',150000000],['emasr','Emas dan investasi (Rp)',40000000],['utang','Utang jatuh tempo (Rp)',10000000]]},dagang:{n:'Zakat perdagangan',f:[['modal','Modal diputar dan stok (Rp)',180000000],['piutang','Piutang lancar (Rp)',20000000],['utang','Utang jangka pendek (Rp)',35000000]]},fidyah:{n:'Fidyah',f:[['hari','Jumlah hari tidak berpuasa',7]]}};
+let ck='fitrah';
+$('#calcTabs').innerHTML=Object.entries(CALC).map(([k,c])=>`<button type="button" data-k="${k}">${c.n}</button>`).join('');
+function calcForm(){document.querySelectorAll('#calcTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===ck));
+ $('#fCalc').innerHTML=CALC[ck].f.map(f=>`<label for="c_${f[0]}">${f[1]}<input id="c_${f[0]}" inputmode="numeric" value="${f[2].toLocaleString('id-ID')}"></label>`).join('');calc()}
+function calc(){const v=k=>+(($('#c_'+k)||{}).value||'0').replace(/\D/g,'');const p=P();let out=0,w='';
+ const nisab=p.nisabG*p.emas;
+ if(ck==='fitrah'){out=v('jiwa')*p.fitrah;w=`${v('jiwa')} jiwa × ${rp(p.fitrah)} (setara ${p.beras} kg beras per jiwa).`}
+ if(ck==='maal'){const h=v('tab')+v('emasr')-v('utang');out=h>=nisab?h*.025:0;w=`Harta bersih ${rp(h)}. Nisab ${p.nisabG} g emas = ${rp(nisab)}. ${h>=nisab?'Mencapai nisab, zakat 2,5%.':'Belum mencapai nisab.'} Haul satu tahun.`}
+ if(ck==='dagang'){const h=v('modal')+v('piutang')-v('utang');out=h>=nisab?h*.025:0;w=`Aset dagang bersih ${rp(h)}. Nisab ${rp(nisab)}. ${h>=nisab?'Zakat 2,5%.':'Belum mencapai nisab.'}`}
+ if(ck==='fidyah'){out=v('hari')*p.fidyah;w=`${v('hari')} hari × ${rp(p.fidyah)} per hari (satu porsi makan).`}
+ $('#cLabel').textContent='Estimasi '+CALC[ck].n.toLowerCase();$('#cOut').textContent=rp(out);$('#cWork').textContent=w;$('#cVer').textContent=`Parameter versi ${p.v}, berlaku sejak ${p.from}.`}
+$('#calcTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ck=b.dataset.k;calcForm()}});
+$('#fCalc').addEventListener('input',calc);
+
+/* daftar */
+const CSCHED={'TRIPELQUL PROJECT':[{w:6,t:'08.00'}],"FUN TA'LIM":[{w:0,t:'16.00'}],'MT AL MUHAJIRAT':[{w:2,t:'09.00'}],'TETANGGA SESURGA':[{w:0,t:'08.00',nth:2}],'SF MENGAJI':[{w:5,t:'19.30'}],'SHALAT CENTRE BANDUNG':[{w:6,t:'19.30',nth:1}],'JEJAK SAHABAT':[{w:1,t:'20.00'}],'MARKAZ ILMU':[{w:3,t:'16.30'}],'AL BAZZI':[{w:4,t:'19.30'}],'LIQO AHAD':[{w:0,t:'07.00'}],'SOUL SISTER':[{w:6,t:'10.00'}],'HALAQAH KECIL (NDA, TARBITAH, LIQO)':[{w:2,t:'20.00'}]};
+const RAMS={'Tasmi Idol':[...Array(30).keys()].map(i=>[i,'16.00']),'Pesantren Pemuda':[10,11,12].map(i=>[i,'08.00']),'Pesantren Kidz':[13,14,15].map(i=>[i,'08.00']),'Sharing is Caring':[...Array(30).keys()].filter(i=>rDate(i).getDay()===6).map(i=>[i,'16.00']),'Muhasabah':[[26,'22.00']]};
+const REGP={'Kegiatan DKM':ACTS.filter(a=>a[1]!=='Jumat').map(a=>a[0]),'Kolaborasi':COLLAB,'Ramadan 1448 H':Object.keys(RAMS)};
+function sessOn(name,d){const a=ACTS.find(x=>x[0]===name),rules=a?a[2]:CSCHED[name];
+ if(rules)for(const r of rules){if(r.w===d.getDay()&&(!r.nth||Math.ceil(d.getDate()/7)===r.nth))return r.t}
+ if(RAMS[name])for(const [i,tm] of RAMS[name]){if(ymd(rDate(i))===ymd(d))return tm}
+ return null}
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+let calY,calM,calSel=null,calT='';
+function jumpCal(){const n=$('#regProg').value,d=today0();for(let i=0;i<500;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(sessOn(n,x)){calY=x.getFullYear();calM=x.getMonth();return}}calY=d.getFullYear();calM=d.getMonth()}
+function renderCal(){const n=$('#regProg').value,first=new Date(calY,calM,1),days=new Date(calY,calM+1,0).getDate(),off=(first.getDay()+6)%7,t0=today0();
+ let h=`<div class="calhd"><b>${first.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</b><span><button type="button" data-m="-1" aria-label="Bulan sebelumnya">‹</button><button type="button" data-m="1" aria-label="Bulan berikutnya">›</button></span></div><div class="calg">`+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(w=>`<div class="wd">${w}</div>`).join('')+'<span></span>'.repeat(off);
+ let cnt=0;
+ for(let i=1;i<=days;i++){const d=new Date(calY,calM,i),tm=sessOn(n,d),past=d<t0,k=ymd(d);if(tm&&!past)cnt++;
+  h+=`<button type="button" class="${tm?'on':''}${past?' past':''}${k===ymd(t0)?' today':''}${k===calSel?' sel':''}" ${tm&&!past?`data-d="${k}" data-t="${tm}" aria-label="${fmtD(d)}, ${tm}"`:'tabindex="-1" aria-hidden="true"'}>${i}${tm?`<small>${tm}</small>`:''}</button>`}
+ $('#cal').innerHTML=h+'</div>'+(cnt?'':'<p class="small mute" style="margin:12px 0 0">Tidak ada sesi di bulan ini. Geser ke bulan lain.</p>');
+ $('#regPick').innerHTML=calSel?`Tanggal dipilih<b>${fmtD(new Date(calSel+'T00:00'))}, ${calT}</b>`:'Tanggal dipilih<b style="color:var(--mute)">Belum ada, ketuk tanggal merah</b>'}
+$('#cal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m){calM+=+b.dataset.m;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}renderCal();return}
+ if(b.dataset.d){calSel=b.dataset.d;calT=b.dataset.t;renderCal()}});
+function setProg(n){$('#regProg').value=n;calSel=null;jumpCal();renderCal()}
+function renderReg(){$('#regProg').innerHTML=Object.entries(REGP).map(([g,l])=>`<optgroup label="${g}">${l.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');setProg('SF MENGAJI')}
+$('#regProg').addEventListener('change',e=>setProg(e.target.value));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-prog]');if(a)setProg(a.dataset.prog)});
+$('#fReg').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!calSel)return toast('Pilih dulu tanggal merah di kalender.');kirim(f,async()=>{const r=await rpc('daftar',{p_jenis:'kegiatan',p_program:$('#regProg').value,p_tanggal:calSel+' '+calT,p_nama:$('#regName').value,p_wa:$('#regWa').value,p_detail:{catatan:$('#regNote').value.slice(0,500)}});
+ S.reg.push({ref:r});
+ ['#regName','#regWa','#regNote'].forEach(s=>$(s).value='');$('#regOk').checked=false;const prog=$('#regProg').value;$('#cekRef').value=r;cek();toast('Terdaftar di '+prog+'. Simpan nomor '+r+'.')})});
+$('#cekBtn').addEventListener('click',cek);
+async function cek(){const r=$('#cekRef').value.trim().toUpperCase(),o=$('#cekOut');if(!r)return o.innerHTML='';
+ const lab={pending:['Menunggu verifikasi panitia','gold'],draft:['Menunggu verifikasi bendahara','gold'],verified:['Terverifikasi, menunggu persetujuan','blue'],confirmed:['Terkonfirmasi','ok'],posted:['Diterima dan dibukukan','ok'],rejected:['Ditolak, hubungi panitia','bad']};
+ try{const x=(await rpc('cek_status',{p_ref:r}))[0];o.innerHTML=x?`<div class="card" style="background:var(--bg)"><b>${esc(r)}</b> · ${esc(x.program)}<br><span class="tag ${lab[x.status][1]}">${lab[x.status][0]}</span></div>`:'<p class="mute">Nomor tidak ditemukan.</p>'}
+ catch(x){o.innerHTML='<p class="mute">Belum bisa memeriksa status. Coba lagi.</p>'}}
+
+
+/* itikaf */
+function renderItk(){const c=g=>S.itk.filter(x=>x.g===g&&x.st!=='rejected').length;
+ $('#itkKpi').innerHTML=`<div class="kpi"><b>${c('Ikhwan')}/120</b><span class="small">ikhwan</span></div><div class="kpi"><b>${c('Akhwat')}/80</b><span class="small">akhwat</span></div><div class="kpi"><b>${S.itk.filter(x=>x.ci).length}</b><span class="small">sudah check-in</span></div>`}
+$('#fItk').addEventListener('submit',e=>{e.preventDefault();const f=e.target,g=$('#itkG').value;
+ kirim(f,async()=>{const r=await rpc('daftar',{p_jenis:'itikaf',p_program:'Itikaf 10 malam terakhir',p_tanggal:'',p_nama:$('#itkName').value,p_wa:$('#itkWa').value,p_detail:{gender:g}});
+ S.itk.push({g,st:'pending'});f.reset();renderItk();
+ $('#itkTicket').innerHTML=`<div class="result"><div class="small">Nomor reservasi</div><div class="big">${r}</div><p class="small" style="margin:10px 0 0">Status menunggu verifikasi panitia. Tunjukkan nomor ini saat check-in malam ke-21.</p></div>`})});
+
+/* organisasi */
+$('#org').innerHTML=[['Penasehat','Pengawas'],['Ketua DKM'],['Majelis Senior','Pengurus'],['Majelis DKM RW 04','Majelis DKM RW 05','Majelis DKM RW 06'],['Sekretariat','Bendahara','Bidang kegiatan','Panitia Ramadan'],['Marbot']].map(l=>`<div class="lv">${l.map(b=>`<div class="box"><b>${b}</b><div class="small mute">Nama menyusul</div></div>`).join('')}</div>`).join('<svg width="2" height="16" aria-hidden="true"><rect width="2" height="16" fill="currentColor" opacity=".3"/></svg>');
+
+/* laporan */
+function renderRep(){const rows=[...new Set([...POS,...S.tx.map(x=>x.pos)])].map(p=>{const t=S.tx.filter(x=>x.pos===p&&x.st==='posted');const i=t.filter(x=>x.dir==='in').reduce((a,x)=>a+x.amt,0),o=t.filter(x=>x.dir==='out').reduce((a,x)=>a+x.amt,0);return[p,i,o]});
+ const mx=Math.max(1,...rows.map(r=>r[1]));
+ $('#rep').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${rp(r[1])}</td><td class="n">${rp(r[2])}</td><td class="n">${rp(r[1]-r[2])}</td><td><div class="bar"><i style="width:${r[1]/mx*100}%"></i></div></td></tr>`).join('')}
+
+function renderAll(){if(typeof renderQurban==='function'&&$('#qGroups'))try{renderQurban()}catch(e){}renderHome();renderChips();renderAgenda();renderProgram();renderRamadan();renderCamps();renderItk();renderRep()}
+
+const CATC={Kajian:'#0b6b50',Ngaji:'#0071e3',Pemuda:'#e5352b',Akhwat:'#9b4dca','Ibu-ibu':'#b8790f',Anak:'#f08a00',Jumat:'#2c2c2e',Kolaborasi:'#5e5ce6'};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const evAll=()=>[...ACTS.map(a=>({name:a[0],cat:a[1],desc:a[3],org:'DKM Al Lathiif'})),...COLLAB.map(c=>({name:c,cat:'Kolaborasi',desc:'Program kolaborasi bersama komunitas '+c.split(' (')[0]+'.',org:c.split(' (')[0]}))].filter(e=>e.cat==='Kolaborasi'||S.pub[e.name]).map(e=>({...e,id:slug(e.name),c:CATC[e.cat]}));
+const nextDates=(name,n,days)=>{const out=[],t=today0();for(let i=0;i<days&&out.length<n;i++){const d=new Date(t);d.setDate(t.getDate()+i);const tm=sessOn(name,d);if(tm)out.push({d,tm})}return out};
+const sdate=d=>d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const ini=s=>s.split(/\s+/).filter(w=>/^[A-Z]/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const CATDESC={Kajian:'Kajian terbuka untuk umum, laki-laki dan perempuan. Datang lebih awal agar dapat tempat di saf depan.',Ngaji:'Belajar membaca dan memahami Al-Qur\'an bersama pengajar. Bawa mushaf sendiri bila ada.',Pemuda:'Ruang bertumbuh untuk pemuda: kajian santai, diskusi, dan kebersamaan.',Akhwat:'Khusus muslimah.','Ibu-ibu':'Majelis taklim ibu-ibu warga sekitar masjid.',Anak:'Untuk anak-anak, didampingi pengajar NDA. Orang tua diminta mengantar dan menjemput tepat waktu.',Jumat:'Shalat Jumat berjamaah. Khatib bergiliran setiap pekan.',Kolaborasi:'Diselenggarakan bersama mitra komunitas di Masjid Al Lathiif.'};
+const ICO={cal:'<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="1.6"/></svg>',clock:'<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5V10l3 2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>',pin:'<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.4 6-10a6 6 0 0 0-12 0c0 4.6 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2.2" fill="currentColor"/></svg>'};
+let agCat='Semua',agQ='',agWhen=60,agSort='d',agDetail=null,banI=0,dtab='desc';
+const FEAT=['MAJELIS KONSPIRASI','SF MENGAJI','TAHSIN KOLOSAL','GOOD WAY SATURDAY'];
+const poster=(e,extra='')=>`<div class="poster" style="--c:${e.c}"><span class="pk">${esc(e.cat)}</span><span class="pt">${esc(e.name)}</span>${extra}</div>`;
+function renderAgenda(){
+ $('#agHome').hidden=!!agDetail;$('#agDetail').hidden=!agDetail;
+ if(agDetail)return renderDetail();
+ const all=evAll();
+ $('#agBan').innerHTML=FEAT.map(n=>all.find(e=>e.name===n)).filter(Boolean).map(e=>{const nd=nextDates(e.name,1,62)[0];return`<a href="#acara-${e.id}" aria-label="${esc(e.name)}">${poster(e,`<span class="pd">${nd?sdate(nd.d)+' · '+nd.tm+' WIB':''} · Masjid Al Lathiif</span>`)}</a>`}).join('');
+ $('#agDots').innerHTML=FEAT.map((_,i)=>`<i class="${i===banI?'on':''}"></i>`).join('');
+ const cats=['Semua',...Object.keys(CATC)];
+ $('#agCats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===agCat}" data-c="${c}"><i style="--c:${CATC[c]||'var(--blue)'}"></i>${c}</button>`).join('');
+ let list=all.filter(e=>(agCat==='Semua'||e.cat===agCat)&&(!agQ||(e.name+' '+e.desc+' '+e.org+' '+e.cat).toLowerCase().includes(agQ))).map(e=>({...e,nd:nextDates(e.name,1,agWhen)[0]})).filter(e=>e.nd);
+ list.sort(agSort==='a'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>a.nd.d-b.nd.d||a.nd.tm.localeCompare(b.nd.tm));
+ $('#agTitle').textContent=(agCat==='Semua'?'Kegiatan terdekat':agCat)+' ('+list.length+')';
+ $('#agGrid').innerHTML=list.length?list.map(e=>`<a class="ev" href="#acara-${e.id}">${poster(e)}<div class="bd"><span class="nm">${esc(e.name)}</span><span class="dt">${sdate(e.nd.d)} · ${e.nd.tm}</span><span class="pr">Gratis</span></div><div class="og"><span class="av" style="--c:${e.c}">${esc(ini(e.org))}</span>${esc(e.org)}</div></a>`).join(''):'<p class="mute">Tidak ada kegiatan yang cocok. Coba kategori atau waktu lain.</p>';
+ const fr=nextDates("JUM'ATAN",4,35),je={c:CATC.Jumat};
+ $('#khatib').innerHTML=fr.map((x,i)=>`<div class="ev"><div class="bd"><span class="dt">${sdate(x.d)} · 11.45</span><span class="nm">${esc(S.khatib[i]||'Menyusul')}</span><span class="dt">Khatib Jumat</span></div></div>`).join('')}
+function renderDetail(){const e=evAll().find(x=>x.id===agDetail);
+ if(!e){$('#agDetail').innerHTML='<div class="band"><div class="wrap"><h1>Kegiatan tidak ditemukan</h1><p><a href="#kegiatan">Kembali ke daftar kegiatan</a></p></div></div>';return}
+ const ds=nextDates(e.name,8,90),f=ds[0],reg=e.name!=="JUM'ATAN";
+ $('#agDetail').innerHTML=`<div class="band" style="padding-top:20px"><div class="wrap" style="max-width:1180px">
+ <p class="crumb"><a href="#kegiatan">Kegiatan</a> › ${esc(e.cat)} › ${esc(e.name)}</p>
+ <div class="lk-det"><div>${poster(e)}
+ <h1 style="margin-top:22px">${esc(e.name)}</h1>
+ <div class="dtabs" role="tablist"><button type="button" role="tab" data-dt="desc" aria-selected="${dtab==='desc'}">Deskripsi</button><button type="button" role="tab" data-dt="jadwal" aria-selected="${dtab==='jadwal'}">Jadwal</button></div>
+ ${dtab==='desc'?`<p>${esc(e.desc.replace(/\.$/,''))}.</p><p>${esc(CATDESC[e.cat]||'')}</p><h3 style="margin-top:20px">Syarat dan ketentuan</h3><ul class="small mute"><li>Gratis, terbuka untuk jamaah sesuai kategori kegiatan.</li><li>Pendaftaran membantu panitia menyiapkan tempat dan konsumsi.</li><li>Jadwal dapat berubah; perubahan diumumkan di WhatsApp Channel.</li></ul>`
+ :`<ul class="sched">${ds.map(x=>`<li><span class="t" style="font-size:20px">${x.tm}</span><div><b>${fmtD(x.d)}</b><div class="d">Masjid Al Lathiif</div></div>${reg?`<a class="btn sm ghost" href="#daftar" data-reg="${esc(e.name)}" data-d="${ymd(x.d)}" data-t="${x.tm}">Pilih</a>`:''}</li>`).join('')}</ul>`}
+ </div>
+ <aside class="tix"><div class="meta">${ICO.cal}<span>${f?fmtD(f.d):'Jadwal menyusul'}</span></div><div class="meta">${ICO.clock}<span>${f?f.tm+' WIB':'-'}</span></div><div class="meta">${ICO.pin}<span>Masjid Al Lathiif<br><span class="small mute">Wilayah RW 04, 05, 06</span></span></div>
+ <div class="meta"><span class="av" style="--c:${e.c}">${esc(ini(e.org))}</span><span><span class="small mute">Diselenggarakan oleh</span><br><b>${esc(e.org)}</b></span></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:4px 0;width:100%">
+ ${reg&&ds.length?`<label for="tixD">Pilih jadwal<select id="tixD">${ds.map(x=>`<option value="${ymd(x.d)}|${x.tm}">${sdate(x.d)} · ${x.tm}</option>`).join('')}</select></label>`:''}
+ <div class="row" style="justify-content:space-between"><span class="small mute">Harga</span><span class="price">Gratis</span></div>
+ ${reg?`<a class="btn" href="#daftar" id="tixGo" data-reg="${esc(e.name)}">Daftar sekarang</a>`:'<p class="small mute" style="margin:0">Tidak perlu daftar, langsung hadir.</p>'}
+ </aside></div></div></div>`}
+$('#agDetail').addEventListener('click',e=>{const t=e.target.closest('[data-dt]');if(t){dtab=t.dataset.dt;renderDetail()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-reg]');if(!a)return;let d=a.dataset.d,tm=a.dataset.t;
+ if(a.id==='tixGo'&&$('#tixD'))[d,tm]=$('#tixD').value.split('|');
+ const n=a.dataset.reg;if(![...$('#regProg').options].some(o=>o.value===n))$('#regProg').insertAdjacentHTML('beforeend',`<option>${esc(n)}</option>`);
+ setProg(n);if(d){calSel=d;calT=tm;const x=new Date(d+'T00:00');calY=x.getFullYear();calM=x.getMonth();renderCal()}});
+$('#agCats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){agCat=b.dataset.c;renderAgenda()}});
+$('#agQ').addEventListener('input',e=>{agQ=e.target.value.trim().toLowerCase();renderAgenda()});
+$('#agSearchF').addEventListener('submit',e=>e.preventDefault());
+$('#agWhen').addEventListener('change',e=>{agWhen=+e.target.value;renderAgenda()});
+$('#agSort').addEventListener('change',e=>{agSort=e.target.value;renderAgenda()});
+const ban=$('#agBan');
+const banGo=i=>{banI=(i+FEAT.length)%FEAT.length;ban.scrollTo({left:banI*ban.clientWidth+banI*16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('#banPrev').addEventListener('click',()=>banGo(banI-1));$('#banNext').addEventListener('click',()=>banGo(banI+1));
+ban.addEventListener('keydown',e=>{if(e.key==='ArrowRight')banGo(banI+1);if(e.key==='ArrowLeft')banGo(banI-1)});
+ban.addEventListener('scroll',()=>{const i=Math.round(ban.scrollLeft/(ban.clientWidth+16));if(i!==banI){banI=i;document.querySelectorAll('#agDots i').forEach((d,k)=>d.classList.toggle('on',k===i))}},{passive:true});
+const banTimer=setInterval(()=>{if(!$('#p-agenda').hidden&&!agDetail&&!ban.matches(':hover')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)banGo(banI+1)},6000);
+
+/* profil, layanan, qurban, media */
+const BIDANG=[['Dakwah dan kajian','Kajian','AFTER WORK, RE-LIFE, SABTU SUBUH WARGA, MAJELIS KONSPIRASI'],['Pemuda','Pemuda','GOOD WAY SATURDAY dan kajian pemuda'],['Pendidikan Al-Qur\'an','Ngaji','NDA, NDA KIDZ, TAHSIN KOLOSAL, NDA PARA MENTOR'],['Akhwat dan majelis taklim','Akhwat','Kajian dan meeting akhwat, MT AL HIDAYAH, MT FATUN NISA, MT UMMUL KHAIR, MT MUSLIMAT AL LATHIIF'],['Kolaborasi dan kemitraan','','12 komunitas, dari TRIPELQUL PROJECT sampai SOUL SISTER'],['Keuangan dan ZISWAF','','Enam pos dana: operasional, zakat, wakaf, pelayanan jemaah, bank infaq, wakaf produktif'],['Ramadhan dan hari besar','','Program Ramadhan, itikaf, Idul Fitri, dan qurban'],['Kesekretariatan','','Jadwal kegiatan, ploting ruangan, arsip, dan struktur organisasi'],['Kemakmuran masjid','','Marbot, kebersihan, dan kesiapan ruang ibadah']];
+$('#bidang').innerHTML=BIDANG.map(b=>`<div class="card"><h3>${esc(b[0])}</h3><p class="small mute" style="margin:0">${esc(b[2])}</p></div>`).join('');
+const LAYANAN=[['Pendaftaran program','Pilih tanggal di kalender, terima nomor referensi.','#daftar','Daftar'],['Reservasi itikaf','10 malam terakhir, cukup sekali check-in.','#itikaf','Reservasi'],['Kalkulator zakat','Fitrah, maal, perdagangan, dan fidyah.','#kalkulator','Hitung'],['Donasi dan ZISWAF','Tercatat per pos dana, diverifikasi bendahara.','#donasi','Donasi'],['Qurban','Kambing, sapi utuh, atau patungan sapi 1/7.','#qurban','Daftar qurban'],['Cek status','Pendaftaran, itikaf, donasi, dan qurban.','#daftar','Cek'],['Peminjaman ruang','Ajukan ploting ruangan lewat sekretariat; jadwal bentrok otomatis ditolak.','#kontak','Hubungi sekretariat'],['Laporan dana','Ringkasan penerimaan dan pengeluaran per pos.','#laporan','Lihat laporan'],['Jadwal kegiatan','Kajian, ngaji, dan khatib Jumat.','#kegiatan','Lihat jadwal'],['Kontak dan bantuan','FAQ, kanal resmi, dan pemberitahuan privasi.','#kontak','Buka']];
+$('#layanan').innerHTML=LAYANAN.map(l=>`<a class="card svc" href="${l[2]}"><h3 style="margin:0">${esc(l[0])}</h3><span class="small mute">${esc(l[1])}</span><span class="go">${esc(l[3])} ›</span></a>`).join('');
+const QOPT=[['Kambing atau domba','kambing',3500000,'Untuk 1 orang. Minimal 1 tahun.'],['Sapi utuh','sapi',24500000,'Untuk 1 orang atau keluarga hingga 7 nama.'],['Patungan sapi 1/7','patungan',3500000,'Bergabung dalam kelompok 7 orang.']];
+if(!S.qurban){S.qurban=[...'ABCDE'].map((c,i)=>({ref:'QRB-'+c+'1X2'+i,jenis:'patungan',name:['Keluarga Ahmad','Hamba Allah','Bu Siti','Pak Dedi','Keluarga Rahman'][i],wa:'08xx',st:i<3?'confirmed':'pending'})).concat([{ref:'QRB-K7M2P',jenis:'kambing',name:'Pak Yusuf',wa:'08xx',st:'confirmed'}]);save()}
+$('#qJenis').innerHTML=QOPT.map(q=>`<option value="${q[1]}">${q[0]} (${rp(q[2])})</option>`).join('');
+function renderQurban(){const cnt=k=>S.qurban.filter(x=>x.jenis===k&&x.st!=='rejected').length;
+ $('#qOpts').innerHTML=QOPT.map(q=>`<div class="card"><h3>${q[0]}</h3><div style="font-size:28px;font-weight:600;letter-spacing:-.02em" class="nw">${rp(q[2])}</div><p class="small mute">${q[3]}</p><span class="tag ok">${cnt(q[1])} terdaftar</span></div>`).join('');
+ const n=cnt('patungan'),g=Math.max(1,Math.ceil((n+1)/7));let h='';
+ for(let i=0;i<g;i++){const f=Math.min(7,Math.max(0,n-i*7));h+=`<div class="card" style="margin-top:10px"><div class="row" style="justify-content:space-between"><b>Sapi kelompok ${i+1}</b><span class="small ${f===7?'':'mute'}">${f===7?'Penuh':f+' dari 7 terisi'}</span></div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px">${Array.from({length:7},(_,k)=>`<i style="height:14px;border-radius:7px;background:${k<f?'var(--em)':'var(--line)'}"></i>`).join('')}</div></div>`}
+ $('#qGroups').innerHTML=h}
+$('#fQ').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ kirim(f,async()=>{const j=$('#qJenis').value,r=await rpc('daftar',{p_jenis:'qurban',p_program:'Qurban '+j,p_tanggal:'',p_nama:$('#qNama').value,p_wa:$('#qWa').value,p_detail:{jenis:j,bagian:$('#qBagian').checked}});
+ S.qurban.push({ref:r,jenis:j,st:'pending'});f.reset();renderQurban();
+ $('#qOut').innerHTML=`<div class="result"><div class="small" style="color:#a1a1a6">Nomor pendaftaran qurban</div><div class="big">${r}</div><p class="small" style="margin:10px 0 0">Panitia akan menghubungi lewat WhatsApp untuk pembayaran dan konfirmasi.</p></div>`})});
+const POSTS=[['2026-12-05','SF Mengaji kembali dibuka','Dgj5wEjBwe4','#0b6b50'],['2026-12-04','Mengenal Allah melalui Asmaul Husna','DghrAtCJCIN','#1d1d1f'],['2026-12-04','Naik kelas tanpa hilang arah','DghIfXyCTM2','#0071e3'],['2026-12-03','Sepi sedikit, langsung buka HP?','DgfPg-wz2N2','#5e5ce6'],['2026-12-03','Keliru lafadz, berubah makna','DgfPJVTkwNx','#b25000'],['2026-12-03','Melepaskan cemas, menemukan ketenangan','DgehS6DkVZK','#0b6b50'],['2026-12-03','Manners Maketh Man','Dgd-J3xBTUf','#1d1d1f'],['2026-12-02','A.D.A.B.','Dgcc4X6krym','#c98a12'],['2026-12-02','Ayah Bunda, nasihat yang didengar anak','DgcSeX5yUbJ','#0071e3'],['2026-12-01','Undangan Kajian Kamis','DgbFeaqy0V2','#0b6b50'],['2026-12-01','A little moment at last GWS','DgZbrJikxKw','#ff3b30'],['2026-11-30','Hak sesama saudara muslim','DgXcXHGE7Ag','#1d1d1f']];
+$('#posts').innerHTML=POSTS.map(p=>`<a class="card post" href="https://www.instagram.com/p/${p[2]}/"><div class="pic" style="background:${p[3]}">${esc(p[1])}</div><div class="meta">${new Date(p[0]+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})} · Instagram</div></a>`).join('');
+
+const VIDS=[['hfdZDG7m3GQ','2026-11-17',434,'Profesional Kok Baperan?','Kang Fajar Fahmi (Kang Oka)'],['3UiQ8r03niM','2026-11-16',0,'The Cure (for Insecure)','Kang Aditya Ramadhan (Sintesawellness)'],['9W1zhy0qjrc','2026-11-10',358,'Gen Z Vs Boomer','Kang Muh Tri Nur Pamungkas, S.T., M.T.'],['gzwBBuq1Rg0','2026-11-08',503,'The Art Of Letting Go','Kang Aditya Ramadhan'],['G7-z7YVD3Hw','2026-11-03',348,'Punya Ide Tapi Takut Bersuara?','Kang Poernama Prijatna'],['HBMGYm52Dpc','2026-11-01',468,'Takdir Bercerita','Ust. M. R. Haririe, Lc., Dipl., CAH feat. Sandi Sukron'],['4-EuWN_hVIY','2026-10-28',679,'Allah Di Mana?','Dr. Akmal Sjafril'],['MQrzWZ8tjDw','2026-10-27',253,'Resah Doang Atau Mau Gerak?','Kang Akmal Hibrizi']];
+const ARTS=[['Mengenal Allah melalui Asmaul Husna','Mengenal Allah melalui Asmaul Husna bukan sekadar menghafal nama dan artinya. Ada ilmu, keimanan, dan konsekuensi yang menyertainya.','DghrAtCJCIN','2026-12-04'],['Melepaskan cemas, menemukan ketenangan','Rasa cemas adalah sifat alamiah manusia. Yang perlu dipelajari adalah cara menyikapinya agar hati kembali tenang.','DgehS6DkVZK','2026-12-03'],['A.D.A.B., yang tak boleh hilang','Satu hal yang tidak boleh hilang seiring bertambahnya umur, sesukses, sepintar, dan sekaya apa pun kamu: adab.','Dgcc4X6krym','2026-12-02'],['Manners Maketh Man','Jadi keren bukan cuma soal penampilan atau gaya bicara. Adab yang membentuk pribadi seseorang.','Dgd-J3xBTUf','2026-12-03']];
+const dShort=s=>new Date(s+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const play='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg>';
+const views=v=>v?v.toLocaleString('id-ID')+' kali ditonton':'Baru tayang';
+$('#hmArt').innerHTML=ARTS.slice(0,3).map(a=>`<a class="art" href="https://www.instagram.com/p/${a[2]}/"><b>${esc(a[0])}</b><p>${esc(a[1])}</p><span>${dShort(a[3])} · 2 menit baca</span></a>`).join('');
+$('#hmIg').innerHTML=POSTS.slice(0,4).map(p=>`<a class="mi" href="https://www.instagram.com/p/${p[2]}/"><span class="th" style="--c:${p[3]}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg></span><span><b>${esc(p[1])}</b>${dShort(p[0])}</span></a>`).join('');
+$('#hmYt').innerHTML=VIDS.slice(0,4).map(v=>`<a class="mi" href="https://www.youtube.com/watch?v=${v[0]}"><span class="yt">${play}</span><span><b>${esc(v[3])}</b>${esc(v[4])}<br>${dShort(v[1])}</span></a>`).join('');
+$('#vids').innerHTML=VIDS.map(v=>`<a class="vc" href="https://www.youtube.com/watch?v=${v[0]}"><span class="yt"><b>${esc(v[3])}</b><i>${play}</i></span><span class="sp">${esc(v[4])}</span><span class="mt">${views(v[2])} · ${dShort(v[1])}</span></a>`).join('');
+$('#arts').innerHTML=ARTS.map(a=>`<a class="art" href="https://www.instagram.com/p/${a[2]}/"><b>${esc(a[0])}</b><p>${esc(a[1])}</p><span>${dShort(a[3])} · Disarikan dari unggahan Instagram</span></a>`).join('');
+
+/* routing */
+const PAGES=['beranda','profil','agenda','program','ramadan','donasi','kalkulator','daftar','itikaf','organisasi','laporan','kontak','admin','layanan','qurban','media'];
+const ALIAS={tentang:'profil',sejarah:'profil',visi:'profil',misi:'profil',bidang:'profil',kepengurusan:'organisasi',kegiatan:'agenda',ramadhan:'ramadan'};
+const GROUP={profil:'profil',organisasi:'profil',agenda:'kegiatan',program:'kegiatan',layanan:'layanan',kalkulator:'layanan',daftar:'layanan',itikaf:'layanan',laporan:'layanan',kontak:'layanan',ramadan:'ramadhan',qurban:'qurban',media:'media',donasi:'donasi'};
+const dd=$('#dd'),ddBtn=$('#ddBtn');
+const ddSet=o=>{dd.classList.toggle('open',o);ddBtn.setAttribute('aria-expanded',o)};
+ddBtn.addEventListener('click',e=>{e.stopPropagation();ddSet(!dd.classList.contains('open'))});
+document.addEventListener('click',e=>{if(!dd.contains(e.target))ddSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ddSet(false)});
+function route(){const h=location.hash.slice(1);const isEv=/^acara-[a-z0-9-]+$/.test(h);const pg=isEv?'agenda':PAGES.includes(h)?h:(ALIAS[h]||'beranda');
+ const nd=isEv?h.slice(6):null;if(pg==='agenda'&&nd!==agDetail){agDetail=nd;dtab='desc';renderAgenda()}
+ PAGES.forEach(x=>$('#p-'+x).hidden=x!==pg);
+ const g=GROUP[pg];document.querySelectorAll('#nav [data-g]').forEach(a=>a.dataset.g===g?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#nav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');ddSet(false);if(dd.contains(document.activeElement))document.activeElement.blur();
+ const sec=document.getElementById('s-'+h);
+ if(sec&&pg==='profil'&&h!=='tentang')requestAnimationFrame(()=>sec.scrollIntoView());else if(h)window.scrollTo(0,0)}
+$('#menuBtn').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
+addEventListener('hashchange',route);
+S.qurban=[];renderReg();calcForm();renderAll();route();
+(async()=>{if(!db)return;try{
+ const[k,p,n,l,q]=await Promise.all([db.from('khatib').select('*'),db.from('activity_publish').select('*'),db.from('announcements').select('judul,isi,tanggal').order('tanggal',{ascending:false}).limit(3),db.rpc('laporan_publik'),db.rpc('kuota_itikaf')]);
+ const fr=nextDates("JUM'ATAN",4,35);S.khatib=fr.map(x=>(k.data||[]).find(r=>r.tanggal===ymd(x.d))?.nama);
+ (p.data||[]).forEach(r=>S.pub[r.nama]=r.terbit);
+ S.tx=(l.data||[]).map(r=>({pos:r.pos,dir:r.arah,amt:+r.total,st:'posted'}));
+ S.itk=(q.data||[]).flatMap(r=>Array.from({length:+r.jumlah},()=>({g:r.gender,st:'pending'})));
+ renderAll();
+ if(n.data&&n.data.length){$('#umum').hidden=false;$('#umumList').innerHTML=n.data.map(a=>`<div class="card"><span class="small mute">${esc(a.tanggal)}</span><h3>${esc(a.judul)}</h3><p class="small" style="white-space:pre-line;margin:0">${esc(a.isi)}</p></div>`).join('')}
+}catch(e){console.warn(e)}})();
+}
+</script>
+</body>
+</html>
