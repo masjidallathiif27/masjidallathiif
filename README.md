@@ -55,3 +55,7 @@ Parameter dibaca dari `zakat_parameter` (satu baris), diatur ketua atau bendahar
 ## Kuota itikaf
 
 Kuota dan buka/tutup reservasi ada di `itikaf_pengaturan` (satu baris), diatur di menu Ramadan. Fungsi `daftar()` membaca tabel yang sama untuk menolak pendaftar saat penuh atau ditutup.
+
+## Rekening donasi
+
+Rekening ada di `rekening_donasi`, diisi ketua atau bendahara di menu Keuangan ZISWAF. Trigger `private.jaga_rekening()` memastikan rekening baru tidak langsung tampil, hanya ketua atau super yang mengesahkan, dan perubahan isi membatalkan pengesahan.

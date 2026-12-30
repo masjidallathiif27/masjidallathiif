@@ -459,7 +459,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <p class="small mute">Unggah bukti belum tersedia. Kirim bukti transfer ke bendahara lewat WhatsApp.</p>
 <label class="chk"><input type="checkbox" id="donOk" required> Saya setuju data ini dipakai untuk verifikasi donasi.</label>
 <button class="btn">Kirim konfirmasi</button></form></div>
-<div><div class="card"><h3>Rekening penerima</h3><p class="small">Nomor rekening dan payment gateway belum ditetapkan (keputusan D-06). Jangan transfer berdasarkan halaman prototipe ini.</p></div>
+<div><div class="card"><h3>Rekening penerima</h3><div id="rek"></div></div>
 <div class="card" style="margin-top:16px"><h3>Kampanye aktif</h3><div id="camps2"></div></div></div>
 </div></section>
 
@@ -540,7 +540,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 
 <footer class="foot band"><div class="wrap">
 <img class="logoimg" src="logo.png" alt="Al Lathiif" style="width:130px;height:auto;margin-bottom:14px">
-<p>Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
+<p id="footRek"></p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:20px">
 <div><b>Jelajahi</b><a href="#kegiatan">Kegiatan</a><a href="#program">Program kolaborasi</a><a href="#ramadhan">Ramadhan</a><a href="#qurban">Qurban</a><a href="#media">Media</a></div>
 <div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a></div>
@@ -654,6 +654,14 @@ function renderRamadan(){
 /* donasi */
 $('#donCat').innerHTML=ZIS.map(z=>`<option>${z[0]}</option>`).join('');
 function renderChips(){$('#homeChips').innerHTML=kolab().map(a=>`<a href="#acara-${slug(a.name)}">${esc(a.name)}</a>`).join('');$('#homeCalc').textContent=ZP?rp(4*ZP.fitrah):'-';$('#homeCalcKet').textContent='Zakat fitrah, 4 jiwa'+(ZP&&!ZP.disahkan?' (contoh)':'')}
+/* rekening dibaca dari rekening_donasi; hanya yang sudah disahkan ketua di web admin yang terkirim ke situs */
+let REK=null,rekMsg='Memuat rekening...';
+function renderRek(){
+ $('#rek').innerHTML=REK?.length?REK.map((r,i)=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="small mute">${esc(r.bank)}${r.peruntukan?' · '+esc(r.peruntukan):''}</div><div style="font-size:22px;font-weight:600;overflow-wrap:anywhere">${esc(r.nomor)}</div><div class="small">a.n. ${esc(r.atas_nama)}</div><button type="button" class="btn ghost" style="margin-top:8px" data-rek="${i}">Salin nomor</button></div>`).join('')+'<p class="small mute" style="margin:0">Pastikan nama penerima di aplikasi bank Anda sama dengan yang tertulis di sini sebelum transfer.</p>'
+  :`<p class="small">${REK?'Rekening donasi belum ditetapkan. Mohon jangan transfer dulu.':rekMsg}</p>`;
+ $('#footRek').textContent=REK?(REK.length?'Donasi hanya melalui rekening yang tertulis di halaman Donasi situs ini.':'Rekening donasi belum ditetapkan; mohon jangan transfer dulu.'):''}
+$('#rek').addEventListener('click',async e=>{const b=e.target.closest('[data-rek]');if(!b)return;try{await navigator.clipboard.writeText(REK[b.dataset.rek].nomor.replace(/\D/g,''));toast('Nomor rekening disalin.')}catch{toast('Tidak bisa menyalin otomatis. Salin nomornya secara manual.')}});
+renderRek();
 function renderCamps(){const h='<p class="small" style="margin-top:12px">Target kampanye belum ditetapkan.</p>';$('#camps').innerHTML=h;$('#camps2').innerHTML=h}
 $('#fDon').addEventListener('submit',e=>{e.preventDefault();const f=e.target,amt=+$('#donAmt').value.replace(/\D/g,'');if(!amt)return toast('Nominal belum diisi.');
  const cat=$('#donCat').value;kirim(f,async()=>{const r=await rpc('donasi',{p_pos:ZIS.find(z=>z[0]===cat)[1],p_kategori:cat,p_nama:$('#donName').value,p_nominal:amt,p_wa:$('#donWa').value});
@@ -854,6 +862,8 @@ renderReg();calcForm();renderAll();route();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('zakat_parameter').select('*').maybeSingle();if(error)throw error;ZP=data;if(!ZP)zMsg='Parameter belum diisi pengurus.'}
  catch(e){console.warn(e);zMsg='Parameter belum bisa dimuat. Coba muat ulang halaman.'}calc();renderChips()})();
 muatItk();
+(async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('rekening_donasi').select('id,bank,nomor,atas_nama,peruntukan').eq('terbit',true).order('id');if(error)throw error;REK=data}
+ catch(e){console.warn(e);rekMsg='Rekening belum bisa dimuat. Coba muat ulang halaman, dan jangan transfer dulu.'}renderRek()})();
 (async()=>{try{if(!db)throw new Error('offline');const hitung=muatQN(),{data,error}=await db.from('qurban_pilihan').select('*').eq('terbit',true).order('id');await hitung;if(error)throw error;QP=data;qMsg=''}
  catch(e){console.warn(e);qMsg='Harga belum bisa dimuat. Coba muat ulang halaman.'}renderQurban()})();
 (async()=>{if(!db){ramMsg='Jadwal belum bisa dimuat.';return renderRamadan()}

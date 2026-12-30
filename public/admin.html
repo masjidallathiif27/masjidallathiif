@@ -146,13 +146,13 @@ const zakatForm=z=>[el('h2',{},'Parameter kalkulator zakat'),el('p',{class:'mute
 
 /* Tabel sederhana: tambah, ubah, hapus. kolom = [label, nama kolom, opsi].
    opsi.kunci: tidak bisa diubah setelah dibuat, karena data lain menyimpan namanya sebagai teks.
-   opsi.form: hanya ada di form, tidak jadi kolom tabel. */
+   opsi.form: hanya ada di form, tidak jadi kolom tabel. opsi.lihat: hanya kolom tabel. */
 function kelola({judul,t,data,tulis,kolom,info,nama=r=>r.nama,aksi=()=>[]}){const bisa=boleh(...tulis),r=bisa&&edit?.t===t?data.find(x=>x.id===edit.id):null;
  const tampil=kolom.filter(k=>!k[2]?.form),jam=(o,v)=>o.type==='time'&&v?v.slice(0,5):v;
  const isi=(c,o,x)=>{const v=jam(o,x[c]);if(o.options){const p=o.options.find(z=>Array.isArray(z)&&z[0]===String(v??''));if(p)return p[1]}if(v==null||v==='')return'-';if(c==='status')return cip(v);if(o.uang)return rp(v);if(o.area)return el('span',{style:'white-space:pre-line'},v);
   return /^https:\/\//.test(v)?el('a',{href:v,target:'_blank',rel:'noopener'},'Buka'):String(v)};
  return[el('h2',{},judul),info&&el('p',{class:'mute'},info),
-  bisa&&form(kolom.map(([l,c,{kunci,form:_,uang:__,...o}={}])=>field(l,c,{...o,value:r?jam(o,r[c]):o.value,disabled:!!(r&&kunci)})),r?'Simpan perubahan':'Tambah',v=>{for(const k in v){v[k]=v[k].trim();if(v[k]==='')v[k]=null}
+  bisa&&form(kolom.filter(k=>!k[2]?.lihat).map(([l,c,{kunci,form:_,uang:__,...o}={}])=>field(l,c,{...o,value:r?jam(o,r[c]):o.value,disabled:!!(r&&kunci)})),r?'Simpan perubahan':'Tambah',v=>{for(const k in v){v[k]=v[k].trim();if(v[k]==='')v[k]=null}
     return q(r?db.from(t).update(v).eq('id',r.id).select():db.from(t).insert(v).select())},r&&(()=>{edit=null;render()})),
   data.length?btn('Unduh CSV',()=>csv(t,data)):null,
   table([...tampil.map(k=>k[0]),...(bisa?['Aksi']:[])],data.map(x=>[...tampil.map(([,c,o={}])=>isi(c,o,x)),...(bisa?[[...aksi(x),btn('Ubah',async()=>{edit={t,id:x.id};await render();$('form.ubah')?.scrollIntoView({block:'center'})}),btn('Hapus',()=>confirm('Hapus "'+nama(x)+'"?')&&act(()=>q(db.from(t).delete().eq('id',x.id).select())))]]:[])]))]}
@@ -180,13 +180,16 @@ const VIEW={
    el('h2',{},'Khatib Jumat'),
    form([field('Tanggal Jumat','tanggal',{type:'date'}),field('Nama khatib','nama',{maxlength:120})],'Simpan',v=>{if(new Date(v.tanggal+'T12:00').getDay()!==5)throw new Error('Tanggal yang dipilih bukan hari Jumat');return q(db.from('khatib').upsert(v).select())}),
    table(['Tanggal','Khatib','Aksi'],k.map(x=>[x.tanggal,x.nama,btn('Hapus',()=>act(()=>q(db.from('khatib').delete().eq('tanggal',x.tanggal).select())))]))]},
- async uang(){const[d,pos,zp]=await Promise.all([semua('transactions','id'),semua('pos_keuangan','id',true),semua('zakat_parameter','id')]);
+ async uang(){const[d,pos,zp,rek]=await Promise.all([semua('transactions','id'),semua('pos_keuangan','id',true),semua('zakat_parameter','id'),semua('rekening_donasi','id',true)]);
   return[el('h2',{},'Keuangan ZISWAF'),
    el('p',{},'Alur: draft, diverifikasi bendahara, lalu disetujui ketua DKM. Pemverifikasi dan penyetuju harus orang berbeda.'),
    boleh('bendahara')&&form([field('Tanggal','tanggal',{type:'date'}),field('Arah','arah',{options:[['in','Pemasukan'],['out','Pengeluaran']]}),field('Pos','pos',{options:pos.map(x=>x.nama)}),field('Keterangan','keterangan',{maxlength:300}),field('Nominal (Rp)','nominal',{type:'number',min:1,step:1})],'Simpan draft',v=>q(db.from('transactions').insert({...v,nominal:Number(v.nominal)}).select())),
    btn('Unduh CSV',()=>csv('transaksi',d)),
    table(['Nomor','Tanggal','Pos / keterangan','Nominal','Status','Aksi'],d.map(t=>{const open=t.status==='draft'||t.status==='verified';return[t.ref,t.tanggal,[el('b',{},t.pos),el('br'),t.keterangan],(t.arah==='in'?'+ ':'- ')+rp(t.nominal),cip(t.status),
     [t.status==='draft'&&boleh('bendahara')&&btn('Verifikasi',()=>upd('transactions',t.id,{status:'verified'})),t.status==='verified'&&boleh('ketua')&&btn('Setujui',()=>upd('transactions',t.id,{status:'posted'})),open&&boleh('ketua','bendahara')&&btn('Tolak',()=>confirm('Tolak '+t.ref+'?')&&upd('transactions',t.id,{status:'rejected'}))]]})),
+   ...kelola({judul:'Rekening donasi',t:'rekening_donasi',data:rek,tulis:['ketua','bendahara'],info:'Rekening baru belum tampil di situs sampai disahkan ketua DKM. Kalau isinya diubah, rekening otomatis disembunyikan dan harus disahkan lagi. Cocokkan nomor dan nama dengan buku tabungan.',nama:x=>x.bank+' '+x.nomor,
+    aksi:x=>[x.terbit?btn('Sembunyikan',()=>upd('rekening_donasi',x.id,{terbit:false})):boleh('ketua')&&btn('Sahkan',()=>confirm('Tampilkan rekening ini di situs publik?\n\n'+x.bank+'\n'+x.nomor+'\na.n. '+x.atas_nama)&&upd('rekening_donasi',x.id,{terbit:true}))],
+    kolom:[['Bank','bank',{maxlength:60}],['Nomor rekening','nomor',{inputmode:'numeric',maxlength:40,pattern:'[0-9][0-9 .\\-]{4,39}',title:'Angka, boleh dengan spasi, titik, atau tanda hubung'}],['Atas nama','atas_nama',{maxlength:100}],['Peruntukan','peruntukan',{maxlength:200,placeholder:'Misalnya: Zakat',...ops}],['Tampil di web','terbit',{lihat:true,options:[['true','Ya'],['false','Belum disahkan']]}]]}),
    ...zakatForm(zp[0]||{})]},
  async ruang(){const[d,rs]=await Promise.all([semua('bookings','tanggal'),semua('ruangan','id',true)]);
   const muat=r=>r.nama+' ('+[r.bisa_utama&&'utama',r.halaqah&&r.halaqah+' halaqah'].filter(Boolean).join(', ')+')';
