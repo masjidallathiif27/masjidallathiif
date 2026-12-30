@@ -77,3 +77,7 @@ Daftar bidang di halaman Profile dibaca dari tabel `bidang`, diatur di menu Data
 ## Visi dan misi
 
 Visi ada di `visi_misi` (satu baris) dan misi di `misi`, diatur di menu Data masjid. Hanya ketua yang bisa mengisi `disahkan`; perubahan isi oleh peran lain mengembalikannya ke draf lewat trigger.
+
+## Laporan keuangan
+
+Angka 2024 sampai November 2026 ada di `public/laporan-arsip.json`, disalin dari LPJ 2023-2026 dan tidak diubah lagi. Sesudah itu laporan dihitung dari transaksi berstatus posted lewat `laporan_keuangan()`, yang hanya mengeluarkan total per bulan dan kategori. `pos_keuangan.saldo_awal` dan `tutup_buku` memuat saldo penutup LPJ; transaksi bertanggal sampai `tutup_buku` ditolak supaya tidak terhitung dua kali. Rekap ZIS Ramadhan ada di `zis_ramadan`.

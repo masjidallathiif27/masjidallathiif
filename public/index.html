@@ -519,9 +519,16 @@ input[type=checkbox]{accent-color:var(--blue)}
 
 <!-- LAPORAN -->
 <section class="page band" id="p-laporan" hidden><div class="wrap">
-<h1>Laporan per pos dana</h1>
-<p class="mute">Hanya transaksi berstatus posted yang dihitung. Angka contoh sampai format laporan publik disahkan (keputusan D-10).</p>
-<div class="scroll"><table><thead><tr><th>Pos dana</th><th class="n">Masuk</th><th class="n">Keluar</th><th class="n">Selisih</th><th style="width:30%">Porsi penerimaan</th></tr></thead><tbody id="rep"></tbody></table></div>
+<h1>Laporan keuangan</h1>
+<p class="mute" id="lapKet">Memuat laporan...</p>
+<div class="grid" id="lapSaldo"></div>
+<div id="lapIsi" hidden>
+<h2 style="margin-top:40px">Penerimaan dan pengeluaran</h2>
+<div class="grid" style="max-width:640px;margin-bottom:16px"><label for="lapPos">Pos dana<select id="lapPos"></select></label><label for="lapTh">Tahun<select id="lapTh"></select></label></div>
+<div class="card" id="lapTahun"></div>
+<details class="card" style="margin-top:12px"><summary><b>Rincian per bulan</b></summary><div class="scroll" id="lapBulan" tabindex="0" role="region" aria-label="Rincian per bulan"></div></details>
+<p class="small mute">Pemindahan dana antar pos tercatat sebagai pengeluaran di pos asal dan penerimaan di pos tujuan, jadi angka antar pos tidak untuk dijumlahkan.</p></div>
+<div id="lapZis" hidden><h2 style="margin-top:40px">ZIS Ramadhan</h2><p class="mute">Penerimaan dan penyaluran zakat, infak, dan sedekah setiap Ramadhan.</p><div class="grid" id="lapZisL"></div></div>
 </div></section>
 
 <!-- KONTAK -->
@@ -766,12 +773,39 @@ function renderOrg(d){const di=p=>d.filter(x=>x.posisi===p),grs='<svg width="2" 
  $('#org').innerHTML=d.length?[atas,`<div class="jalur${unit.length&&utama?' dua':''}">${utama?`<div class="org">${utama}</div>`:''}${unit.length?`<div class="unit"><div class="small mute">Unit langsung di bawah Majelis</div>${unit.map(cabang).join('')}</div>`:''}</div>`].filter(Boolean).join(grs)+d.filter(panjang).map(x=>`<div class="card daftar"><h3>${esc(x.unit)}</h3><div class="grid">${x.pejabat.split(/\n\s*\n/).map(b=>`<div class="small" style="white-space:pre-line">${esc(b.trim())}</div>`).join('')}</div></div>`).join(''):'<p class="mute">Susunan pengurus menyusul.</p>'}
 $('#org').innerHTML='<p class="mute">Memuat susunan pengurus...</p>';
 
-/* laporan */
-function renderRep(){const rows=[...new Set([...POS,...S.tx.map(x=>x.pos)])].map(p=>{const t=S.tx.filter(x=>x.pos===p&&x.st==='posted');const i=t.filter(x=>x.dir==='in').reduce((a,x)=>a+x.amt,0),o=t.filter(x=>x.dir==='out').reduce((a,x)=>a+x.amt,0);return[p,i,o]});
- const mx=Math.max(1,...rows.map(r=>r[1]));
- $('#rep').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${rp(r[1])}</td><td class="n">${rp(r[2])}</td><td class="n">${rp(r[1]-r[2])}</td><td><div class="bar"><i style="width:${r[1]/mx*100}%"></i></div></td></tr>`).join('')}
-
-function renderAll(){if(typeof renderQurban==='function'&&$('#qGroups'))try{renderQurban()}catch(e){}renderHome();renderChips();renderAgenda();renderProgram();renderRamadan();renderCamps();renderItk();renderRep()}
+/* laporan keuangan: laporan-arsip.json (LPJ 2023-2026, tidak berubah) ditambah transaksi yang sudah disetujui ketua dari laporan_keuangan() */
+let LAP=[];
+const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'],blnP=b=>new Date(+b.slice(0,4),+b.slice(5)-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+const jml=(p,a,f)=>p.baris.reduce((t,r)=>t+(r.arah===a?Object.entries(r.bulan).reduce((x,[b,n])=>x+(f(b)?n:0),0):0),0);
+/* saldo akhir bulan b: angka resmi LPJ terakhir, lalu arus sesudahnya */
+function saldoDi(p,b){const k=Object.keys(p.saldo).filter(x=>x<=b).sort().pop(),f=x=>x<=b&&(!k||x>k);return(k?p.saldo[k]:p.awal)+jml(p,'in',f)-jml(p,'out',f)}
+const blnAda=p=>[...new Set([...Object.keys(p.saldo),...p.baris.flatMap(r=>Object.keys(r.bulan))])].sort();
+function gabungLap(ar,web){const P=ar.pos.map(p=>({...p,baris:p.baris.map(r=>({...r,bulan:{...r.bulan}}))}));
+ for(const w of web?.pos||[])if(!P.some(p=>p.pos===w.pos))P.push({pos:w.pos,judul:w.judul,awal:+w.saldo,saldo:{},baris:[]});
+ for(const x of web?.arus||[]){let p=P.find(p=>p.pos===x.pos);if(!p)P.push(p={pos:x.pos,judul:x.pos,awal:0,saldo:{},baris:[]});
+  let r=p.baris.find(r=>r.arah===x.arah&&r.nama===x.nama&&(r.kelompok||null)===(x.kelompok||null));if(!r)p.baris.push(r={arah:x.arah,nama:x.nama,kelompok:x.kelompok||null,urutan:x.urutan,bulan:{}});r.bulan[x.bulan]=(r.bulan[x.bulan]||0)+ +x.total}
+ P.forEach(p=>p.baris.sort((a,b)=>a.urutan-b.urutan));return P.filter(p=>blnAda(p).length)}
+function renderLap(){const p=LAP.find(x=>x.pos===$('#lapPos').value);if(!p)return;
+ const th=[...new Set(blnAda(p).map(b=>b.slice(0,4)))].reverse(),y0=$('#lapTh').value,y=th.includes(y0)?y0:th[0];$('#lapTh').innerHTML=th.map(t=>`<option${t===y?' selected':''}>${t}</option>`).join('');
+ const bl=blnAda(p).filter(b=>b.startsWith(y)),a=bl[0],z=bl.at(-1),bulan=[];for(let m=+a.slice(5);m<=+z.slice(5);m++)bulan.push(y+'-'+String(m).padStart(2,'0'));
+ const sblm=b=>saldoDi(p,(b.endsWith('-01')?(+b.slice(0,4)-1)+'-12':b.slice(0,5)+String(+b.slice(5)-1).padStart(2,'0'))),di=b=>b>=a&&b<=z;
+ const baris=ar=>p.baris.filter(r=>r.arah===ar&&Object.keys(r.bulan).some(di)),jr=r=>Object.entries(r.bulan).reduce((t,[b,n])=>t+(di(b)?n:0),0);
+ const isi=(ar,sel,n)=>{let g=null;return baris(ar).map(r=>{const h=r.kelompok&&r.kelompok!==g?`<tr><th colspan="${n}" scope="rowgroup">${esc(r.kelompok)}</th></tr>`:'';g=r.kelompok;return h+`<tr><td>${esc(r.nama)}</td>${sel(r)}</tr>`}).join('')||`<tr><td colspan="${n}" class="mute">Tidak ada.</td></tr>`};
+ const tot=(l,sel)=>`<tr style="font-weight:600"><td>${l}</td>${sel}</tr>`,nn=x=>`<td class="n">${x}</td>`,aw=sblm(a),ak=saldoDi(p,z),mi=jml(p,'in',di),mo=jml(p,'out',di),beda=ak-(aw+mi-mo);
+ $('#lapTahun').innerHTML=`<h3>${esc(p.judul)}, ${a===z?blnP(z):blnP(a).split(' ')[0]+' sampai '+blnP(z)}</h3><table>${tot('Saldo awal',nn(rp(aw)))}${tot('Penerimaan',nn(rp(mi)))}${isi('in',r=>nn(rp(jr(r))),2)}${tot('Pengeluaran',nn(rp(mo)))}${isi('out',r=>nn(rp(jr(r))),2)}${tot('Saldo akhir',nn(rp(ak)))}</table>${beda?`<p class="small mute">Selisih ${rp(Math.abs(beda))} berasal dari pembulatan di dokumen sumber.</p>`:''}`;
+ const ang=n=>n?n.toLocaleString('id-ID'):'-',per=f=>bulan.map(b=>nn(ang(f(b)))).join('');
+ $('#lapBulan').innerHTML=`<table><thead><tr><th>Dalam rupiah</th>${bulan.map(b=>`<th class="n">${BL[+b.slice(5)-1]}</th>`).join('')}<th class="n">Jumlah</th></tr></thead><tbody>${tot('Saldo awal',per(sblm)+nn(ang(aw)))}${tot('Penerimaan',per(b=>jml(p,'in',x=>x===b))+nn(ang(mi)))}${isi('in',r=>per(b=>r.bulan[b])+nn(ang(jr(r))),bulan.length+2)}${tot('Pengeluaran',per(b=>jml(p,'out',x=>x===b))+nn(ang(mo)))}${isi('out',r=>per(b=>r.bulan[b])+nn(ang(jr(r))),bulan.length+2)}${tot('Saldo akhir',per(b=>saldoDi(p,b))+nn(ang(ak)))}</tbody></table>`}
+$('#lapPos').addEventListener('change',renderLap);$('#lapTh').addEventListener('change',renderLap);
+function renderZis(d){$('#lapZis').hidden=!d.length;$('#lapZisL').innerHTML=d.map(z=>{const m=z.fitrah+z.fidyah+z.maal+z.infaq,k=z.fakir+z.amilin+z.fisabilillah+z.operasional,b=(l,n,t)=>`<tr><td>${l}${t?`<div class="small mute">${esc(t)}</div>`:''}</td><td class="n">${rp(n)}</td></tr>`,j=(l,n)=>`<tr style="font-weight:600"><td>${l}</td><td class="n">${rp(n)}</td></tr>`;
+ return`<div class="card"><h3>Ramadhan ${z.hijriah} H / ${z.tahun}</h3><table>${j('Penerimaan',m)}${b('Zakat fitrah',z.fitrah,z.ket_fitrah)}${b('Fidyah',z.fidyah)}${b('Zakat maal',z.maal)}${b('Infaq dan sedekah',z.infaq)}${j('Penyaluran',k)}${b('Fakir/miskin',z.fakir,z.ket_fakir)}${b('Amilin',z.amilin,z.ket_amilin)}${b('Fisabilillah',z.fisabilillah,z.ket_fisabilillah)}${b('Operasional',z.operasional)}${j('Saldo',m-k)}</table>${z.catatan?`<p class="small mute" style="margin:10px 0 0">${esc(z.catatan)}</p>`:''}</div>`}).join('')}
+async function muatLap(){let web=null;
+ try{const r=await fetch('laporan-arsip.json');if(!r.ok)throw new Error(r.status);const ar=await r.json();try{web=await rpc('laporan_keuangan')}catch(e){console.warn(e)}
+  LAP=gabungLap(ar,web);$('#lapSaldo').innerHTML=LAP.map(p=>{const z=blnAda(p).at(-1);return`<div class="card"><div class="small mute">${esc(p.judul)}</div><div style="font-size:24px;font-weight:600;font-variant-numeric:tabular-nums">${rp(saldoDi(p,z))}</div><div class="small mute">Saldo per ${blnP(z)}</div></div>`}).join('');
+  $('#lapPos').innerHTML=LAP.map(p=>`<option value="${esc(p.pos)}">${esc(p.judul)}</option>`).join('');$('#lapIsi').hidden=false;renderLap();
+  $('#lapKet').textContent='Sampai November 2026 bersumber dari Laporan Pertanggungjawaban Pengurus DKM 2023–2026. Sesudahnya dihitung dari transaksi yang sudah diverifikasi bendahara dan disetujui ketua DKM.'+(web?'':' Transaksi terbaru belum bisa dimuat; coba muat ulang halaman.')}
+ catch(e){console.warn(e);$('#lapKet').textContent='Laporan belum bisa dimuat. Coba muat ulang halaman.'}
+ try{if(!db)throw new Error('offline');const{data,error}=await db.from('zis_ramadan').select('*').eq('terbit',true).order('tahun',{ascending:false});if(error)throw error;renderZis(data)}catch(e){console.warn(e)}}
+function renderAll(){if(typeof renderQurban==='function'&&$('#qGroups'))try{renderQurban()}catch(e){}renderHome();renderChips();renderAgenda();renderProgram();renderRamadan();renderCamps();renderItk()}
 
 const CATC={Kajian:'#0b6b50',Ngaji:'#0071e3',Pemuda:'#e5352b',Akhwat:'#9b4dca','Ibu-ibu':'#b8790f',Anak:'#f08a00',Jumat:'#2c2c2e',Kolaborasi:'#5e5ce6'};
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -890,7 +924,7 @@ addEventListener('hashchange',route);
 renderReg();calcForm();renderAll();route();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('zakat_parameter').select('*').maybeSingle();if(error)throw error;ZP=data;if(!ZP)zMsg='Parameter belum diisi pengurus.'}
  catch(e){console.warn(e);zMsg='Parameter belum bisa dimuat. Coba muat ulang halaman.'}calc();renderChips()})();
-muatItk();muatKamp();
+muatItk();muatKamp();muatLap();
 /* visi dan misi diatur di web admin, menu Data masjid; label draf hilang setelah disahkan ketua */
 (async()=>{try{if(!db)throw new Error('offline');const[v,m]=await Promise.all([db.from('visi_misi').select('visi,disahkan').eq('id',1).maybeSingle(),db.from('misi').select('id,judul,keterangan').eq('terbit',true).order('urutan').order('id')]);if(v.error||m.error)throw v.error||m.error;
  $('#visi').textContent=v.data?.visi||'Visi menyusul.';$('#misi').innerHTML=m.data.length?`<ol class="misi">${m.data.map(x=>`<li><b>${esc(x.judul)}</b>${esc(x.keterangan||'')}</li>`).join('')}</ol>`:'<p class="mute">Misi menyusul.</p>';
@@ -915,9 +949,8 @@ rpc('struktur_publik').then(renderOrg).catch(e=>{console.warn(e);$('#org').inner
 (async()=>{const gagal=()=>{jadMsg='Jadwal belum bisa dimuat. Coba muat ulang halaman.';renderAll()};if(!db)return gagal();
  try{const{data,error}=await db.from('jadwal_pekanan').select('*').eq('terbit',true);if(error)throw error;jadMsg='';setJad(data);renderReg();renderAll()}catch(e){console.warn(e);gagal()}
  try{
- const[k,n,l]=await Promise.all([db.from('khatib').select('*'),db.from('announcements').select('judul,isi,tanggal').order('tanggal',{ascending:false}).limit(3),db.rpc('laporan_publik')]);
+ const[k,n]=await Promise.all([db.from('khatib').select('*'),db.from('announcements').select('judul,isi,tanggal').order('tanggal',{ascending:false}).limit(3)]);
  S.khatib=jumat4().map(d=>(k.data||[]).find(r=>r.tanggal===ymd(d))?.nama);
- S.tx=(l.data||[]).map(r=>({pos:r.pos,dir:r.arah,amt:+r.total,st:'posted'}));
  renderAll();
  if(n.data&&n.data.length){$('#umum').hidden=false;$('#umumList').innerHTML=n.data.map(a=>`<div class="card"><span class="small mute">${esc(a.tanggal)}</span><h3>${esc(a.judul)}</h3><p class="small" style="white-space:pre-line;margin:0">${esc(a.isi)}</p></div>`).join('')}
 }catch(e){console.warn(e)}})();
