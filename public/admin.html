@@ -150,6 +150,10 @@ const zakatForm=z=>[el('h2',{},'Parameter kalkulator zakat'),el('p',{class:'mute
  boleh('ketua','bendahara')?form([...ZAKAT.map(([l,n,o])=>field(l,n,{type:'number',value:z[n],...o})),field('Berlaku sejak','berlaku',{type:'date',value:z.berlaku}),field('Sudah disahkan DKM','disahkan',{options:YA,value:z.disahkan??false})],'Simpan',v=>q(db.from('zakat_parameter').upsert({id:1,...v}).select()))
  :table(['Parameter','Nilai'],[...ZAKAT.map(([l,n])=>[l,z[n]==null?'-':Number(z[n]).toLocaleString('id-ID')]),['Berlaku sejak',z.berlaku||'-'],['Sudah disahkan DKM',z.disahkan?'Ya':'Tidak']])];
 
+const visiForm=v=>[el('h2',{},'Visi'),el('p',{class:'mute'},'Tampil di halaman Profile. Selama belum disahkan ketua DKM, visi dan misi di situs diberi label draf. Kalau visi atau misi diubah oleh selain ketua, statusnya kembali menjadi draf.'),
+ boleh('ketua','sekretariat','konten')&&form([field('Visi','visi',{area:true,maxlength:400,value:v.visi}),boleh('ketua')&&field('Visi dan misi sudah disahkan DKM','disahkan',{options:YA,value:v.disahkan??false})].filter(Boolean),'Simpan',x=>q(db.from('visi_misi').update({...x,visi:x.visi.trim()}).eq('id',1).select())),
+ !boleh('ketua','sekretariat','konten')&&el('p',{},v.visi||'Belum diisi.'),!boleh('ketua')&&el('p',{},'Status: '+(v.disahkan?'sudah disahkan':'draf, menunggu ketua DKM'))].filter(Boolean);
+
 /* Tabel sederhana: tambah, ubah, hapus. kolom = [label, nama kolom, opsi].
    opsi.kunci: tidak bisa diubah setelah dibuat, karena data lain menyimpan namanya sebagai teks.
    opsi.form: hanya ada di form, tidak jadi kolom tabel. opsi.lihat: hanya kolom tabel. */
@@ -231,10 +235,13 @@ const VIEW={
   return[...kelola({judul:'Arsip dokumen',t:'dokumen',data:d,tulis:['ketua','sekretariat'],info:'Simpan berkasnya di Google Drive DKM, lalu tempel tautannya di sini.',nama:x=>x.judul,
     kolom:[['Jenis','jenis',{options:j.map(x=>[x.nama,x.kategori+': '+x.nama])}],['Judul','judul'],['Tanggal','tanggal',{type:'date'}],['Tautan','tautan',{type:'url',pattern:'https://.*',placeholder:'https://',required:false}],['Catatan','catatan',ops]]}),
    ...kelola({judul:'Jenis dokumen',t:'jenis_dokumen',data:j,tulis:['sekretariat'],kolom:[['Kategori','kategori',{options:['Arsip dan surat','Keputusan','Rapat','Laporan']}],['Nama','nama'],['Keterangan','keterangan',ops]]})]},
- async master(){const[k,r,p,s,b]=await Promise.all(['kegiatan','ruangan','pos_keuangan','struktur','bidang'].map(t=>semua(t,'id',true)));
+ async master(){const[k,r,p,s,b,vs,ms]=await Promise.all(['kegiatan','ruangan','pos_keuangan','struktur','bidang','visi_misi','misi'].map(t=>semua(t,'id',true)));
   return[...kelola({judul:'Kegiatan',t:'kegiatan',data:k,tulis:['ketua','sekretariat','konten'],info:'Daftar internal. Yang tampil di web diatur di menu Jadwal pekanan.',kolom:[['Nama','nama'],['Jenis','jenis',{options:[['rutin','Rutin DKM'],['kolaborasi','Kolaborasi']]}],['Catatan','catatan',ops]]}),
    ...kelola({judul:'Ruangan',t:'ruangan',data:r,tulis:['ketua','sekretariat'],kolom:[['Nama','nama',{kunci:true}],['Kapasitas halaqah','halaqah',{type:'number',min:0,step:1,value:0}],['Bisa acara utama','bisa_utama',{options:[['true','Ya'],['false','Tidak']]}],['Catatan','catatan',ops]]}),
    ...kelola({judul:'Pos keuangan',t:'pos_keuangan',data:p,tulis:['bendahara'],info:'Nama pos tidak bisa diubah karena dipakai transaksi dan form donasi.',kolom:[['Nama','nama',{kunci:true,maxlength:80}]]}),
+   ...visiForm(vs[0]||{}),
+   ...kelola({judul:'Misi',t:'misi',data:[...ms].sort((x,y)=>x.urutan-y.urutan||x.id-y.id),tulis:['ketua','sekretariat','konten'],nama:x=>x.judul,info:'Tampil bernomor di halaman Profile. Nomornya mengikuti urutan, yang kecil lebih dulu.',
+     kolom:[['Judul','judul',{maxlength:80}],['Keterangan','keterangan',{area:true,maxlength:300,...ops}],['Urutan','urutan',{type:'number',min:0,max:9999,step:1,value:100}],['Tampil di web','terbit',{options:YA}]]}),
    ...kelola({judul:'Struktur organisasi',t:'struktur',data:[...s].sort((a,b)=>POSISI.findIndex(p=>p[0]===a.posisi)-POSISI.findIndex(p=>p[0]===b.posisi)||a.urutan-b.urutan),tulis:['ketua','sekretariat'],nama:x=>x.unit,
      info:'Tampil di halaman Kepengurusan situs publik. Nama pejabat hanya tampil kalau "Pejabat setuju namanya tampil" bernilai Ya; tanyakan dulu ke orangnya. Urutan kecil tampil lebih dulu. "Pelaksana di bawah" hanya dipakai untuk posisi Pelaksana, misalnya Marbot di bawah Ri\'ayah. Daftar nama yang panjang otomatis dipindah ke bawah bagan; pisahkan kelompoknya dengan baris kosong. Unit yang masih dipakai unit lain tidak bisa dihapus.',
      kolom:[['Unit','unit',{maxlength:80}],['Posisi di bagan','posisi',{options:POSISI,value:'divisi'}],['Pelaksana di bawah','induk',{required:false,options:[['','-'],...s.map(x=>[x.unit,x.unit])]}],['Pejabat (satu nama per baris)','pejabat',{area:true,maxlength:1000,...ops}],['Urutan','urutan',{type:'number',min:0,max:9999,step:1,value:100}],['Pejabat setuju namanya tampil','izin_nama',{options:YA,value:'false'}],['Tampil di web','terbit',{options:YA}]]}),

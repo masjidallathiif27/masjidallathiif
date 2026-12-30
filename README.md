@@ -73,3 +73,7 @@ Susunan ada di `struktur`, diatur di menu Data masjid, dan dibaca situs lewat `s
 ## Bidang
 
 Daftar bidang di halaman Profile dibaca dari tabel `bidang`, diatur di menu Data masjid.
+
+## Visi dan misi
+
+Visi ada di `visi_misi` (satu baris) dan misi di `misi`, diatur di menu Data masjid. Hanya ketua yang bisa mengisi `disahkan`; perubahan isi oleh peran lain mengembalikannya ke draf lewat trigger.

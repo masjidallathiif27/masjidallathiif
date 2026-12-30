@@ -353,16 +353,10 @@ input[type=checkbox]{accent-color:var(--blue)}
 </div></div>
 <div class="band deep" id="s-visi"><div class="wrap" style="text-align:center">
 <h2>Visi</h2>
-<p class="sub" style="font-size:clamp(22px,3vw,34px);line-height:1.2;margin:0 auto 14px;max-width:26ch">Masjid yang lembut merangkul jamaah dari anak hingga lansia, menjadi pusat ilmu, ibadah, dan pelayanan warga.</p>
-<p class="small mute" style="margin:0 auto">Draf usulan, menunggu pengesahan DKM.</p></div></div>
+<p class="sub" style="font-size:clamp(22px,3vw,34px);line-height:1.2;margin:0 auto 14px;max-width:26ch" id="visi">Memuat visi...</p>
+<p class="small mute vm-draf" style="margin:0 auto" hidden>Draf usulan, menunggu pengesahan DKM.</p></div></div>
 <div class="band" id="s-misi"><div class="wrap"><h2>Misi</h2>
-<ol class="misi">
-<li><b>Memakmurkan ibadah dan ilmu</b>Kajian rutin, ngaji, dan tahsin yang terjadwal dan terbuka untuk warga.</li>
-<li><b>Membina generasi muda</b>Ruang belajar yang dekat dengan keseharian pemuda dan anak-anak.</li>
-<li><b>Bergandeng dengan komunitas</b>Kolaborasi dengan komunitas dan lembaga dakwah.</li>
-<li><b>Mengelola dana dengan amanah</b>Setiap dana tercatat per pos, diverifikasi, dan dilaporkan.</li>
-<li><b>Melayani jamaah dan warga</b>Ramadhan, qurban, dan program sosial yang tertata dan tepat sasaran.</li>
-</ol><p class="small mute">Draf usulan, menunggu pengesahan DKM.</p></div></div>
+<div id="misi"><p class="mute">Memuat misi...</p></div><p class="small mute vm-draf" hidden>Draf usulan, menunggu pengesahan DKM.</p></div></div>
 <div class="band tint" id="s-bidang"><div class="wrap"><h2>Bidang</h2><p class="mute">Bidang kerja DKM dan kegiatan yang dikelolanya.</p><div class="grid" id="bidang"></div></div></div>
 </section>
 
@@ -897,6 +891,11 @@ renderReg();calcForm();renderAll();route();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('zakat_parameter').select('*').maybeSingle();if(error)throw error;ZP=data;if(!ZP)zMsg='Parameter belum diisi pengurus.'}
  catch(e){console.warn(e);zMsg='Parameter belum bisa dimuat. Coba muat ulang halaman.'}calc();renderChips()})();
 muatItk();muatKamp();
+/* visi dan misi diatur di web admin, menu Data masjid; label draf hilang setelah disahkan ketua */
+(async()=>{try{if(!db)throw new Error('offline');const[v,m]=await Promise.all([db.from('visi_misi').select('visi,disahkan').eq('id',1).maybeSingle(),db.from('misi').select('id,judul,keterangan').eq('terbit',true).order('urutan').order('id')]);if(v.error||m.error)throw v.error||m.error;
+ $('#visi').textContent=v.data?.visi||'Visi menyusul.';$('#misi').innerHTML=m.data.length?`<ol class="misi">${m.data.map(x=>`<li><b>${esc(x.judul)}</b>${esc(x.keterangan||'')}</li>`).join('')}</ol>`:'<p class="mute">Misi menyusul.</p>';
+ document.querySelectorAll('.vm-draf').forEach(e=>e.hidden=!v.data||v.data.disahkan)}
+ catch(e){console.warn(e);$('#visi').textContent='Visi belum bisa dimuat. Coba muat ulang halaman.';$('#misi').innerHTML='<p class="mute">Misi belum bisa dimuat. Coba muat ulang halaman.</p>'}})();
 /* bidang diatur di web admin, menu Data masjid */
 (async()=>{let h;try{if(!db)throw new Error('offline');const{data,error}=await db.from('bidang').select('id,nama,keterangan').eq('terbit',true).order('urutan').order('id');if(error)throw error;
  h=data.map(b=>`<div class="card"><h3>${esc(b.nama)}</h3><p class="small mute" style="margin:0">${esc(b.keterangan||'')}</p></div>`).join('')||'<p class="mute">Daftar bidang menyusul.</p>'}
