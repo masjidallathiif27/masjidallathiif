@@ -535,7 +535,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <!-- ITIKAF -->
 <section class="page band" id="p-itikaf" hidden><div class="wrap two">
 <div><div id="itkHasil" aria-live="polite"></div>
-<div id="itkIsi"><h1>Reservasi itikaf</h1><p>Sepuluh malam terakhir Ramadan. Reservasi gratis. Pilih semua malam atau malam tertentu saja, lalu cukup sekali check-in di malam pertama Anda.</p>
+<div id="itkIsi"><h1>Reservasi itikaf</h1><p>Sepuluh malam terakhir Ramadan. Reservasi gratis. Pilih semua malam atau malam tertentu saja, lalu langsung dapat barcode untuk sekali check-in di malam pertama Anda.</p>
 <form id="fItk">
 <fieldset><legend>Jenis itikaf</legend><div class="pil">
 <label><input type="radio" name="tipe" value="Itikaf-Pulang" required><span><b>Itikaf-Pulang</b><small>Ikut kegiatan malam, lalu pulang</small></span></label>
@@ -652,8 +652,8 @@ const ROOMS=['Ruang utama','Ruang kajian lantai 2','Ruang akhwat','Ruang anak'];
 
 /* Ramadan: dibaca dari ramadan_pengaturan, ramadan_program, ramadan_jadwal (diatur di web admin) */
 let R0=new Date(2027,1,8),isbat=false,RP=[],RJ=[],ramMsg='Memuat jadwal...';
-/* itikaf: IK = baris itikaf_pengaturan (diatur di web admin), null = belum termuat; IM = jumlah orang per malam dan jamaah, QR = QRIS donasi yang sudah disahkan */
-let IK=null,IM={},QR=null,ikMsg='Memuat kuota...';
+/* itikaf: IK = baris itikaf_pengaturan (diatur di web admin), null = belum termuat; QR = QRIS donasi yang sudah disahkan */
+let IK=null,QR=null;
 const tgl0=t=>new Date(t+'T00:00'),susul='Menyusul';
 const isTar=r=>/tarawih|taraweh/i.test(r.program),isMakan=r=>!isTar(r)&&/iftar|sahur|takjil/i.test(r.program);
 const IMAM=['Ust. Fulan A.','Ust. Fulan B.','Ust. Fulan C.','Ust. Fulan D.','Ust. Fulan E.'];
@@ -709,7 +709,7 @@ function renderRamadan(){
  const tar=RJ.filter(isTar),makan=RJ.filter(isMakan),lain=RJ.filter(r=>!isTar(r)&&!isMakan(r)),porsi=makan.reduce((a,r)=>a+(r.porsi||0),0);
  const pesan=t=>`<p class="mute">${ramMsg||t}</p>`,tg=t=>t?sdate(tgl0(t)):susul,pd=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
  $('#ramTgl').textContent=isbat?`1 Ramadan jatuh pada ${pd(R0)}.`:`Perkiraan 1 Ramadan jatuh sekitar ${pd(R0)}, menunggu sidang isbat.`;
- $('#ramKpi').innerHTML=[['30','malam tarawih'],RP.length&&[RP.length,'program'],porsi&&[porsi.toLocaleString('id-ID'),'porsi direncanakan'],IK&&[IK.ikhwan+IK.akhwat,'kuota itikaf per malam']].filter(Boolean).map(k=>`<div class="card"><b style="font-size:30px;color:#f5d27a;display:block">${k[0]}</b><span class="small">${k[1]}</span></div>`).join('');
+ $('#ramKpi').innerHTML=[['30','malam tarawih'],RP.length&&[RP.length,'program'],porsi&&[porsi.toLocaleString('id-ID'),'porsi direncanakan']].filter(Boolean).map(k=>`<div class="card"><b style="font-size:30px;color:#f5d27a;display:block">${k[0]}</b><span class="small">${k[1]}</span></div>`).join('');
  $('#ramProg').innerHTML=RP.map(p=>`<div class="card"><h3>${esc(p.nama)}</h3><p class="small mute" style="margin:0">${esc(p.deskripsi_web||'')}</p></div>`).join('')||pesan('Program menyusul.');
  const tabel=(kepala,isi)=>`<div class="scroll"><table class="stack"><thead><tr>${kepala.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${isi.map(b=>`<tr>${b.map((c,i)=>`<td data-l="${kepala[i]}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  const gab=(l,k)=>[...new Set(l.map(r=>r[k]).filter(Boolean))].join(', ')||susul;
@@ -796,21 +796,16 @@ $('#fReg').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(
 $('#cekBtn').addEventListener('click',cek);
 async function cek(){const r=$('#cekRef').value.trim().toUpperCase(),o=$('#cekOut');if(!r)return o.innerHTML='';
  const lab={pending:['Menunggu verifikasi panitia','gold'],draft:['Menunggu verifikasi bendahara','gold'],verified:['Terverifikasi, menunggu persetujuan','blue'],confirmed:['Terkonfirmasi','ok'],posted:['Diterima dan dibukukan','ok'],rejected:['Ditolak, hubungi panitia','bad']};
- try{const x=(await rpc('cek_status',{p_ref:r}))[0];o.innerHTML=x?`<div class="card" style="background:var(--bg)"><b>${esc(r)}</b> · ${esc(x.program)}<br><span class="tag ${lab[x.status][1]}">${lab[x.status][0]}</span></div>`:'<p class="mute">Nomor tidak ditemukan.</p>'}
+ try{const x=(await rpc('cek_status',{p_ref:r}))[0];o.innerHTML=x?`<div class="card" style="background:var(--bg)"><b>${esc(r)}</b> · ${esc(x.program)}<br><span class="tag ${lab[x.status][1]}">${lab[x.status][0]}</span>${/^ITK-/.test(r)&&x.status!=='rejected'?'<div id="cekTiket" style="margin-top:14px"></div>':''}</div>`:'<p class="mute">Nomor tidak ditemukan.</p>';if($('#cekTiket'))tiketItk($('#cekTiket'),r)}
  catch(x){o.innerHTML='<p class="mute">Belum bisa memeriksa status. Coba lagi.</p>'}}
 
 
 /* itikaf: malam ke-21 dimulai petang sehari sebelum tanggal 21 Ramadan. Pemateri dan imam diambil dari ramadan_jadwal */
-const MLM=Array.from({length:10},(_,i)=>21+i),mDate=m=>rDate(m-2),J2=['Ikhwan','Akhwat'],iPilih=new Set();let iAktif=0;
+const MLM=Array.from({length:10},(_,i)=>21+i),mDate=m=>rDate(m-2),iPilih=new Set();let iAktif=0;
 const iF=n=>$('#fItk').elements[n].value,lewat=m=>mDate(m)<today0();
-async function muatItk(){try{if(!db)throw new Error('offline');const h=await Promise.all([db.from('itikaf_pengaturan').select('*').maybeSingle(),db.rpc('kuota_itikaf_malam')]);for(const x of h)if(x.error)throw x.error;
-  if(!h[0].data)throw new Error('pengaturan itikaf kosong');IK=h[0].data;IM={};for(const r of h[1].data)IM[r.malam+r.gender]=+r.jumlah
- }catch(e){console.warn(e);IK=null;ikMsg='Kuota belum bisa dimuat. Coba muat ulang halaman.'}renderItk();renderRamadan()}
+async function muatItk(){try{if(!db)throw new Error('offline');const{data,error}=await db.from('itikaf_pengaturan').select('buka,disahkan,syarat').maybeSingle();if(error)throw error;if(!data)throw new Error('pengaturan itikaf kosong');IK=data}
+ catch(e){console.warn(e);IK=null}renderItk()}
 async function muatQris(){try{const{data,error}=await db.from('qris_donasi').select('berkas,atas_nama,pos').eq('terbit',true).maybeSingle();if(error)throw error;QR=data}catch(e){console.warn(e)}}
-const sisaM=(m,g)=>IK?Math.max(0,IK[g.toLowerCase()]-(IM[m+g]||0)):0;
-/* orang: pemesan lalu peserta lain, null kalau belum diisi */
-const orangItk=()=>[iF('jk'),...[...document.querySelectorAll('#itkLain select')].map(x=>x.value)];
-const muatM=m=>{if(lewat(m)||!IK)return false;const o=orangItk().filter(Boolean);return o.length?J2.every(g=>{const n=o.filter(x=>x===g).length;return!n||sisaM(m,g)>=n}):J2.some(g=>sisaM(m,g))};
 const malamItk=()=>iF('mode')==='semua'?MLM.filter(m=>!lewat(m)):MLM.filter(m=>iPilih.has(m));
 const isiMalam=m=>{const l=RJ.filter(r=>r.tanggal===ymd(mDate(m))),s=(re,k)=>[...new Set(l.filter(r=>re.test(r.program)).map(r=>r[k]).filter(Boolean))].join(', ')||susul;
  return`<dl><dt>Kajian Muhasabah</dt><dd>${esc(s(/muhasabah/i,'pengisi'))}</dd><dt>Imam Tarawih</dt><dd>${esc(s(/tarawih|taraweh/i,'imam'))}</dd><dt>Imam Qiyamulail</dt><dd>${esc(s(/qiyam/i,'imam'))}</dd></dl>`};
@@ -818,38 +813,46 @@ function renderItk(){const ada=MLM.filter(m=>!lewat(m)),tutup=IK&&!IK.buka,sm=iF
  $('#itkSemua').textContent=ada.length===10||!ada.length?'Semua 10 malam':`Semua ${ada.length} malam tersisa`;
  const a=mDate(21),z=mDate(30),d=new Date(a);d.setDate(d.getDate()-(d.getDay()+6)%7);const e=new Date(z);e.setDate(e.getDate()+(7-e.getDay())%7);let sel='';
  for(;d<=e;d.setDate(d.getDate()+1)){const m=MLM.find(m=>ymd(mDate(m))===ymd(d)),no=d.getDate()+(d.getDate()===1||m===21?' '+BL[d.getMonth()]:'');
-  if(!m){sel+=`<span class="luar" aria-hidden="true">${d.getDate()}</span>`;continue}const ok=muatM(m),ket=lewat(m)?'lewat':IK&&!ok?'penuh':'mlm '+m;
+  if(!m){sel+=`<span class="luar" aria-hidden="true">${d.getDate()}</span>`;continue}const ket=lewat(m)?'lewat':'mlm '+m;
   sel+=`<button type="button" data-m="${m}" class="${m===iAktif?'aktif':''}${ket==='mlm '+m?'':' penuh'}" aria-pressed="${pl.includes(m)}" aria-label="Malam ke-${m}, ${fmtD(d)}${ket==='mlm '+m?'':', '+ket}">${no}<small>${ket}</small></button>`}
  $('#itkKal').innerHTML=`<p class="small mute" style="margin:6px 0 0">${sm?'Ketuk tanggal untuk melihat pemateri dan imam malam itu.':'Ketuk tanggal untuk memilih atau membatalkan.'}</p><div class="ikal">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(h=>`<span>${h}</span>`).join('')}${sel}</div>
- <div class="kotak mlm" style="margin-top:12px" aria-live="polite"><b>Malam ke-${iAktif}, ${fmtD(mDate(iAktif))}</b>${isiMalam(iAktif)}<div class="small mute" id="itkKpi">${IK?J2.map(g=>`${g==='Ikhwan'?'Laki-laki':'Perempuan'} ${sisaM(iAktif,g)?'sisa '+sisaM(iAktif,g)+' tempat':'penuh'}`).join(' · '):ikMsg}</div></div>
+ <div class="kotak mlm" style="margin-top:12px" aria-live="polite"><b>Malam ke-${iAktif}, ${fmtD(mDate(iAktif))}</b>${isiMalam(iAktif)}</div>
  <p class="small" style="margin:10px 0 0"><b>${pl.length?pl.length+' malam dipilih':'Belum ada malam dipilih'}</b>${pl.length&&pl.length<10?': '+pl.map(m=>mDate(m).toLocaleDateString('id-ID',{day:'numeric',month:'short'})).join(', '):''}</p>`;
  $('#itkJadwal').innerHTML=MLM.map(m=>`<div class="jmlm mlm"><div class="small mute" style="margin-bottom:6px">Malam ke-${m} · ${sdate(mDate(m))}</div>${isiMalam(m)}</div>`).join('');
- const penuh=IK?pl.filter(m=>!muatM(m)):[],b=$('#fItk>button');
- $('#itkPesan').textContent=penuh.length&&!tutup?`Tempat tidak cukup untuk ${penuh.length>1?'malam':'malam ke-'}${penuh.length>1?' ke-'+penuh.join(', '):penuh[0]}. ${sm?'Pilih tanggal sendiri tanpa malam itu':'Batalkan malam itu'} atau kurangi jumlah orang.`:'';
+ const b=$('#fItk>button');
+ $('#itkPesan').textContent=IK?'':'Form belum bisa dimuat. Coba muat ulang halaman.';
  b.disabled=!!tutup||!IK||!ada.length;b.textContent=tutup?'Reservasi ditutup':!ada.length?'Itikaf sudah selesai':'Kirim reservasi';
  $('#itkSyarat').innerHTML=IK?.syarat?IK.syarat.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>/^- /.test(x)?`<li>${esc(x.slice(2))}</li>`:`<b>${esc(x)}</b>`).join('').replace(/(<li>.*?<\/li>)(?=<b>|$)/g,'<ul>$1</ul>'):'Syarat ditetapkan panitia.';
- $('#itkNote').textContent=(isbat?'':'Tanggal masih perkiraan sampai sidang isbat. ')+'Kalau Ramadan 29 hari, malam ke-30 tidak ada.'+(IK&&!IK.disahkan?' Kuota dan syarat masih contoh sampai disahkan panitia.':'')}
+ $('#itkNote').textContent=(isbat?'':'Tanggal masih perkiraan sampai sidang isbat. ')+'Kalau Ramadan 29 hari, malam ke-30 tidak ada.'+(IK&&!IK.disahkan?' Syarat masih contoh sampai disahkan panitia.':'')}
 function pesertaItk(){const n=Math.min(10,Math.max(1,Math.floor(+$('#itkN').value)||1)),k=$('#itkLain'),lama=[...k.querySelectorAll('[data-p]')].map(x=>[...x.querySelectorAll('input,select')].map(i=>i.value));k.hidden=n<2;
  k.innerHTML=n<2?'':`<b>Data peserta lainnya</b><span class="mute">Isi nama, tanggal lahir, dan jenis kelamin setiap orang yang ikut (termasuk anak-anak), selain Anda sebagai pemesan.</span>`+Array.from({length:n-1},(_,i)=>`${i?'<hr>':''}<div data-p style="display:grid;gap:10px"><label>Peserta ${i+2}, nama<input required maxlength="100" placeholder="Nama peserta"></label><div class="dua" style="gap:10px"><label>Tanggal lahir<input type="date" min="1900-01-01" max="${ymd(today0())}" required></label><label>Jenis kelamin<select required><option value="">Pilih</option><option value="Ikhwan">Laki-laki</option><option value="Akhwat">Perempuan</option></select></label></div></div>`).join('');
- k.querySelectorAll('[data-p]').forEach((x,i)=>x.querySelectorAll('input,select').forEach((f,j)=>f.value=lama[i]?.[j]??''));renderItk()}
+ k.querySelectorAll('[data-p]').forEach((x,i)=>x.querySelectorAll('input,select').forEach((f,j)=>f.value=lama[i]?.[j]??''))}
 $('#itkLahir').max=ymd(today0());
 $('#itkN').addEventListener('input',pesertaItk);
-$('#itkKal').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=iAktif=+b.dataset.m;if(iF('mode')==='pilih'){if(iPilih.has(m))iPilih.delete(m);else if(muatM(m))iPilih.add(m)}renderItk();$(`#itkKal [data-m="${m}"]`).focus()});
-$('#fItk').addEventListener('change',e=>{if(e.target.name==='mode'||e.target.name==='jk'||e.target.closest('#itkLain select'))renderItk()});
+$('#itkKal').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=iAktif=+b.dataset.m;if(iF('mode')==='pilih'){if(iPilih.has(m))iPilih.delete(m);else if(!lewat(m))iPilih.add(m)}renderItk();$(`#itkKal [data-m="${m}"]`).focus()});
+$('#fItk').addEventListener('change',e=>{if(e.target.name==='mode')renderItk()});
 /* daftar provinsi dan kota baru diunduh saat formnya disentuh */
 let WIL=null;const muatWil=async()=>{if(WIL)return;WIL={};try{const r=await fetch('wilayah.json');if(!r.ok)throw new Error(r.status);WIL=await r.json();$('#itkProv').insertAdjacentHTML('beforeend',Object.keys(WIL).map(x=>`<option>${esc(x)}</option>`).join(''))}catch(e){console.warn(e);WIL=null}};
 $('#fItk').addEventListener('focusin',muatWil);$('#fItk').addEventListener('pointerdown',muatWil);
 $('#itkProv').addEventListener('change',()=>{const l=WIL?.[$('#itkProv').value]||[];$('#itkKota').disabled=!l.length;$('#itkKota').innerHTML=`<option value="">${l.length?'Pilih kabupaten/kota':'Pilih provinsi dulu'}</option>`+l.map(x=>`<option>${esc(x)}</option>`).join('')});
 $('#fItk').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ml=malamItk();if(!ml.length){iAktif=0;$('#itkKal').scrollIntoView({block:'center'});return toast('Pilih dulu tanggal itikaf di kalender.')}
- if(ml.some(m=>!muatM(m))){$('#itkKal').scrollIntoView({block:'center'});return toast($('#itkPesan').textContent)}
  const nama=$('#itkName').value.trim(),wa=$('#itkWa').value,peserta=[{nama,lahir:$('#itkLahir').value,gender:iF('jk')},...[...document.querySelectorAll('#itkLain [data-p]')].map(x=>{const[n,l,g]=[...x.querySelectorAll('input,select')].map(i=>i.value);return{nama:n,lahir:l,gender:g}})],tipe=iF('tipe');
  kirim(f,async()=>{try{const r=await rpc('daftar_itikaf',{p:{tipe,malam:ml,wa,peserta,email:$('#itkEmail').value,instagram:$('#itkIg').value,provinsi:$('#itkProv').value,kota:$('#itkKota').value,sumber:$('#itkSumber').value,promo:$('#itkPromo').checked,setuju:$('#itkOk').checked&&$('#itkData').checked}});
-  f.reset();iPilih.clear();$('#itkKota').disabled=true;pesertaItk();hasilItk({r,ml,tipe,nama,wa,n:peserta.length})}finally{await muatItk()}}).then(renderItk)});
-/* sesudah reservasi: nomor, lalu tawaran donasi yang sukarela */
-function hasilItk(h){$('#itkIsi').hidden=true;$('#itkHasil').innerHTML=`<h1>Reservasi terkirim</h1><div class="result"><div class="small">Nomor reservasi</div><div class="big">${esc(h.r)}</div><p class="small" style="margin:12px 0 0">${esc(h.tipe)}, ${h.n} orang, ${h.ml.length===10?'semua 10 malam':'malam ke-'+h.ml.join(', ')}. Menunggu verifikasi panitia. Tunjukkan nomor ini saat check-in malam ke-${h.ml[0]}, ${fmtD(mDate(h.ml[0]))}.</p></div>
+  f.reset();iPilih.clear();$('#itkKota').disabled=true;pesertaItk();renderItk();hasilItk({r,ml,tipe,nama,wa,n:peserta.length})}finally{await muatItk()}}).then(renderItk)});
+/* kode check-in: isinya nomor reservasi saja, dipindai panitia di web admin. Digambar jadi satu gambar supaya bisa disimpan */
+let qrMuat;const muatQrLib=()=>qrMuat||=new Promise((ok,no)=>{const x=document.createElement('script');x.src='qrcode-generator-1.4.4.js';x.onload=ok;x.onerror=()=>{qrMuat=null;x.remove();no(new Error('qr'))};document.head.append(x)});
+async function tiketItk(k,ref,baris=[]){k.innerHTML='<p class="small mute">Menyiapkan barcode...</p>';try{await muatQrLib();const q=qrcode(0,'M');q.addData(ref);q.make();const n=q.getModuleCount(),u=Math.floor(520/n),c=document.createElement('canvas'),x=c.getContext('2d'),l=720,x0=Math.round((l-u*n)/2),t0=120;c.width=l;c.height=t0+u*n+80+baris.length*44+30;
+  x.fillStyle='#fff';x.fillRect(0,0,l,c.height);x.fillStyle='#000';x.textAlign='center';x.font='600 34px Inter,Arial,sans-serif';x.fillText('Itikaf Masjid Al Lathiif',l/2,70,l-60);
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(x0+j*u,t0+i*u,u,u);
+  x.font='600 40px Inter,Arial,sans-serif';x.fillText(ref,l/2,t0+u*n+62,l-60);x.font='400 28px Inter,Arial,sans-serif';baris.forEach((b,i)=>x.fillText(b,l/2,t0+u*n+112+i*44,l-60));
+  const d=c.toDataURL('image/png');k.innerHTML=`<img src="${d}" alt="Barcode check-in ${esc(ref)}" style="display:block;width:min(100%,340px);margin:0 auto 14px;border-radius:14px;border:1px solid var(--line)"><p style="text-align:center;margin:0 auto"><a class="btn" download="itikaf-${esc(ref)}.png" href="${d}">Simpan barcode</a></p>`}
+ catch(e){console.warn(e);k.innerHTML=`<p class="small">Barcode belum bisa ditampilkan. Tunjukkan nomor <b>${esc(ref)}</b> saat check-in.</p>`}}
+/* sesudah reservasi: barcode, lalu tawaran donasi yang sukarela */
+function hasilItk(h){$('#itkIsi').hidden=true;const mlm=h.ml.length===10?'Semua 10 malam':'Malam ke-'+h.ml.join(', ');$('#itkHasil').innerHTML=`<h1>Reservasi berhasil</h1><p>Simpan barcode ini dan tunjukkan ke panitia saat datang pertama kali, malam ke-${h.ml[0]}, ${fmtD(mDate(h.ml[0]))}. Satu barcode berlaku untuk ${h.n>1?'semua '+h.n+' orang dalam reservasi ini':'reservasi ini'}.</p><div id="itkTiket"></div><p class="small mute" style="margin-top:14px">Barcode hilang? Buka <a href="#daftar">Cek status</a> dan masukkan nomor ${esc(h.r)}.</p>
  <div class="card" style="margin-top:20px"><h3>Ingin ikut mendukung Program Ramadhan?</h3><p class="small mute">Sukarela. Reservasi Anda sudah tercatat, berdonasi atau tidak.</p>${QR?(()=>{const u=db.storage.from('qris').getPublicUrl(QR.berkas).data.publicUrl;return`<img src="${esc(u)}" alt="QRIS donasi atas nama ${esc(QR.atas_nama)}" style="display:block;width:min(100%,300px);background:#fff;border-radius:14px;margin:0 auto 10px"><p class="small" style="text-align:center;margin:0 auto 6px">a.n. <b>${esc(QR.atas_nama)}</b><br><span class="mute">Pastikan nama ini muncul di aplikasi sebelum membayar.</span></p><p style="text-align:center;margin:0 auto 14px"><a class="btn sm ghost" href="${esc(u)}?download=qris-masjid-al-lathiif.png">Simpan gambar QRIS</a></p>
  <form id="fItkDon"><label for="itkDon">Sudah berdonasi? Tulis nominalnya supaya dicatat bendahara (Rp)<input id="itkDon" inputmode="numeric" required placeholder="100000"></label><button class="btn">Kabari bendahara</button></form>`})():'<p class="small">QRIS donasi menyusul.</p><a class="btn ghost" href="#donasi">Cara donasi lainnya</a>'}</div>
  <p style="margin-top:20px"><button type="button" class="btn ghost" id="itkLagi">Buat reservasi lain</button></p>`;
+ tiketItk($('#itkTiket'),h.r,[h.nama+(h.n>1?` dan ${h.n-1} orang lain`:''),h.tipe,mlm]);
  $('#itkLagi').onclick=()=>{$('#itkHasil').innerHTML='';$('#itkIsi').hidden=false;scrollTo(0,0)};
  const d=$('#fItkDon');if(d)d.onsubmit=e=>{e.preventDefault();const n=+$('#itkDon').value.replace(/\D/g,'');if(!n)return toast('Nominal belum diisi.');kirim(d,async()=>{const r=await rpc('donasi',{p_pos:QR.pos,p_kategori:'Donasi Program Ramadhan (QRIS)',p_nama:h.nama,p_nominal:n,p_wa:h.wa});d.outerHTML=`<p class="small" style="margin:0"><b>Terima kasih, semoga menjadi amal jariyah.</b> ${rp(n)} tercatat dengan nomor <b>${esc(r)}</b> dan akan dicocokkan bendahara.</p>`})};
  scrollTo(0,0)}
@@ -964,7 +967,7 @@ const banTimer=setInterval(()=>{if(!$('#p-agenda').hidden&&!agDetail&&!ban.match
 
 /* profil, layanan, qurban, media */
 $('#bidang').innerHTML='<p class="mute">Memuat bidang...</p>';
-const LAYANAN=[['Pendaftaran program','Pilih tanggal di kalender, terima nomor referensi.','#daftar','Daftar'],['Reservasi itikaf','10 malam terakhir, cukup sekali check-in.','#itikaf','Reservasi'],['Kalkulator zakat','Fitrah, maal, perdagangan, dan fidyah.','#kalkulator','Hitung'],['Donasi dan ZISWAF','Tercatat per pos dana, diverifikasi bendahara.','#donasi','Donasi'],['Qurban','Kambing, sapi utuh, atau patungan sapi 1/7.','#qurban','Daftar qurban'],['Cek status','Pendaftaran, itikaf, donasi, dan qurban.','#daftar','Cek'],['Peminjaman ruang','Ajukan ploting ruangan lewat sekretariat; jadwal bentrok otomatis ditolak.','#kontak','Hubungi sekretariat'],['Laporan dana','Ringkasan penerimaan dan pengeluaran per pos.','#laporan','Lihat laporan'],['Jadwal kegiatan','Kajian, ngaji, dan khatib Jumat.','#kegiatan','Lihat jadwal'],['Kontak dan bantuan','FAQ, kanal resmi, dan pemberitahuan privasi.','#kontak','Buka']];
+const LAYANAN=[['Pendaftaran program','Pilih tanggal di kalender, terima nomor referensi.','#daftar','Daftar'],['Reservasi itikaf','10 malam terakhir, langsung dapat barcode check-in.','#itikaf','Reservasi'],['Kalkulator zakat','Fitrah, maal, perdagangan, dan fidyah.','#kalkulator','Hitung'],['Donasi dan ZISWAF','Tercatat per pos dana, diverifikasi bendahara.','#donasi','Donasi'],['Qurban','Kambing, sapi utuh, atau patungan sapi 1/7.','#qurban','Daftar qurban'],['Cek status','Pendaftaran, itikaf, donasi, dan qurban.','#daftar','Cek'],['Peminjaman ruang','Ajukan ploting ruangan lewat sekretariat; jadwal bentrok otomatis ditolak.','#kontak','Hubungi sekretariat'],['Laporan dana','Ringkasan penerimaan dan pengeluaran per pos.','#laporan','Lihat laporan'],['Jadwal kegiatan','Kajian, ngaji, dan khatib Jumat.','#kegiatan','Lihat jadwal'],['Kontak dan bantuan','FAQ, kanal resmi, dan pemberitahuan privasi.','#kontak','Buka']];
 $('#layanan').innerHTML=LAYANAN.map(l=>`<a class="card svc" href="${l[2]}"><h3 style="margin:0">${esc(l[0])}</h3><span class="small mute">${esc(l[1])}</span><span class="go">${esc(l[3])} ›</span></a>`).join('');
 /* harga dan pilihan dibaca dari tabel qurban_pilihan (diatur di web admin) */
 let QP=[],qMsg='Memuat harga...',QN=null; // QN: jumlah pendaftar per id pilihan, null = belum termuat
