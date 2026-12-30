@@ -68,7 +68,7 @@ Kampanye ada di `kampanye_donasi`, dibaca situs lewat `kampanye_publik()`. Trans
 
 ## Kepengurusan
 
-Susunan ada di `struktur`, diatur di menu Data masjid, dan dibaca situs lewat `struktur_publik()`. Nama pejabat hanya dikirim ke publik kalau `izin_nama` aktif.
+Susunan ada di `struktur`, diatur di menu Data masjid, dan dibaca situs lewat `struktur_publik()`. Nama pejabat hanya dikirim ke publik kalau `izin_nama` aktif. `posisi` menentukan letak di bagan; `induk` hanya dipakai bagan untuk posisi pelaksana.
 
 ## Bidang
 
