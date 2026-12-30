@@ -379,7 +379,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 </svg></div>
 <div class="band"><div class="wrap">
 <h2>Pilihan hewan</h2><div class="grid" id="qOpts" style="margin-top:12px"></div>
-<p class="small mute" style="margin-top:12px">Harga contoh, menunggu ketetapan panitia qurban.</p>
+<p class="small mute" style="margin-top:12px" id="qNote" hidden>Harga bertanda perkiraan masih menunggu ketetapan panitia qurban.</p>
 <div class="two" style="margin-top:36px">
 <div><h2>Kelompok sapi patungan</h2><p class="mute small">Satu sapi untuk tujuh shohibul qurban. Kelompok baru dibuka saat kelompok sebelumnya penuh.</p><div id="qGroups"></div>
 <h2 style="margin-top:32px">Alur</h2><ol class="misi" style="margin-top:8px">
@@ -540,7 +540,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 
 <footer class="foot band"><div class="wrap">
 <img class="logoimg" src="logo.png" alt="Al Lathiif" style="width:130px;height:auto;margin-bottom:14px">
-<p>Nominal qurban dan parameter kalkulator di situs ini adalah contoh sampai disahkan DKM. Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
+<p>Parameter kalkulator di situs ini adalah contoh sampai disahkan DKM. Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:20px">
 <div><b>Jelajahi</b><a href="#kegiatan">Kegiatan</a><a href="#program">Program kolaborasi</a><a href="#ramadhan">Ramadhan</a><a href="#qurban">Qurban</a><a href="#media">Media</a></div>
 <div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a></div>
@@ -611,7 +611,7 @@ const seed=()=>({
 let S;
 if(!S||!S.param)S=seed();
 const save=()=>{};
-S.tx=[];S.reg=[];S.itk=[];S.don=[];S.khatib=[];S.audit=[];S.book=[];
+S.qurban=[];S.tx=[];S.reg=[];S.itk=[];S.don=[];S.khatib=[];S.audit=[];S.book=[];
 const db=window.supabase&&window.supabase.createClient('https://bnxbfnsojlouzxsmckuy.supabase.co','sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr',{auth:{persistSession:false,storageKey:'publik'}});
 async function rpc(fn,args){if(!db)throw new Error('Server tidak terjangkau');const{data,error}=await db.rpc(fn,args);if(error)throw new Error(error.message);return data}
 async function kirim(form,fn){const b=form.querySelector('button.btn:last-of-type')||form.querySelector('button');if(b.disabled)return;b.disabled=true;
@@ -791,12 +791,15 @@ const BIDANG=[['Dakwah dan kajian','Kajian','After Work, Re-Life, Kajian Subuh W
 $('#bidang').innerHTML=BIDANG.map(b=>`<div class="card"><h3>${esc(b[0])}</h3><p class="small mute" style="margin:0">${esc(b[2])}</p></div>`).join('');
 const LAYANAN=[['Pendaftaran program','Pilih tanggal di kalender, terima nomor referensi.','#daftar','Daftar'],['Reservasi itikaf','10 malam terakhir, cukup sekali check-in.','#itikaf','Reservasi'],['Kalkulator zakat','Fitrah, maal, perdagangan, dan fidyah.','#kalkulator','Hitung'],['Donasi dan ZISWAF','Tercatat per pos dana, diverifikasi bendahara.','#donasi','Donasi'],['Qurban','Kambing, sapi utuh, atau patungan sapi 1/7.','#qurban','Daftar qurban'],['Cek status','Pendaftaran, itikaf, donasi, dan qurban.','#daftar','Cek'],['Peminjaman ruang','Ajukan ploting ruangan lewat sekretariat; jadwal bentrok otomatis ditolak.','#kontak','Hubungi sekretariat'],['Laporan dana','Ringkasan penerimaan dan pengeluaran per pos.','#laporan','Lihat laporan'],['Jadwal kegiatan','Kajian, ngaji, dan khatib Jumat.','#kegiatan','Lihat jadwal'],['Kontak dan bantuan','FAQ, kanal resmi, dan pemberitahuan privasi.','#kontak','Buka']];
 $('#layanan').innerHTML=LAYANAN.map(l=>`<a class="card svc" href="${l[2]}"><h3 style="margin:0">${esc(l[0])}</h3><span class="small mute">${esc(l[1])}</span><span class="go">${esc(l[3])} ›</span></a>`).join('');
-const QOPT=[['Kambing atau domba','kambing',3500000,'Untuk 1 orang. Minimal 1 tahun.'],['Sapi utuh','sapi',24500000,'Untuk 1 orang atau keluarga hingga 7 nama.'],['Patungan sapi 1/7','patungan',3500000,'Bergabung dalam kelompok 7 orang.']];
-if(!S.qurban){S.qurban=[...'ABCDE'].map((c,i)=>({ref:'QRB-'+c+'1X2'+i,jenis:'patungan',name:['Keluarga Ahmad','Hamba Allah','Bu Siti','Pak Dedi','Keluarga Rahman'][i],wa:'08xx',st:i<3?'confirmed':'pending'})).concat([{ref:'QRB-K7M2P',jenis:'kambing',name:'Pak Yusuf',wa:'08xx',st:'confirmed'}]);save()}
-$('#qJenis').innerHTML=QOPT.map(q=>`<option value="${q[1]}">${q[0]} (${rp(q[2])})</option>`).join('');
-function renderQurban(){const cnt=k=>S.qurban.filter(x=>x.jenis===k&&x.st!=='rejected').length;
- $('#qOpts').innerHTML=QOPT.map(q=>`<div class="card"><h3>${q[0]}</h3><div style="font-size:28px;font-weight:600;letter-spacing:-.02em" class="nw">${rp(q[2])}</div><p class="small mute">${q[3]}</p><span class="tag ok">${cnt(q[1])} terdaftar</span></div>`).join('');
- const n=cnt('patungan'),g=Math.max(1,Math.ceil((n+1)/7));let h='';
+/* harga dan pilihan dibaca dari tabel qurban_pilihan (diatur di web admin) */
+let QP=[],qMsg='Memuat harga...';
+const isPat=n=>/patungan/i.test(n);
+function renderQurban(){const cnt=f=>S.qurban.filter(x=>f(x.jenis)&&x.st!=='rejected').length,buka=QP.filter(q=>q.buka),pilih=$('#qJenis').value;
+ $('#qJenis').innerHTML=buka.map(q=>`<option value="${esc(q.nama)}">${esc(q.nama)} (${rp(q.harga)})</option>`).join('')||`<option value="">${qMsg||'Pendaftaran belum dibuka'}</option>`;
+ if(buka.some(q=>q.nama===pilih))$('#qJenis').value=pilih;$('#fQ button').disabled=!buka.length;
+ $('#qOpts').innerHTML=QP.map(q=>`<div class="card"><h3>${esc(q.nama)}</h3><div style="font-size:28px;font-weight:600;letter-spacing:-.02em" class="nw">${rp(q.harga)}</div>${q.disahkan?'':'<p class="small mute" style="margin:0">Perkiraan harga</p>'}<p class="small mute">${esc(q.keterangan||'')}</p><span class="tag ${q.buka?'ok':''}">${q.buka?cnt(n=>n===q.nama)+' terdaftar':'Pendaftaran ditutup'}</span></div>`).join('')||`<p class="mute">${qMsg||'Pilihan hewan menyusul.'}</p>`;
+ $('#qNote').hidden=!QP.some(q=>!q.disahkan);
+ const n=cnt(isPat),g=Math.max(1,Math.ceil((n+1)/7));let h='';
  for(let i=0;i<g;i++){const f=Math.min(7,Math.max(0,n-i*7));h+=`<div class="card" style="margin-top:10px"><div class="row" style="justify-content:space-between"><b>Sapi kelompok ${i+1}</b><span class="small ${f===7?'':'mute'}">${f===7?'Penuh':f+' dari 7 terisi'}</span></div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px">${Array.from({length:7},(_,k)=>`<i style="height:14px;border-radius:7px;background:${k<f?'var(--em)':'var(--line)'}"></i>`).join('')}</div></div>`}
  $('#qGroups').innerHTML=h}
 $('#fQ').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
@@ -835,7 +838,9 @@ function route(){const h=location.hash.slice(1);const isEv=/^acara-[a-z0-9-]+$/.
  if(sec&&pg==='profil'&&h!=='tentang')requestAnimationFrame(()=>sec.scrollIntoView());else if(h)window.scrollTo(0,0)}
 $('#menuBtn').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
 addEventListener('hashchange',route);
-S.qurban=[];renderReg();calcForm();renderAll();route();
+renderReg();calcForm();renderAll();route();
+(async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('qurban_pilihan').select('*').eq('terbit',true).order('id');if(error)throw error;QP=data;qMsg=''}
+ catch(e){console.warn(e);qMsg='Harga belum bisa dimuat. Coba muat ulang halaman.'}renderQurban()})();
 (async()=>{if(!db){ramMsg='Jadwal belum bisa dimuat.';return renderRamadan()}
  try{const h=await Promise.all([db.from('ramadan_pengaturan').select('*').maybeSingle(),db.from('ramadan_program').select('id,nama,deskripsi_web').eq('terbit',true).order('id'),db.from('ramadan_jadwal').select('id,program,tanggal,mulai,imam,pengisi,menu,porsi,daftar').eq('terbit',true)]);
   for(const x of h)if(x.error)throw x.error;

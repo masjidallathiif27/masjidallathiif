@@ -41,3 +41,8 @@ Halaman Ramadhan dibaca dari `ramadan_pengaturan` (tanggal 1 Ramadan), `ramadan_
 Kolom `vendor`, `catatan`, dan `keterangan` tidak diberi izin baca ke publik, jadi situs harus menyebut
 nama kolomnya satu per satu; `select('*')` akan ditolak.
 Baris masuk bagian Tarawih atau Iftar dan sahur berdasarkan kata itu di nama programnya.
+
+## Qurban
+
+Harga dan pilihan hewan dibaca dari `qurban_pilihan`, diatur di web admin menu Qurban.
+Pilihan yang namanya memuat kata "patungan" dihitung ke kelompok sapi patungan.
