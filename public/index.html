@@ -494,11 +494,13 @@ input[type=checkbox]{accent-color:var(--blue)}
 <label for="donCat">Kategori<select id="donCat"></select></label>
 <div id="sdk" hidden style="display:grid;gap:14px">
 <fieldset><legend>Bentuk sedekah</legend><div class="pil" id="sdkK"></div></fieldset>
-<label for="sdkU">Untuk<select id="sdkU"><option>Iftar Ramadhan</option><option>Sahur Ramadhan</option><option>Umum</option></select></label>
+<label for="sdkU">Untuk<select id="sdkU"><option>Iftar Ramadhan</option><option>Sahur Ramadhan</option><option>Iftar Shaum Sunnah</option><option>Umum</option></select></label>
 <div id="sdkB" style="display:grid;gap:14px"></div></div>
 <label for="donKamp" id="donKampL" hidden>Untuk kampanye<select id="donKamp"></select></label>
 <label for="donAmt" id="donAmtL">Nominal (Rp)<input id="donAmt" inputmode="numeric" required placeholder="100000"></label>
 <label for="donName">Nama (boleh "Hamba Allah")<input id="donName" required maxlength="100"></label>
+<label for="sdkUs" id="sdkUsL" hidden>Nama usaha (opsional)<input id="sdkUs" maxlength="100" autocomplete="organization" placeholder="Misalnya: Katering Berkah"></label>
+<label for="sdkAl" id="sdkAlL" hidden>Alamat pengirim (opsional)<textarea id="sdkAl" rows="2" maxlength="300" autocomplete="street-address"></textarea></label>
 <label for="donWa">Nomor WhatsApp untuk konfirmasi<input id="donWa" inputmode="tel" required></label>
 <p class="small mute" id="donBukti"></p>
 <label class="chk"><input type="checkbox" id="donOk" required> Saya setuju data ini dipakai untuk mengurus donasi atau sedekah saya.</label>
@@ -749,7 +751,7 @@ function pilihKamp(id){const l=(KP||[]).filter(k=>k.pos===posKat());$('#donKampL
 const SDK={'Uang':'Transfer atau tunai','Makanan berat':'Nasi kotak dan sejenisnya','Makanan ringan':'Kue basah, takjil, kurma','Minuman':'Air mineral, teh, dan lainnya','Jasa':'Tenaga atau keahlian','Lain-lain':'Selain yang di atas'};
 $('#sdkK').innerHTML=Object.entries(SDK).map(([k,t],i)=>`<label><input type="radio" name="sdk" value="${k}"${i?'':' checked'}><span><b>${k}</b><small>${t}</small></span></label>`).join('');
 const sdkIni=()=>$('#donCat').value==='Sedekah'?$('#fDon').elements.sdk.value:'Uang';
-function renderSdk(){const sd=$('#donCat').value==='Sedekah',k=sdkIni(),uang=k==='Uang';$('#sdk').hidden=!sd;$('#donAmtL').hidden=!uang;$('#donAmt').required=uang;$('#donBukti').hidden=!uang;if(uang)pilihKamp(+$('#donKamp').value);else $('#donKampL').hidden=true;$('#fDon>button').textContent=uang?'Kirim konfirmasi':'Kirim sedekah';
+function renderSdk(){const sd=$('#donCat').value==='Sedekah',k=sdkIni(),uang=k==='Uang';$('#sdk').hidden=$('#sdkUsL').hidden=!sd;$('#sdkAlL').hidden=uang;$('#donAmtL').hidden=!uang;$('#donAmt').required=uang;$('#donBukti').hidden=!uang;if(uang)pilihKamp(+$('#donKamp').value);else $('#donKampL').hidden=true;$('#fDon>button').textContent=uang?'Kirim konfirmasi':'Kirim sedekah';
  if($('#sdkB').dataset.k===k)return;$('#sdkB').dataset.k=k;const pil=(id,l,a)=>`<label for="${id}">${l}<select id="${id}">${a.map(x=>`<option>${x}</option>`).join('')}</select></label>`,jml=(l,wajib,langkah='1')=>`<label for="sdkJ">${l}<input id="sdkJ" type="number" inputmode="decimal" min="${langkah==='1'?1:'0.1'}" max="1000000" step="${langkah}"${wajib?' required':''}></label>`,brg=(l,ph)=>`<label for="sdkN">${l}<input id="sdkN" required maxlength="150" placeholder="${ph}"></label>`;
  $('#sdkB').innerHTML=uang?'':({'Makanan berat':()=>brg('Menu','Misalnya: nasi ayam')+jml('Berapa porsi?',1),
   'Makanan ringan':()=>pil('sdkJenis','Jenis',['Takjil','Kue basah','Kurma','Makanan ringan'])+`<label for="sdkN">Keterangan (opsional)<input id="sdkN" maxlength="150" placeholder="Misalnya: risol dan lontong"></label><div class="dua">${jml('Berapa banyak?',1)}${pil('sdkS','Satuan',['pcs','kg'])}</div>`,
@@ -761,7 +763,7 @@ $('#donCat').addEventListener('change',()=>{pilihKamp();renderSdk()});$('#sdkK')
 document.addEventListener('click',e=>{const a=e.target.closest('[data-sedekah]');if(!a)return;$('#donCat').value='Sedekah';$('#sdkU').value=a.dataset.sedekah;pilihKamp();renderSdk()});
 async function kirimBarang(k){const v=i=>$(i)?.value.trim()||'',n=v('#sdkN'),jn=v('#sdkJenis'),j=v('#sdkJ'),sat=k==='Makanan berat'?'porsi':k==='Jasa'?'orang':v('#sdkS');
  if(k==='Lain-lain'&&!!j!==!!sat)throw new Error('isi jumlah dan satuannya, atau kosongkan keduanya');
- const barang=[jn,n].filter(Boolean).join(': '),untuk=$('#sdkU').value,r=await rpc('kirim_sedekah',{p:{kelompok:k,untuk,barang,jumlah:j,satuan:j?sat:'',tanggal:v('#sdkT'),nama:v('#donName'),wa:v('#donWa'),catatan:v('#sdkC')}});
+ const barang=[jn,n].filter(Boolean).join(': '),untuk=$('#sdkU').value,r=await rpc('kirim_sedekah',{p:{kelompok:k,untuk,barang,jumlah:j,satuan:j?sat:'',tanggal:v('#sdkT'),nama:v('#donName'),wa:v('#donWa'),catatan:v('#sdkC'),usaha:v('#sdkUs'),alamat:v('#sdkAl')}});
  donRef='';delete $('#sdkB').dataset.k;$('#donOk').checked=false;renderSdk();
  $('#donOut').innerHTML=`<div class="result"><div class="small" style="color:#a1a1a6">Nomor sedekah</div><div class="big">${esc(r)}</div><p class="small" style="margin:10px 0 0">Terima kasih. ${esc(barang)}${j?`, ${(+j).toLocaleString('id-ID')} ${esc(sat)}`:''}${untuk==='Umum'?'':' untuk '+untuk}. Panitia akan menghubungi Anda lewat WhatsApp. Simpan nomor ini untuk cek status.</p></div>`;$('#donOut').scrollIntoView({block:'center'})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-kamp]');if(!a)return;const k=KP.find(x=>x.id===+a.dataset.kamp);if(posKat()!==k.pos)$('#donCat').value=ZIS.find(z=>z[1]===k.pos)[0];pilihKamp(k.id);if(!$('#p-donasi').hidden){e.preventDefault();$('#donAmt').focus()}});
@@ -770,7 +772,7 @@ function renderCamps(){const h=KP?.length?KP.map(k=>{const pc=Math.floor(k.terku
  $('#camps').innerHTML=h?h.slice(0,2).join(''):kosong;$('#camps2').innerHTML=h?h.join('')+'<p class="small mute" style="margin:0">Dana dihitung setelah diverifikasi bendahara dan disetujui ketua DKM.</p>':kosong}
 async function muatKamp(){try{KP=await rpc('kampanye_publik')}catch(e){console.warn(e);KP=null;kpMsg='Kampanye belum bisa dimuat. Coba muat ulang halaman.'}renderCamps();pilihKamp(+$('#donKamp').value)}
 $('#fDon').addEventListener('submit',e=>{e.preventDefault();const f=e.target,sk=sdkIni();if(sk!=='Uang')return kirim(f,()=>kirimBarang(sk));const amt=+$('#donAmt').value.replace(/\D/g,'');if(!amt)return toast('Nominal belum diisi.');
- const cat=$('#donCat').value;kirim(f,async()=>{const r=await rpc('donasi',{p_pos:ZIS.find(z=>z[0]===cat)[1],p_kategori:cat==='Sedekah'&&$('#sdkU').value!=='Umum'?'Sedekah uang untuk '+$('#sdkU').value:cat,p_nama:$('#donName').value,p_nominal:amt,p_wa:$('#donWa').value,...($('#donKamp').value?{p_kampanye:+$('#donKamp').value}:{})});
+ const cat=$('#donCat').value;kirim(f,async()=>{const r=await rpc('donasi',{p_pos:ZIS.find(z=>z[0]===cat)[1],p_kategori:cat==='Sedekah'&&$('#sdkU').value!=='Umum'?'Sedekah uang untuk '+$('#sdkU').value:cat,p_nama:$('#donName').value+(cat==='Sedekah'&&$('#sdkUs').value.trim()?` (${$('#sdkUs').value.trim()})`:''),p_nominal:amt,p_wa:$('#donWa').value,...($('#donKamp').value?{p_kampanye:+$('#donKamp').value}:{})});
  f.reset();pilihKamp();renderSdk();donRef=r;renderKB()})});
 
 /* kalkulator */
