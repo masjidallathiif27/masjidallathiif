@@ -52,9 +52,13 @@ Jumlah pendaftar berasal dari fungsi `jumlah_qurban()`, yang hanya mengembalikan
 
 Parameter dibaca dari `zakat_parameter` (satu baris), diatur ketua atau bendahara di menu Keuangan ZISWAF. Tarif 2,5% tetap di kode situs.
 
-## Kuota itikaf
+## Reservasi itikaf
 
-Kuota dan buka/tutup reservasi ada di `itikaf_pengaturan` (satu baris), diatur di menu Ramadan. Fungsi `daftar()` membaca tabel yang sama untuk menolak pendaftar saat penuh atau ditutup.
+Kuota per malam, syarat, dan buka/tutup reservasi ada di `itikaf_pengaturan` (satu baris), diatur di menu Ramadan. Form publik memanggil `daftar_itikaf()`, yang memeriksa kuota per orang per malam; sisa tempat dari `kuota_itikaf_malam()`. Yang disimpan nomor malamnya (21-30), tanggalnya dihitung dari 1 Ramadan. Pemateri dan imam tiap malam dibaca dari `ramadan_jadwal`. Data peserta di `registrations.detail` tidak disalin ke `audit`.
+
+QRIS donasi (`qris_donasi`, bucket `qris`) mengikuti aturan rekening: baru tampil setelah disahkan ketua, dan setiap perubahan membatalkan pengesahan.
+
+`public/wilayah.json` diolah dari [idn-area-data](https://github.com/fityannugroho/idn-area-data) 4.0.1, lisensi Open Database License (ODbL).
 
 ## Rekening donasi
 
