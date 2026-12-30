@@ -69,3 +69,7 @@ Kampanye ada di `kampanye_donasi`, dibaca situs lewat `kampanye_publik()`. Trans
 ## Kepengurusan
 
 Susunan ada di `struktur`, diatur di menu Data masjid, dan dibaca situs lewat `struktur_publik()`. Nama pejabat hanya dikirim ke publik kalau `izin_nama` aktif.
+
+## Bidang
+
+Daftar bidang di halaman Profile dibaca dari tabel `bidang`, diatur di menu Data masjid.

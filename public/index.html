@@ -827,8 +827,7 @@ ban.addEventListener('scroll',()=>{const i=Math.round(ban.scrollLeft/(ban.client
 const banTimer=setInterval(()=>{if(!$('#p-agenda').hidden&&!agDetail&&!ban.matches(':hover')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)banGo(banI+1)},6000);
 
 /* profil, layanan, qurban, media */
-const BIDANG=[['Dakwah dan kajian','Kajian','After Work, Re-Life, Kajian Subuh Warga, Majelis Konspirasi'],['Pemuda','Pemuda','Good Way Saturday dan kajian pemuda'],['Pendidikan Al-Qur\'an','Ngaji','Tahsin Qur\'an dan halaqah NDA'],['Akhwat dan majelis taklim','Akhwat','Akhwat Al Lathiif, MT Al Hidayah, MT Fatun Nisa, MT Ummul Khoir, MT Marathus Sholihah, MT Muslimah'],['Kolaborasi dan kemitraan','','Bersama komunitas, dari Triplequl Project sampai Soul Sister'],['Keuangan dan ZISWAF','','Enam pos dana: operasional, zakat, wakaf, pelayanan jemaah, bank infaq, wakaf produktif'],['Ramadhan dan hari besar','','Program Ramadhan, itikaf, Idul Fitri, dan qurban'],['Kesekretariatan','','Jadwal kegiatan, ploting ruangan, arsip, dan struktur organisasi'],['Kemakmuran masjid','','Marbot, kebersihan, dan kesiapan ruang ibadah']];
-$('#bidang').innerHTML=BIDANG.map(b=>`<div class="card"><h3>${esc(b[0])}</h3><p class="small mute" style="margin:0">${esc(b[2])}</p></div>`).join('');
+$('#bidang').innerHTML='<p class="mute">Memuat bidang...</p>';
 const LAYANAN=[['Pendaftaran program','Pilih tanggal di kalender, terima nomor referensi.','#daftar','Daftar'],['Reservasi itikaf','10 malam terakhir, cukup sekali check-in.','#itikaf','Reservasi'],['Kalkulator zakat','Fitrah, maal, perdagangan, dan fidyah.','#kalkulator','Hitung'],['Donasi dan ZISWAF','Tercatat per pos dana, diverifikasi bendahara.','#donasi','Donasi'],['Qurban','Kambing, sapi utuh, atau patungan sapi 1/7.','#qurban','Daftar qurban'],['Cek status','Pendaftaran, itikaf, donasi, dan qurban.','#daftar','Cek'],['Peminjaman ruang','Ajukan ploting ruangan lewat sekretariat; jadwal bentrok otomatis ditolak.','#kontak','Hubungi sekretariat'],['Laporan dana','Ringkasan penerimaan dan pengeluaran per pos.','#laporan','Lihat laporan'],['Jadwal kegiatan','Kajian, ngaji, dan khatib Jumat.','#kegiatan','Lihat jadwal'],['Kontak dan bantuan','FAQ, kanal resmi, dan pemberitahuan privasi.','#kontak','Buka']];
 $('#layanan').innerHTML=LAYANAN.map(l=>`<a class="card svc" href="${l[2]}"><h3 style="margin:0">${esc(l[0])}</h3><span class="small mute">${esc(l[1])}</span><span class="go">${esc(l[3])} ›</span></a>`).join('');
 /* harga dan pilihan dibaca dari tabel qurban_pilihan (diatur di web admin) */
@@ -884,6 +883,10 @@ renderReg();calcForm();renderAll();route();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('zakat_parameter').select('*').maybeSingle();if(error)throw error;ZP=data;if(!ZP)zMsg='Parameter belum diisi pengurus.'}
  catch(e){console.warn(e);zMsg='Parameter belum bisa dimuat. Coba muat ulang halaman.'}calc();renderChips()})();
 muatItk();muatKamp();
+/* bidang diatur di web admin, menu Data masjid */
+(async()=>{let h;try{if(!db)throw new Error('offline');const{data,error}=await db.from('bidang').select('id,nama,keterangan').eq('terbit',true).order('urutan').order('id');if(error)throw error;
+ h=data.map(b=>`<div class="card"><h3>${esc(b.nama)}</h3><p class="small mute" style="margin:0">${esc(b.keterangan||'')}</p></div>`).join('')||'<p class="mute">Daftar bidang menyusul.</p>'}
+ catch(e){console.warn(e);h='<p class="mute">Daftar bidang belum bisa dimuat. Coba muat ulang halaman.</p>'}$('#bidang').innerHTML=h})();
 rpc('struktur_publik').then(renderOrg).catch(e=>{console.warn(e);$('#org').innerHTML='<p class="mute">Susunan pengurus belum bisa dimuat. Coba muat ulang halaman.</p>'});
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('kontak_bendahara').select('nomor,nama').eq('tampil',true).maybeSingle();if(error)throw error;KB=data}catch(e){console.warn(e)}renderKB()})();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('rekening_donasi').select('id,bank,nomor,atas_nama,peruntukan').eq('terbit',true).order('id');if(error)throw error;REK=data}
