@@ -59,3 +59,5 @@ Kuota dan buka/tutup reservasi ada di `itikaf_pengaturan` (satu baris), diatur d
 ## Rekening donasi
 
 Rekening ada di `rekening_donasi`, diisi ketua atau bendahara di menu Keuangan ZISWAF. Trigger `private.jaga_rekening()` memastikan rekening baru tidak langsung tampil, hanya ketua atau super yang mengesahkan, dan perubahan isi membatalkan pengesahan.
+
+Nomor WhatsApp bendahara untuk bukti transfer ada di `kontak_bendahara` (satu baris, format 62...), dan hanya terbaca publik kalau `tampil` aktif.
