@@ -89,3 +89,7 @@ Menu Pengeluaran bendahara menulis ke `transactions` dengan `arah='out'` ditamba
 ## Laporan mingguan
 
 Menu Laporan mingguan menyimpan salinan tetap ke `laporan_mingguan` lewat `kirim_laporan_mingguan()` (bendahara) dan membuat PDF di browser dengan `public/jspdf-4.2.1.umd.min.js` (jsPDF, lisensi MIT). Periode bawaannya Jumat sampai Kamis. Idarah membacanya dengan peran sekretariat. PDF diunggah ke bucket publik `laporan-mingguan` di folder `token` yang acak, jadi siapa pun yang punya tautannya bisa membuka; mencabut tautan menghapus berkas dan mengganti token.
+
+## Kas kecil
+
+`kas_kecil` mencatat uang muka tim operasional, `kas_kecil_mutasi` penyerahan dan pengembaliannya, `nota_kas_kecil` foto nota (bucket privat `nota-kas`). Semua ditulis lewat fungsi. Uang muka bukan pengeluaran: `terima_nota_kas()` membuat transaksi keluar berstatus verified, dan keputusan ketua atas transaksi itu mengubah status notanya. Peran `operasional` hanya melihat kas atas namanya sendiri.
