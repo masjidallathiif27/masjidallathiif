@@ -97,3 +97,7 @@ Menu Laporan mingguan menyimpan salinan tetap ke `laporan_mingguan` lewat `kirim
 ## Kas kecil
 
 `kas_kecil` mencatat uang muka tim operasional, `kas_kecil_mutasi` penyerahan dan pengembaliannya, `nota_kas_kecil` foto nota (bucket privat `nota-kas`). Semua ditulis lewat fungsi. Uang muka bukan pengeluaran: `terima_nota_kas()` membuat transaksi keluar berstatus verified, dan keputusan ketua atas transaksi itu mengubah status notanya. Peran `operasional` hanya melihat kas atas namanya sendiri.
+
+## Sedekah barang dan jasa
+
+Di form donasi, kategori Sedekah punya enam bentuk. Uang memakai `donasi()` seperti kategori lain; makanan berat (porsi), makanan ringan (pcs/kg), minuman, jasa, dan lain-lain disimpan di `sedekah_barang` lewat `kirim_sedekah()` dan tidak masuk pembukuan. Panitia mengelolanya di menu Sedekah barang & jasa.
