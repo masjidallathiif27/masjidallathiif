@@ -81,3 +81,7 @@ Visi ada di `visi_misi` (satu baris) dan misi di `misi`, diatur di menu Data mas
 ## Laporan keuangan
 
 Angka 2024 sampai November 2026 ada di `public/laporan-arsip.json`, disalin dari LPJ 2023-2026 dan tidak diubah lagi. Sesudah itu laporan dihitung dari transaksi berstatus posted lewat `laporan_keuangan()`, yang hanya mengeluarkan total per bulan dan kategori. `pos_keuangan.saldo_awal` dan `tutup_buku` memuat saldo penutup LPJ; transaksi bertanggal sampai `tutup_buku` ditolak supaya tidak terhitung dua kali. Rekap ZIS Ramadhan ada di `zis_ramadan`.
+
+## Pengeluaran bendahara
+
+Menu Pengeluaran bendahara menulis ke `transactions` dengan `arah='out'` ditambah `penerima`, `metode`, `no_nota`, dan `bukti`. Isinya tidak bisa diubah sesudah disimpan, kecuali tautan nota selama masih draft. Kolom itu tidak keluar lewat laporan publik.
