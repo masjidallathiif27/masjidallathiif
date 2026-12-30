@@ -101,3 +101,7 @@ Menu Laporan mingguan menyimpan salinan tetap ke `laporan_mingguan` lewat `kirim
 ## Sedekah barang dan jasa
 
 Di form donasi, kategori Sedekah punya enam bentuk. Uang memakai `donasi()` seperti kategori lain; makanan berat (porsi), makanan ringan (pcs/kg), minuman, jasa, dan lain-lain disimpan di `sedekah_barang` lewat `kirim_sedekah()` dan tidak masuk pembukuan. Panitia mengelolanya di menu Sedekah barang & jasa.
+
+## Google
+
+Judul, deskripsi, data terstruktur, dan alamat resmi ada di `<head>` `public/index.html`, ditambah `robots.txt` dan `sitemap.xml`. Kalau domain berubah, ganti alamat `masjid-al-lathiif.vercel.app` di ketiganya. Halaman memakai tautan `#`, jadi Google hanya mengindeks satu halaman.
