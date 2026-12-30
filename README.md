@@ -27,7 +27,7 @@ insert into public.admins (user_id, nama, peran)
 select id, 'Nama Anda', 'super' from auth.users where email = 'email-anda';
 ```
 
-Pengurus berikutnya ditambahkan dari menu Pengurus di web admin.
+Pengurus berikutnya dibuatkan akun dari menu Pengurus di web admin, lewat Edge Function `akun-pengurus` (`supabase/functions/`). Fungsi itu dipasang dengan `verify_jwt` mati karena memeriksa sendiri token dan peran pemanggilnya.
 
 ## Jadwal pekanan
 
