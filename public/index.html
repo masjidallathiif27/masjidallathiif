@@ -500,10 +500,10 @@ input[type=checkbox]{accent-color:var(--blue)}
 <form id="fItk">
 <label for="itkName">Nama<input id="itkName" required></label>
 <label for="itkWa">Nomor WhatsApp<input id="itkWa" inputmode="tel" required></label>
-<label for="itkG">Jamaah<select id="itkG"><option>Ikhwan</option><option>Akhwat</option></select></label>
+<label for="itkG">Jamaah<select id="itkG"><option value="Ikhwan">Ikhwan</option><option value="Akhwat">Akhwat</option></select></label>
 <label class="chk"><input type="checkbox" id="itkOk" required> Saya akan menjaga ketertiban dan kebersihan area itikaf.</label>
 <button class="btn">Kirim reservasi</button></form></div>
-<div><div class="kpis" id="itkKpi"></div><div class="note" style="margin-top:16px">Kuota, syarat, pembatalan, dan mode check-in ditetapkan panitia (keputusan D-08). Kuota contoh: 120 ikhwan, 80 akhwat.</div><div id="itkTicket" style="margin-top:16px"></div></div>
+<div><div class="kpis" id="itkKpi"></div><div class="note" style="margin-top:16px" id="itkNote"></div><div id="itkTicket" style="margin-top:16px"></div></div>
 </div></section>
 
 <!-- ORGANISASI -->
@@ -586,6 +586,8 @@ const ROOMS=['Ruang utama','Ruang kajian lantai 2','Ruang akhwat','Ruang anak'];
 
 /* Ramadan: dibaca dari ramadan_pengaturan, ramadan_program, ramadan_jadwal (diatur di web admin) */
 let R0=new Date(2027,1,8),isbat=false,RP=[],RJ=[],ramMsg='Memuat jadwal...';
+/* itikaf: IK = baris itikaf_pengaturan (diatur di web admin), null = belum termuat; IN = jumlah terisi */
+let IK=null,IN={Ikhwan:0,Akhwat:0},ikMsg='Memuat kuota...';
 const tgl0=t=>new Date(t+'T00:00'),susul='Menyusul';
 const isTar=r=>/tarawih|taraweh/i.test(r.program),isMakan=r=>!isTar(r)&&/iftar|sahur|takjil/i.test(r.program);
 const IMAM=['Ust. Fulan A.','Ust. Fulan B.','Ust. Fulan C.','Ust. Fulan D.','Ust. Fulan E.'];
@@ -603,14 +605,13 @@ const seed=()=>({
   ['2026-12-06','in','Operasional rutin','Transfer jamaah',500000,'draft','Bendahara','']].map((t,i)=>({id:'TX-'+(1001+i),d:t[0],dir:t[1],pos:t[2],ket:t[3],amt:t[4],st:t[5],by:t[6],ap:t[7]})),
  book:[{room:'Ruang akhwat',d:'2026-12-11',s:'13:30',e:'15:00',ket:'Meeting Akhwat',st:'approved'},{room:'Ruang kajian lantai 2',d:'2026-12-10',s:'19:00',e:'21:00',ket:'NDA hari Kamis',st:'pending'}],
  reg:[{ref:'REG-7KQ2M',prog:'NDA KIDZ',name:'Aisyah',wa:'0812xxxx',st:'confirmed'}],
- itk:[{ref:'ITK-4RT9A',name:'Hamzah',wa:'0813xxxx',g:'Ikhwan',st:'confirmed',ci:null},{ref:'ITK-8PL3D',name:'Maryam',wa:'0857xxxx',g:'Akhwat',st:'pending',ci:null}],
  don:[],
  audit:[['2026-12-06 09:12','Bendahara','Membuat transaksi TX-1008']]
 });
 let S;
 if(!S)S=seed();
 const save=()=>{};
-S.tx=[];S.reg=[];S.itk=[];S.don=[];S.khatib=[];S.audit=[];S.book=[];
+S.tx=[];S.reg=[];S.don=[];S.khatib=[];S.audit=[];S.book=[];
 const db=window.supabase&&window.supabase.createClient('https://bnxbfnsojlouzxsmckuy.supabase.co','sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr',{auth:{persistSession:false,storageKey:'publik'}});
 async function rpc(fn,args){if(!db)throw new Error('Server tidak terjangkau');const{data,error}=await db.rpc(fn,args);if(error)throw new Error(error.message);return data}
 async function kirim(form,fn){const b=form.querySelector('button.btn:last-of-type')||form.querySelector('button');if(b.disabled)return;b.disabled=true;
@@ -639,10 +640,10 @@ function renderProgram(){
 
 const rDate=i=>{const d=new Date(R0);d.setDate(d.getDate()+i);return d};
 function renderRamadan(){
- const itk=S.itk.filter(x=>x.st!=='rejected').length,tar=RJ.filter(isTar),makan=RJ.filter(isMakan),lain=RJ.filter(r=>!isTar(r)&&!isMakan(r)),porsi=makan.reduce((a,r)=>a+(r.porsi||0),0);
+ const tar=RJ.filter(isTar),makan=RJ.filter(isMakan),lain=RJ.filter(r=>!isTar(r)&&!isMakan(r)),porsi=makan.reduce((a,r)=>a+(r.porsi||0),0);
  const pesan=t=>`<p class="mute">${ramMsg||t}</p>`,tg=t=>t?sdate(tgl0(t)):susul,pd=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
  $('#ramTgl').textContent=isbat?`1 Ramadan jatuh pada ${pd(R0)}.`:`Perkiraan 1 Ramadan jatuh sekitar ${pd(R0)}, menunggu sidang isbat.`;
- $('#ramKpi').innerHTML=[['30','malam tarawih'],RP.length&&[RP.length,'program'],porsi&&[porsi.toLocaleString('id-ID'),'porsi direncanakan'],[itk+'/200','reservasi itikaf']].filter(Boolean).map(k=>`<div class="card"><b style="font-size:30px;color:#f5d27a;display:block">${k[0]}</b><span class="small">${k[1]}</span></div>`).join('');
+ $('#ramKpi').innerHTML=[['30','malam tarawih'],RP.length&&[RP.length,'program'],porsi&&[porsi.toLocaleString('id-ID'),'porsi direncanakan'],IK&&[IN.Ikhwan+IN.Akhwat+'/'+(IK.ikhwan+IK.akhwat),'reservasi itikaf']].filter(Boolean).map(k=>`<div class="card"><b style="font-size:30px;color:#f5d27a;display:block">${k[0]}</b><span class="small">${k[1]}</span></div>`).join('');
  $('#ramProg').innerHTML=RP.map(p=>`<div class="card"><h3>${esc(p.nama)}</h3><p class="small mute" style="margin:0">${esc(p.deskripsi_web||'')}</p></div>`).join('')||pesan('Program menyusul.');
  const tabel=(kepala,isi)=>`<div class="scroll"><table class="stack"><thead><tr>${kepala.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${isi.map(b=>`<tr>${b.map((c,i)=>`<td data-l="${kepala[i]}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  const gab=(l,k)=>[...new Set(l.map(r=>r[k]).filter(Boolean))].join(', ')||susul;
@@ -710,12 +711,19 @@ async function cek(){const r=$('#cekRef').value.trim().toUpperCase(),o=$('#cekOu
 
 
 /* itikaf */
-function renderItk(){const c=g=>S.itk.filter(x=>x.g===g&&x.st!=='rejected').length;
- $('#itkKpi').innerHTML=`<div class="kpi"><b>${c('Ikhwan')}/120</b><span class="small">ikhwan</span></div><div class="kpi"><b>${c('Akhwat')}/80</b><span class="small">akhwat</span></div><div class="kpi"><b>${S.itk.filter(x=>x.ci).length}</b><span class="small">sudah check-in</span></div>`}
+async function muatItk(){try{if(!db)throw new Error('offline');const h=await Promise.all([db.from('itikaf_pengaturan').select('*').maybeSingle(),db.rpc('kuota_itikaf')]);for(const x of h)if(x.error)throw x.error;
+  if(!h[0].data)throw new Error('pengaturan itikaf kosong');IK=h[0].data;IN={Ikhwan:0,Akhwat:0};for(const r of h[1].data)IN[r.gender]=+r.jumlah
+ }catch(e){console.warn(e);IK=null;ikMsg='Kuota belum bisa dimuat. Coba muat ulang halaman.'}renderItk();renderRamadan()}
+function renderItk(){const batas=g=>IK[g.toLowerCase()],sisa=g=>Math.max(0,batas(g)-IN[g]),J=['Ikhwan','Akhwat'],tutup=IK&&!IK.buka,habis=IK&&J.every(g=>!sisa(g));
+ $('#itkKpi').innerHTML=IK?J.map(g=>`<div class="kpi"><b>${IN[g]}/${batas(g)}</b><span class="small">${g.toLowerCase()}${sisa(g)?`, sisa ${sisa(g)}`:', penuh'}</span></div>`).join(''):`<p class="mute">${ikMsg}</p>`;
+ for(const o of $('#itkG').options){const penuh=!!IK&&!sisa(o.value);o.disabled=penuh;o.textContent=o.value+(penuh?' (penuh)':'')}
+ if($('#itkG').selectedOptions[0]?.disabled||!$('#itkG').value){const o=[...$('#itkG').options].find(o=>!o.disabled);if(o)o.selected=true}
+ const b=$('#fItk button');b.disabled=!!(tutup||habis);b.textContent=tutup?'Reservasi ditutup':habis?'Kuota penuh':'Kirim reservasi';
+ $('#itkNote').textContent='Syarat dan pembatalan ditetapkan panitia.'+(IK&&!IK.disahkan?' Angka kuota masih contoh sampai disahkan panitia.':'')}
 $('#fItk').addEventListener('submit',e=>{e.preventDefault();const f=e.target,g=$('#itkG').value;
  kirim(f,async()=>{const r=await rpc('daftar',{p_jenis:'itikaf',p_program:'Itikaf 10 malam terakhir',p_tanggal:'',p_nama:$('#itkName').value,p_wa:$('#itkWa').value,p_detail:{gender:g}});
- S.itk.push({g,st:'pending'});f.reset();renderItk();
- $('#itkTicket').innerHTML=`<div class="result"><div class="small">Nomor reservasi</div><div class="big">${r}</div><p class="small" style="margin:10px 0 0">Status menunggu verifikasi panitia. Tunjukkan nomor ini saat check-in malam ke-21.</p></div>`})});
+ f.reset();
+ $('#itkTicket').innerHTML=`<div class="result"><div class="small">Nomor reservasi</div><div class="big">${r}</div><p class="small" style="margin:10px 0 0">Status menunggu verifikasi panitia. Tunjukkan nomor ini saat check-in malam ke-21.</p></div>`}).then(muatItk)});
 
 /* organisasi */
 $('#org').innerHTML=[['Penasehat','Pengawas'],['Ketua DKM'],['Majelis Senior','Pengurus'],['Majelis DKM RW 04','Majelis DKM RW 05','Majelis DKM RW 06'],['Sekretariat','Bendahara','Bidang kegiatan','Panitia Ramadan'],['Marbot']].map(l=>`<div class="lv">${l.map(b=>`<div class="box"><b>${b}</b><div class="small mute">Nama menyusul</div></div>`).join('')}</div>`).join('<svg width="2" height="16" aria-hidden="true"><rect width="2" height="16" fill="currentColor" opacity=".3"/></svg>');
@@ -845,6 +853,7 @@ addEventListener('hashchange',route);
 renderReg();calcForm();renderAll();route();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('zakat_parameter').select('*').maybeSingle();if(error)throw error;ZP=data;if(!ZP)zMsg='Parameter belum diisi pengurus.'}
  catch(e){console.warn(e);zMsg='Parameter belum bisa dimuat. Coba muat ulang halaman.'}calc();renderChips()})();
+muatItk();
 (async()=>{try{if(!db)throw new Error('offline');const hitung=muatQN(),{data,error}=await db.from('qurban_pilihan').select('*').eq('terbit',true).order('id');await hitung;if(error)throw error;QP=data;qMsg=''}
  catch(e){console.warn(e);qMsg='Harga belum bisa dimuat. Coba muat ulang halaman.'}renderQurban()})();
 (async()=>{if(!db){ramMsg='Jadwal belum bisa dimuat.';return renderRamadan()}
@@ -856,10 +865,9 @@ renderReg();calcForm();renderAll();route();
 (async()=>{const gagal=()=>{jadMsg='Jadwal belum bisa dimuat. Coba muat ulang halaman.';renderAll()};if(!db)return gagal();
  try{const{data,error}=await db.from('jadwal_pekanan').select('*').eq('terbit',true);if(error)throw error;jadMsg='';setJad(data);renderReg();renderAll()}catch(e){console.warn(e);gagal()}
  try{
- const[k,n,l,q]=await Promise.all([db.from('khatib').select('*'),db.from('announcements').select('judul,isi,tanggal').order('tanggal',{ascending:false}).limit(3),db.rpc('laporan_publik'),db.rpc('kuota_itikaf')]);
+ const[k,n,l]=await Promise.all([db.from('khatib').select('*'),db.from('announcements').select('judul,isi,tanggal').order('tanggal',{ascending:false}).limit(3),db.rpc('laporan_publik')]);
  S.khatib=jumat4().map(d=>(k.data||[]).find(r=>r.tanggal===ymd(d))?.nama);
  S.tx=(l.data||[]).map(r=>({pos:r.pos,dir:r.arah,amt:+r.total,st:'posted'}));
- S.itk=(q.data||[]).flatMap(r=>Array.from({length:+r.jumlah},()=>({g:r.gender,st:'pending'})));
  renderAll();
  if(n.data&&n.data.length){$('#umum').hidden=false;$('#umumList').innerHTML=n.data.map(a=>`<div class="card"><span class="small mute">${esc(a.tanggal)}</span><h3>${esc(a.judul)}</h3><p class="small" style="white-space:pre-line;margin:0">${esc(a.isi)}</p></div>`).join('')}
 }catch(e){console.warn(e)}})();

@@ -51,3 +51,7 @@ Jumlah pendaftar berasal dari fungsi `jumlah_qurban()`, yang hanya mengembalikan
 ## Kalkulator zakat
 
 Parameter dibaca dari `zakat_parameter` (satu baris), diatur ketua atau bendahara di menu Keuangan ZISWAF. Tarif 2,5% tetap di kode situs.
+
+## Kuota itikaf
+
+Kuota dan buka/tutup reservasi ada di `itikaf_pengaturan` (satu baris), diatur di menu Ramadan. Fungsi `daftar()` membaca tabel yang sama untuk menolak pendaftar saat penuh atau ditutup.
