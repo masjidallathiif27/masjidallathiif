@@ -438,15 +438,14 @@ input[type=checkbox]{accent-color:var(--blue)}
 <!-- RAMADAN -->
 <section class="page" id="p-ramadan" hidden>
 <div class="band deep"><div class="wrap two">
-<div><h1>Ramadan 1448 H</h1><p>Perkiraan 1 Ramadan jatuh sekitar 8 Februari 2027, menunggu sidang isbat. Program di bawah dibuka bertahap oleh panitia.</p>
+<div><h1>Ramadan 1448 H</h1><p><span id="ramTgl"></span> Program di bawah dibuka bertahap oleh panitia.</p>
 <div class="row"><a class="btn gold" href="#itikaf">Reservasi itikaf</a><a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="#daftar">Daftar program</a></div></div>
 <div class="kpis" id="ramKpi"></div></div></div>
 <div class="band"><div class="wrap">
 <h2>Program Ramadan</h2><div class="grid" id="ramProg"></div>
-<h2 style="margin-top:36px">Jadwal tarawih 30 malam</h2><p class="mute small">Imam dan penceramah adalah contoh susunan panitia.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Malam</th><th>Tanggal</th><th>Imam</th><th>Penceramah</th></tr></thead><tbody id="tarawih"></tbody></table></div>
-<h2 style="margin-top:36px">Iftar dan sahur</h2><p class="mute small">Ringkasan porsi per hari. Ajakan dukungan makanan bisa lewat halaman donasi.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Tanggal</th><th>Layanan</th><th>Menu</th><th class="n">Porsi target</th><th class="n">Dukungan masuk</th></tr></thead><tbody id="meals"></tbody></table></div>
+<h2 style="margin-top:36px">Jadwal tarawih</h2><div id="tarawih"></div>
+<h2 style="margin-top:36px">Jadwal program</h2><div id="ramLain"></div>
+<h2 style="margin-top:36px">Iftar dan sahur</h2><p class="mute small">Dukungan makanan bisa lewat <a href="#donasi">halaman donasi</a>.</p><div id="meals"></div>
 </div></div></section>
 
 <!-- DONASI -->
@@ -481,7 +480,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <div>
 <label for="regProg">Program<select id="regProg"></select></label>
 <div class="cal" id="cal" aria-label="Kalender jadwal program"></div>
-<p class="small mute" style="margin:10px 0 0"><span class="dot"></span> Tanggal merah: ada sesi program. Jadwal Ramadan adalah contoh.</p>
+<p class="small mute" style="margin:10px 0 0"><span class="dot"></span> Tanggal merah: ada sesi program.</p>
 </div>
 <div class="fcol">
 <div class="pick" id="regPick" aria-live="polite"></div>
@@ -541,7 +540,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 
 <footer class="foot band"><div class="wrap">
 <img class="logoimg" src="logo.png" alt="Al Lathiif" style="width:130px;height:auto;margin-bottom:14px">
-<p>Jadwal Ramadan, nominal, nama vendor, dan parameter kalkulator di situs ini adalah contoh sampai disahkan DKM. Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
+<p>Nominal qurban dan parameter kalkulator di situs ini adalah contoh sampai disahkan DKM. Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:20px">
 <div><b>Jelajahi</b><a href="#kegiatan">Kegiatan</a><a href="#program">Program kolaborasi</a><a href="#ramadhan">Ramadhan</a><a href="#qurban">Qurban</a><a href="#media">Media</a></div>
 <div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a></div>
@@ -581,12 +580,14 @@ const MITRA=['Markaz Ilmu','Soul Sister'];
 const kolab=()=>ACTS.filter(a=>a.cat==='Kolaborasi');
 const POS=['Operasional rutin','Zakat','Wakaf','Pelayanan jemaah','Bank infaq','Unit usaha wakaf produktif'];
 const ZIS=[['Zakat fitrah','Zakat'],['Zakat maal','Zakat'],['Zakat perdagangan','Zakat'],['Infaq','Bank infaq'],['Sedekah','Pelayanan jemaah'],['Wakaf','Wakaf'],['Fidyah','Zakat'],['Operasional masjid','Operasional rutin']];
-const RPROG=[['Donasi Ramadan','Kampanye dana untuk seluruh program Ramadan'],['Iftar dan takjil','Buka puasa bersama setiap hari'],['Sahur','Sahur bersama, termasuk 10 malam terakhir'],['Tasmi Idol','Tasmi hafalan Qur\'an 1 hari 1 juz, 30 juz'],['Pesantren Pemuda','Pesantren kilat untuk pemuda'],['Sharing is Caring','Sesi berbagi dengan pemateri dan peserta'],['Ngabuburit','Kegiatan menjelang berbuka'],['Pesantren Kidz','Pesantren kilat anak'],['Bukber sosial','Untuk yatim piatu, dhuafa, penghafal Qur\'an, dan difabel'],['Muhasabah','Malam renungan'],['Itikaf','Reservasi dan check-in 10 malam terakhir'],['Idul Fitri','Shalat Id dan silaturahmi']];
 const ROLES={'Super Admin':['dash','agenda','ruang','keu','ramadan','itikaf','peserta','param','audit'],'Ketua DKM':['dash','agenda','ruang','keu','ramadan','audit'],'Sekretariat':['dash','agenda','ruang','peserta'],'Bendahara':['dash','keu'],'Panitia Ramadan':['dash','ramadan','itikaf','peserta'],'Admin Konten':['dash','agenda'],'Pengawas':['dash','keu','audit']};
 const MENU={dash:'Dashboard',agenda:'Kegiatan & publikasi',ruang:'Ploting ruangan',keu:'Keuangan',ramadan:'Tarawih & konsumsi',itikaf:'Check-in itikaf',peserta:'Pendaftar',param:'Parameter kalkulator',audit:'Audit log'};
 const ROOMS=['Ruang utama','Ruang kajian lantai 2','Ruang akhwat','Ruang anak'];
 
-const R0=new Date(2027,1,8);
+/* Ramadan: dibaca dari ramadan_pengaturan, ramadan_program, ramadan_jadwal (diatur di web admin) */
+let R0=new Date(2027,1,8),isbat=false,RP=[],RJ=[],ramMsg='Memuat jadwal...';
+const tgl0=t=>new Date(t+'T00:00'),susul='Menyusul';
+const isTar=r=>/tarawih|taraweh/i.test(r.program),isMakan=r=>!isTar(r)&&/iftar|sahur|takjil/i.test(r.program);
 const IMAM=['Ust. Fulan A.','Ust. Fulan B.','Ust. Fulan C.','Ust. Fulan D.','Ust. Fulan E.'];
 const seed=()=>({
  news:[['Undangan Kajian Kamis','Kajian pekanan Kamis terbuka untuk umum. Ajak keluarga dan tetangga.','2026-12-01'],['SF Mengaji kembali','Kelas SF Mengaji dibuka lagi. Siapkan waktu untuk mengisi amunisi hati.','2026-12-05'],['Pendaftaran panitia Ramadan','DKM membuka pendaftaran relawan panitia Ramadan 1448 H.','2026-12-06']],
@@ -601,8 +602,6 @@ const seed=()=>({
   ['2026-12-05','in','Unit usaha wakaf produktif','Hasil sewa kios wakaf',2400000,'posted','Bendahara','Ketua DKM'],
   ['2026-12-06','in','Operasional rutin','Transfer jamaah',500000,'draft','Bendahara','']].map((t,i)=>({id:'TX-'+(1001+i),d:t[0],dir:t[1],pos:t[2],ket:t[3],amt:t[4],st:t[5],by:t[6],ap:t[7]})),
  book:[{room:'Ruang akhwat',d:'2026-12-11',s:'13:30',e:'15:00',ket:'Meeting Akhwat',st:'approved'},{room:'Ruang kajian lantai 2',d:'2026-12-10',s:'19:00',e:'21:00',ket:'NDA hari Kamis',st:'pending'}],
- tar:Array.from({length:30},(_,i)=>({imam:IMAM[i%5],pen:IMAM[(i+2)%5]})),
- meals:Array.from({length:6},(_,i)=>({d:i,type:i%2?'Sahur':'Iftar',menu:['Nasi ayam bakar, kurma','Nasi telur balado','Nasi rendang, kolak','Nasi soto, susu','Nasi ikan goreng, es buah','Nasi rawon, teh'][i],target:i%2?150:300,in:i%2?90:240,vendor:'Katering contoh '+(i%3+1)})),
  reg:[{ref:'REG-7KQ2M',prog:'NDA KIDZ',name:'Aisyah',wa:'0812xxxx',st:'confirmed'}],
  itk:[{ref:'ITK-4RT9A',name:'Hamzah',wa:'0813xxxx',g:'Ikhwan',st:'confirmed',ci:null},{ref:'ITK-8PL3D',name:'Maryam',wa:'0857xxxx',g:'Akhwat',st:'pending',ci:null}],
  don:[],
@@ -640,11 +639,16 @@ function renderProgram(){
 
 const rDate=i=>{const d=new Date(R0);d.setDate(d.getDate()+i);return d};
 function renderRamadan(){
- const itk=S.itk.filter(x=>x.st!=='rejected').length;
- $('#ramKpi').innerHTML=[['30','malam tarawih'],['12','program'],[S.meals.reduce((a,m)=>a+m.target,0),'porsi direncanakan'],[itk+'/200','reservasi itikaf']].map(k=>`<div class="card"><b style="font-size:30px;color:#f5d27a;display:block">${k[0]}</b><span class="small">${k[1]}</span></div>`).join('');
- $('#ramProg').innerHTML=RPROG.map(p=>`<div class="card"><h3>${esc(p[0])}</h3><p class="small mute" style="margin:0">${esc(p[1])}</p></div>`).join('');
- $('#tarawih').innerHTML=S.tar.map((t,i)=>`<tr><td data-l="Malam">${i+1}</td><td data-l="Tanggal" class="nw">${rDate(i-1).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td data-l="Imam">${esc(t.imam)}</td><td data-l="Penceramah">${esc(t.pen)}</td></tr>`).join('');
- $('#meals').innerHTML=S.meals.map(m=>`<tr><td data-l="Tanggal" class="nw">${rDate(m.d).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td data-l="Layanan">${m.type}</td><td data-l="Menu">${esc(m.menu)}</td><td data-l="Porsi target" class="n">${m.target}</td><td data-l="Dukungan masuk" class="n">${m.in}</td></tr>`).join('')}
+ const itk=S.itk.filter(x=>x.st!=='rejected').length,tar=RJ.filter(isTar),makan=RJ.filter(isMakan),lain=RJ.filter(r=>!isTar(r)&&!isMakan(r)),porsi=makan.reduce((a,r)=>a+(r.porsi||0),0);
+ const pesan=t=>`<p class="mute">${ramMsg||t}</p>`,tg=t=>t?sdate(tgl0(t)):susul,pd=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ $('#ramTgl').textContent=isbat?`1 Ramadan jatuh pada ${pd(R0)}.`:`Perkiraan 1 Ramadan jatuh sekitar ${pd(R0)}, menunggu sidang isbat.`;
+ $('#ramKpi').innerHTML=[['30','malam tarawih'],RP.length&&[RP.length,'program'],porsi&&[porsi.toLocaleString('id-ID'),'porsi direncanakan'],[itk+'/200','reservasi itikaf']].filter(Boolean).map(k=>`<div class="card"><b style="font-size:30px;color:#f5d27a;display:block">${k[0]}</b><span class="small">${k[1]}</span></div>`).join('');
+ $('#ramProg').innerHTML=RP.map(p=>`<div class="card"><h3>${esc(p.nama)}</h3><p class="small mute" style="margin:0">${esc(p.deskripsi_web||'')}</p></div>`).join('')||pesan('Program menyusul.');
+ const tabel=(kepala,isi)=>`<div class="scroll"><table class="stack"><thead><tr>${kepala.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${isi.map(b=>`<tr>${b.map((c,i)=>`<td data-l="${kepala[i]}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const gab=(l,k)=>[...new Set(l.map(r=>r[k]).filter(Boolean))].join(', ')||susul;
+ $('#tarawih').innerHTML=tar.length?tabel(['Malam','Tanggal','Imam','Penceramah'],Array.from({length:30},(_,i)=>{const d=rDate(i-1),l=tar.filter(r=>r.tanggal===ymd(d));return[i+1,sdate(d),gab(l,'imam'),gab(l,'pengisi')]})):pesan('Jadwal imam dan penceramah menyusul.');
+ $('#ramLain').innerHTML=lain.length?tabel(['Tanggal','Jam','Program','Pengisi'],lain.map(r=>[tg(r.tanggal),r.mulai?jam(r.mulai):susul,r.program,[r.pengisi,r.imam&&'Imam '+r.imam].filter(Boolean).join(', ')||susul])):pesan('Jadwal program menyusul.');
+ $('#meals').innerHTML=makan.length?tabel(['Tanggal','Layanan','Menu','Porsi'],makan.map(r=>[tg(r.tanggal),r.program,r.menu||susul,r.porsi==null?'-':r.porsi.toLocaleString('id-ID')])):pesan('Jadwal iftar dan sahur menyusul.')}
 
 /* donasi */
 $('#donCat').innerHTML=ZIS.map(z=>`<option>${z[0]}</option>`).join('');
@@ -671,13 +675,11 @@ $('#calcTabs').addEventListener('click',e=>{const b=e.target.closest('button');i
 $('#fCalc').addEventListener('input',calc);
 
 /* daftar */
-const RAMS={'Tasmi Idol':[...Array(30).keys()].map(i=>[i,'16.00']),'Pesantren Pemuda':[10,11,12].map(i=>[i,'08.00']),'Pesantren Kidz':[13,14,15].map(i=>[i,'08.00']),'Sharing is Caring':[...Array(30).keys()].filter(i=>rDate(i).getDay()===6).map(i=>[i,'16.00']),'Muhasabah':[[26,'22.00']]};
 const bisaDaftar=k=>ACTS.filter(a=>(a.cat==='Kolaborasi')===k&&a.rows.some(r=>r.daftar)).map(a=>a.name);
-const REGP=()=>({'Kegiatan rutin':bisaDaftar(false),'Kolaborasi':bisaDaftar(true),'Ramadan 1448 H':Object.keys(RAMS)});
+const REGP=()=>({'Kegiatan rutin':bisaDaftar(false),'Kolaborasi':bisaDaftar(true),'Ramadan 1448 H':[...new Set(RJ.filter(r=>r.daftar&&r.tanggal>=ymd(today0())).map(r=>r.program))]});
 const sesi=(name,d)=>ACTS.find(a=>a.name===name)?.rows.find(r=>kena(r,d));
 function sessOn(name,d){const r=sesi(name,d);if(r)return jam(r.mulai);
- if(RAMS[name])for(const [i,tm] of RAMS[name]){if(ymd(rDate(i))===ymd(d))return tm}
- return null}
+ const m=RJ.find(x=>x.daftar&&x.program===name&&x.tanggal===ymd(d));return m?jam(m.mulai):null}
 const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 let calY,calM,calSel=null,calT='';
 function jumpCal(){const n=$('#regProg').value,d=today0();for(let i=0;i<500;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(sessOn(n,x)){calY=x.getFullYear();calM=x.getMonth();return}}calY=d.getFullYear();calM=d.getMonth()}
@@ -692,7 +694,7 @@ $('#cal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.dataset.m){calM+=+b.dataset.m;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}renderCal();return}
  if(b.dataset.d){calSel=b.dataset.d;calT=b.dataset.t;renderCal()}});
 function setProg(n){$('#regProg').value=n;calSel=null;jumpCal();renderCal()}
-function renderReg(){$('#regProg').innerHTML=Object.entries(REGP()).filter(([,l])=>l.length).map(([g,l])=>`<optgroup label="${g}">${l.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');setProg($('#regProg').value)}
+function renderReg(){const pilih=$('#regProg').value,tgl=calSel,jm=calT;$('#regProg').innerHTML=Object.entries(REGP()).filter(([,l])=>l.length).map(([g,l])=>`<optgroup label="${g}">${l.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');const ada=[...$('#regProg').options].some(o=>o.value===pilih);setProg(ada?pilih:$('#regProg').value);if(ada&&tgl){calSel=tgl;calT=jm;renderCal()}}
 $('#regProg').addEventListener('change',e=>setProg(e.target.value));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-prog]');if(a&&a.dataset.prog)setProg(a.dataset.prog)});
 $('#fReg').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!calSel)return toast('Pilih dulu tanggal merah di kalender.');kirim(f,async()=>{const r=await rpc('daftar',{p_jenis:'kegiatan',p_program:$('#regProg').value,p_tanggal:calSel+' '+calT,p_nama:$('#regName').value,p_wa:$('#regWa').value,p_detail:{catatan:$('#regNote').value.slice(0,500)}});
@@ -834,6 +836,12 @@ function route(){const h=location.hash.slice(1);const isEv=/^acara-[a-z0-9-]+$/.
 $('#menuBtn').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
 addEventListener('hashchange',route);
 S.qurban=[];renderReg();calcForm();renderAll();route();
+(async()=>{if(!db){ramMsg='Jadwal belum bisa dimuat.';return renderRamadan()}
+ try{const h=await Promise.all([db.from('ramadan_pengaturan').select('*').maybeSingle(),db.from('ramadan_program').select('id,nama,deskripsi_web').eq('terbit',true).order('id'),db.from('ramadan_jadwal').select('id,program,tanggal,mulai,imam,pengisi,menu,porsi,daftar').eq('terbit',true)]);
+  for(const x of h)if(x.error)throw x.error;
+  if(h[0].data){R0=tgl0(h[0].data.mulai);isbat=h[0].data.sudah_isbat}
+  RP=h[1].data;RJ=h[2].data.sort((a,b)=>(a.tanggal||'9').localeCompare(b.tanggal||'9')||(a.mulai||'').localeCompare(b.mulai||''));ramMsg='';renderReg()
+ }catch(e){console.warn(e);ramMsg='Jadwal belum bisa dimuat. Coba muat ulang halaman.'}renderRamadan()})();
 (async()=>{const gagal=()=>{jadMsg='Jadwal belum bisa dimuat. Coba muat ulang halaman.';renderAll()};if(!db)return gagal();
  try{const{data,error}=await db.from('jadwal_pekanan').select('*').eq('terbit',true);if(error)throw error;jadMsg='';setJad(data);renderReg();renderAll()}catch(e){console.warn(e);gagal()}
  try{

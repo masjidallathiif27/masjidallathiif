@@ -34,3 +34,10 @@ Pengurus berikutnya ditambahkan dari menu Pengurus di web admin.
 Jadwal di situs publik dibaca dari tabel `jadwal_pekanan`, diatur di web admin menu Jadwal pekanan.
 Kolom `pekan`: kosong = setiap pekan, `1,3` = pekan ke-1 dan ke-3, `H1` = pekan ke-1 bulan Hijriah.
 Tabel `activity_publish` sudah tidak dipakai.
+
+## Ramadan
+
+Halaman Ramadhan dibaca dari `ramadan_pengaturan` (tanggal 1 Ramadan), `ramadan_program`, dan `ramadan_jadwal`.
+Kolom `vendor`, `catatan`, dan `keterangan` tidak diberi izin baca ke publik, jadi situs harus menyebut
+nama kolomnya satu per satu; `select('*')` akan ditolak.
+Baris masuk bagian Tarawih atau Iftar dan sahur berdasarkan kata itu di nama programnya.
