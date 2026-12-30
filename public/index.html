@@ -752,7 +752,11 @@ $('#fItk').addEventListener('submit',e=>{e.preventDefault();const f=e.target,g=$
  $('#itkTicket').innerHTML=`<div class="result"><div class="small">Nomor reservasi</div><div class="big">${r}</div><p class="small" style="margin:10px 0 0">Status menunggu verifikasi panitia. Tunjukkan nomor ini saat check-in malam ke-21.</p></div>`}).then(muatItk)});
 
 /* organisasi */
-$('#org').innerHTML=[['Penasehat','Pengawas'],['Ketua DKM'],['Majelis Senior','Pengurus'],['Majelis DKM RW 04','Majelis DKM RW 05','Majelis DKM RW 06'],['Sekretariat','Bendahara','Bidang kegiatan','Panitia Ramadan'],['Marbot']].map(l=>`<div class="lv">${l.map(b=>`<div class="box"><b>${b}</b><div class="small mute">Nama menyusul</div></div>`).join('')}</div>`).join('<svg width="2" height="16" aria-hidden="true"><rect width="2" height="16" fill="currentColor" opacity=".3"/></svg>');
+/* struktur dari fungsi struktur_publik() (diatur di web admin); pejabat null = belum diisi atau belum ada izin tampil */
+function renderOrg(d){const ada=new Set(d.map(x=>x.unit)),anak=u=>d.filter(x=>u===null?!ada.has(x.induk):x.induk===u),grup=[[null,anak(null)]];
+ for(const[,l]of grup)for(const x of l){const a=anak(x.unit);if(a.length)grup.push([x.unit,a])}
+ $('#org').innerHTML=grup.filter(g=>g[1].length).map(([u,l],i)=>`<div style="display:grid;gap:10px;justify-items:center">${i>1?`<div class="small mute">Di bawah ${esc(u)}</div>`:''}<div class="lv">${l.map(x=>`<div class="box" style="max-width:260px"><b>${esc(x.unit)}</b><div class="small mute" style="white-space:pre-line">${esc(x.pejabat||'Nama menyusul')}</div></div>`).join('')}</div></div>`).join('<svg width="2" height="16" aria-hidden="true"><rect width="2" height="16" fill="currentColor" opacity=".3"/></svg>')||'<p class="mute">Susunan pengurus menyusul.</p>'}
+$('#org').innerHTML='<p class="mute">Memuat susunan pengurus...</p>';
 
 /* laporan */
 function renderRep(){const rows=[...new Set([...POS,...S.tx.map(x=>x.pos)])].map(p=>{const t=S.tx.filter(x=>x.pos===p&&x.st==='posted');const i=t.filter(x=>x.dir==='in').reduce((a,x)=>a+x.amt,0),o=t.filter(x=>x.dir==='out').reduce((a,x)=>a+x.amt,0);return[p,i,o]});
@@ -880,6 +884,7 @@ renderReg();calcForm();renderAll();route();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('zakat_parameter').select('*').maybeSingle();if(error)throw error;ZP=data;if(!ZP)zMsg='Parameter belum diisi pengurus.'}
  catch(e){console.warn(e);zMsg='Parameter belum bisa dimuat. Coba muat ulang halaman.'}calc();renderChips()})();
 muatItk();muatKamp();
+rpc('struktur_publik').then(renderOrg).catch(e=>{console.warn(e);$('#org').innerHTML='<p class="mute">Susunan pengurus belum bisa dimuat. Coba muat ulang halaman.</p>'});
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('kontak_bendahara').select('nomor,nama').eq('tampil',true).maybeSingle();if(error)throw error;KB=data}catch(e){console.warn(e)}renderKB()})();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('rekening_donasi').select('id,bank,nomor,atas_nama,peruntukan').eq('terbit',true).order('id');if(error)throw error;REK=data}
  catch(e){console.warn(e);rekMsg='Rekening belum bisa dimuat. Coba muat ulang halaman, dan jangan transfer dulu.'}renderRek()})();

@@ -65,3 +65,7 @@ Nomor WhatsApp bendahara untuk bukti transfer ada di `kontak_bendahara` (satu ba
 ## Kampanye donasi
 
 Kampanye ada di `kampanye_donasi`, dibaca situs lewat `kampanye_publik()`. Transaksi ditautkan dengan `transactions.kampanye_id`; foreign key (kampanye_id, pos) mencegah dana satu pos masuk ke kampanye berpos lain. Yang dihitung terkumpul hanya transaksi berstatus posted.
+
+## Kepengurusan
+
+Susunan ada di `struktur`, diatur di menu Data masjid, dan dibaca situs lewat `struktur_publik()`. Nama pejabat hanya dikirim ke publik kalau `izin_nama` aktif.
