@@ -85,3 +85,7 @@ Angka 2024 sampai November 2026 ada di `public/laporan-arsip.json`, disalin dari
 ## Pengeluaran bendahara
 
 Menu Pengeluaran bendahara menulis ke `transactions` dengan `arah='out'` ditambah `penerima`, `metode`, `no_nota`, dan `bukti`. Isinya tidak bisa diubah sesudah disimpan, kecuali tautan nota selama masih draft. Kolom itu tidak keluar lewat laporan publik.
+
+## Laporan mingguan
+
+Menu Laporan mingguan menyimpan salinan tetap ke `laporan_mingguan` lewat `kirim_laporan_mingguan()` (bendahara) dan membuat PDF di browser dengan `public/jspdf-4.2.1.umd.min.js` (jsPDF, lisensi MIT). Periode bawaannya Jumat sampai Kamis. Idarah membacanya dengan peran sekretariat.
