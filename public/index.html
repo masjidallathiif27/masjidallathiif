@@ -107,6 +107,7 @@ th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vert
 th{font-size:12px;color:var(--mute);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+label[hidden]{display:none}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue)}
 .kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}
@@ -319,7 +320,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <div class="tile tint"><h2>Program kolaborasi</h2><p class="sub">Tumbuh bersama komunitas dakwah, dari Triplequl Project sampai Soul Sister.</p><div class="links"><a class="btn" href="#program">Jelajahi program</a><a class="btn ghost" href="#daftar">Daftar</a></div>
 <div class="art"><div id="homeChips" class="chips" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px;padding:0 16px"></div></div></div>
 <div class="tile deep"><h2>Donasi dan ZISWAF</h2><p class="sub" style="color:#a1a1a6">Setiap rupiah tercatat di pos dananya, diverifikasi bendahara.</p><div class="links"><a class="btn" href="#donasi">Donasi</a><a class="btn ghost" href="#laporan">Lihat laporan</a></div>
-<div class="art"><div id="camps" style="width:min(100%,380px);text-align:left;padding:0 16px"></div></div></div>
+<div class="art"><div id="camps" style="color:#f5f5f7;width:min(100%,380px);text-align:left;padding:0 16px"></div></div></div>
 </div>
 
 <div class="band"><div class="wrap" style="max-width:1180px">
@@ -453,6 +454,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <div><h1>Donasi dan ZISWAF</h1><p>Pilih kategori agar dana tercatat di pos yang tepat. Setelah transfer, isi konfirmasi; bendahara memverifikasi lalu mengabari Anda.</p>
 <form id="fDon">
 <label for="donCat">Kategori<select id="donCat"></select></label>
+<label for="donKamp" id="donKampL" hidden>Untuk kampanye<select id="donKamp"></select></label>
 <label for="donAmt">Nominal (Rp)<input id="donAmt" inputmode="numeric" required placeholder="100000"></label>
 <label for="donName">Nama (boleh "Hamba Allah")<input id="donName" required></label>
 <label for="donWa">Nomor WhatsApp untuk konfirmasi<input id="donWa" inputmode="tel" required></label>
@@ -669,10 +671,19 @@ function renderKB(){const a=(isi,teks,kelas)=>`<a ${kelas?`class="${kelas}" `:''
  $('#donOut').innerHTML=donRef?`<div class="result"><div class="small" style="color:#a1a1a6">Nomor referensi donasi</div><div class="big">${esc(donRef)}</div><p class="small" style="margin:10px 0 0">Terima kasih. Status: menunggu verifikasi bendahara. Simpan nomor ini untuk cek status.</p>${KB?`<p style="margin:12px 0 0">${a("Assalamu'alaikum, saya ingin mengirim bukti transfer donasi dengan nomor referensi "+donRef+'.','Kirim bukti lewat WhatsApp','btn')}</p>`:''}</div>`:''}
 renderKB();
 renderRek();
-function renderCamps(){const h='<p class="small" style="margin-top:12px">Target kampanye belum ditetapkan.</p>';$('#camps').innerHTML=h;$('#camps2').innerHTML=h}
+/* kampanye aktif dari fungsi kampanye_publik(); terkumpul = transaksi yang sudah disetujui ketua */
+let KP=null,kpMsg='Memuat kampanye...';
+const posKat=()=>ZIS.find(z=>z[0]===$('#donCat').value)[1];
+function pilihKamp(id){const l=(KP||[]).filter(k=>k.pos===posKat());$('#donKampL').hidden=!l.length;$('#donKamp').innerHTML='<option value="">Umum, tanpa kampanye</option>'+l.map(k=>`<option value="${k.id}">${esc(k.nama)}</option>`).join('');if(l.some(k=>k.id===id))$('#donKamp').value=id}
+$('#donCat').addEventListener('change',()=>pilihKamp());
+document.addEventListener('click',e=>{const a=e.target.closest('[data-kamp]');if(!a)return;const k=KP.find(x=>x.id===+a.dataset.kamp);if(posKat()!==k.pos)$('#donCat').value=ZIS.find(z=>z[1]===k.pos)[0];pilihKamp(k.id);if(!$('#p-donasi').hidden){e.preventDefault();$('#donAmt').focus()}});
+function renderCamps(){const h=KP?.length?KP.map(k=>{const pc=Math.floor(k.terkumpul/k.target*100);return`<div style="padding:14px 0;border-top:1px solid var(--line)"><b>${esc(k.nama)}</b>${k.keterangan?`<p class="small mute" style="margin:4px 0 0">${esc(k.keterangan)}</p>`:''}<div class="bar" style="margin:10px 0 6px" role="progressbar" aria-label="${esc(k.nama)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,pc)}"><i style="width:${Math.min(100,pc)}%"></i></div><div class="small">${rp(k.terkumpul)} dari ${rp(k.target)} (${pc}%)</div>${k.selesai?`<div class="small mute">Sampai ${tgl0(k.selesai).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div>`:''}${ZIS.some(z=>z[1]===k.pos)?`<a class="btn ghost" style="margin-top:10px" href="#donasi" data-kamp="${k.id}">Donasi untuk ini</a>`:''}</div>`}):null;
+ const kosong=`<p class="small" style="margin-top:12px">${KP?'Belum ada kampanye aktif.':kpMsg}</p>`;
+ $('#camps').innerHTML=h?h.slice(0,2).join(''):kosong;$('#camps2').innerHTML=h?h.join('')+'<p class="small mute" style="margin:0">Dana dihitung setelah diverifikasi bendahara dan disetujui ketua DKM.</p>':kosong}
+async function muatKamp(){try{KP=await rpc('kampanye_publik')}catch(e){console.warn(e);KP=null;kpMsg='Kampanye belum bisa dimuat. Coba muat ulang halaman.'}renderCamps();pilihKamp(+$('#donKamp').value)}
 $('#fDon').addEventListener('submit',e=>{e.preventDefault();const f=e.target,amt=+$('#donAmt').value.replace(/\D/g,'');if(!amt)return toast('Nominal belum diisi.');
- const cat=$('#donCat').value;kirim(f,async()=>{const r=await rpc('donasi',{p_pos:ZIS.find(z=>z[0]===cat)[1],p_kategori:cat,p_nama:$('#donName').value,p_nominal:amt,p_wa:$('#donWa').value});
- f.reset();donRef=r;renderKB()})});
+ const cat=$('#donCat').value;kirim(f,async()=>{const r=await rpc('donasi',{p_pos:ZIS.find(z=>z[0]===cat)[1],p_kategori:cat,p_nama:$('#donName').value,p_nominal:amt,p_wa:$('#donWa').value,...($('#donKamp').value?{p_kampanye:+$('#donKamp').value}:{})});
+ f.reset();pilihKamp();donRef=r;renderKB()})});
 
 /* kalkulator */
 const CALC={fitrah:{n:'Zakat fitrah',f:[['jiwa','Jumlah jiwa',4]]},maal:{n:'Zakat maal',f:[['tab','Tabungan dan deposito (Rp)',150000000],['emasr','Emas dan investasi (Rp)',40000000],['utang','Utang jatuh tempo (Rp)',10000000]]},dagang:{n:'Zakat perdagangan',f:[['modal','Modal diputar dan stok (Rp)',180000000],['piutang','Piutang lancar (Rp)',20000000],['utang','Utang jangka pendek (Rp)',35000000]]},fidyah:{n:'Fidyah',f:[['hari','Jumlah hari tidak berpuasa',7]]}};
@@ -868,7 +879,7 @@ addEventListener('hashchange',route);
 renderReg();calcForm();renderAll();route();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('zakat_parameter').select('*').maybeSingle();if(error)throw error;ZP=data;if(!ZP)zMsg='Parameter belum diisi pengurus.'}
  catch(e){console.warn(e);zMsg='Parameter belum bisa dimuat. Coba muat ulang halaman.'}calc();renderChips()})();
-muatItk();
+muatItk();muatKamp();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('kontak_bendahara').select('nomor,nama').eq('tampil',true).maybeSingle();if(error)throw error;KB=data}catch(e){console.warn(e)}renderKB()})();
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('rekening_donasi').select('id,bank,nomor,atas_nama,peruntukan').eq('terbit',true).order('id');if(error)throw error;REK=data}
  catch(e){console.warn(e);rekMsg='Rekening belum bisa dimuat. Coba muat ulang halaman, dan jangan transfer dulu.'}renderRek()})();
