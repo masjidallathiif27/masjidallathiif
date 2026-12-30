@@ -47,3 +47,7 @@ Baris masuk bagian Tarawih atau Iftar dan sahur berdasarkan kata itu di nama pro
 Harga dan pilihan hewan dibaca dari `qurban_pilihan`, diatur di web admin menu Qurban.
 Pilihan yang namanya memuat kata "patungan" dihitung ke kelompok sapi patungan.
 Jumlah pendaftar berasal dari fungsi `jumlah_qurban()`, yang hanya mengembalikan angka per pilihan; pendaftaran berstatus ditolak tidak dihitung.
+
+## Kalkulator zakat
+
+Parameter dibaca dari `zakat_parameter` (satu baris), diatur ketua atau bendahara di menu Keuangan ZISWAF. Tarif 2,5% tetap di kode situs.

@@ -139,6 +139,11 @@ const form=(fields,label,fn,batal)=>el('form',{class:batal?'isian ubah':'isian',
 function csv(name,rows){if(!rows.length)return say('Belum ada data');const k=Object.keys(rows[0]);const cell=v=>{let s=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
  const a=el('a',{href:URL.createObjectURL(new Blob(['\ufeff'+[k.join(','),...rows.map(r=>k.map(c=>cell(r[c])).join(','))].join('\n')],{type:'text/csv'})),download:name+'.csv'});a.click();URL.revokeObjectURL(a.href)}
 
+const ZAKAT=[['Zakat fitrah per jiwa (Rp)','fitrah',{min:1,max:10000000,step:1}],['Setara beras per jiwa (kg)','beras',{min:.1,max:99,step:.01}],['Harga emas per gram (Rp)','emas',{min:1,max:1000000000,step:1}],['Nisab emas (gram)','nisab_gram',{min:1,max:9999,step:.01}],['Fidyah per hari (Rp)','fidyah',{min:1,max:10000000,step:1}]];
+const zakatForm=z=>[el('h2',{},'Parameter kalkulator zakat'),el('p',{class:'mute'},'Langsung dipakai kalkulator di situs publik. Nisab zakat maal dan perdagangan dihitung dari harga emas dikali nisab, dengan tarif 2,5%. Selama belum disahkan, situs menandainya sebagai contoh.'),
+ boleh('ketua','bendahara')?form([...ZAKAT.map(([l,n,o])=>field(l,n,{type:'number',value:z[n],...o})),field('Berlaku sejak','berlaku',{type:'date',value:z.berlaku}),field('Sudah disahkan DKM','disahkan',{options:YA,value:z.disahkan??false})],'Simpan',v=>q(db.from('zakat_parameter').upsert({id:1,...v}).select()))
+ :table(['Parameter','Nilai'],[...ZAKAT.map(([l,n])=>[l,z[n]==null?'-':Number(z[n]).toLocaleString('id-ID')]),['Berlaku sejak',z.berlaku||'-'],['Sudah disahkan DKM',z.disahkan?'Ya':'Tidak']])];
+
 /* Tabel sederhana: tambah, ubah, hapus. kolom = [label, nama kolom, opsi].
    opsi.kunci: tidak bisa diubah setelah dibuat, karena data lain menyimpan namanya sebagai teks.
    opsi.form: hanya ada di form, tidak jadi kolom tabel. */
@@ -175,13 +180,14 @@ const VIEW={
    el('h2',{},'Khatib Jumat'),
    form([field('Tanggal Jumat','tanggal',{type:'date'}),field('Nama khatib','nama',{maxlength:120})],'Simpan',v=>{if(new Date(v.tanggal+'T12:00').getDay()!==5)throw new Error('Tanggal yang dipilih bukan hari Jumat');return q(db.from('khatib').upsert(v).select())}),
    table(['Tanggal','Khatib','Aksi'],k.map(x=>[x.tanggal,x.nama,btn('Hapus',()=>act(()=>q(db.from('khatib').delete().eq('tanggal',x.tanggal).select())))]))]},
- async uang(){const[d,pos]=await Promise.all([semua('transactions','id'),semua('pos_keuangan','id',true)]);
+ async uang(){const[d,pos,zp]=await Promise.all([semua('transactions','id'),semua('pos_keuangan','id',true),semua('zakat_parameter','id')]);
   return[el('h2',{},'Keuangan ZISWAF'),
    el('p',{},'Alur: draft, diverifikasi bendahara, lalu disetujui ketua DKM. Pemverifikasi dan penyetuju harus orang berbeda.'),
    boleh('bendahara')&&form([field('Tanggal','tanggal',{type:'date'}),field('Arah','arah',{options:[['in','Pemasukan'],['out','Pengeluaran']]}),field('Pos','pos',{options:pos.map(x=>x.nama)}),field('Keterangan','keterangan',{maxlength:300}),field('Nominal (Rp)','nominal',{type:'number',min:1,step:1})],'Simpan draft',v=>q(db.from('transactions').insert({...v,nominal:Number(v.nominal)}).select())),
    btn('Unduh CSV',()=>csv('transaksi',d)),
    table(['Nomor','Tanggal','Pos / keterangan','Nominal','Status','Aksi'],d.map(t=>{const open=t.status==='draft'||t.status==='verified';return[t.ref,t.tanggal,[el('b',{},t.pos),el('br'),t.keterangan],(t.arah==='in'?'+ ':'- ')+rp(t.nominal),cip(t.status),
-    [t.status==='draft'&&boleh('bendahara')&&btn('Verifikasi',()=>upd('transactions',t.id,{status:'verified'})),t.status==='verified'&&boleh('ketua')&&btn('Setujui',()=>upd('transactions',t.id,{status:'posted'})),open&&boleh('ketua','bendahara')&&btn('Tolak',()=>confirm('Tolak '+t.ref+'?')&&upd('transactions',t.id,{status:'rejected'}))]]}))]},
+    [t.status==='draft'&&boleh('bendahara')&&btn('Verifikasi',()=>upd('transactions',t.id,{status:'verified'})),t.status==='verified'&&boleh('ketua')&&btn('Setujui',()=>upd('transactions',t.id,{status:'posted'})),open&&boleh('ketua','bendahara')&&btn('Tolak',()=>confirm('Tolak '+t.ref+'?')&&upd('transactions',t.id,{status:'rejected'}))]]})),
+   ...zakatForm(zp[0]||{})]},
  async ruang(){const[d,rs]=await Promise.all([semua('bookings','tanggal'),semua('ruangan','id',true)]);
   const muat=r=>r.nama+' ('+[r.bisa_utama&&'utama',r.halaqah&&r.halaqah+' halaqah'].filter(Boolean).join(', ')+')';
   return[el('h2',{},'Peminjaman ruangan'),

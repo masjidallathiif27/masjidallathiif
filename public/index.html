@@ -312,8 +312,8 @@ input[type=checkbox]{accent-color:var(--blue)}
 </div>
 
 <div class="tiles">
-<div class="tile tint"><h2>Kalkulator zakat</h2><p class="sub">Fitrah, maal, perdagangan, dan fidyah, dihitung dengan parameter yang sudah disahkan.</p><div class="links"><a class="btn" href="#kalkulator">Hitung sekarang</a></div>
-<div class="art"><div class="result" style="width:min(100%,380px);text-align:left"><div class="small" style="color:#a1a1a6">Zakat fitrah, 4 jiwa</div><div class="big" id="homeCalc" style="font-size:clamp(36px,4.2vw,52px)">Rp 180.000</div></div></div></div>
+<div class="tile tint"><h2>Kalkulator zakat</h2><p class="sub">Fitrah, maal, perdagangan, dan fidyah.</p><div class="links"><a class="btn" href="#kalkulator">Hitung sekarang</a></div>
+<div class="art"><div class="result" style="width:min(100%,380px);text-align:left"><div class="small" style="color:#a1a1a6" id="homeCalcKet">Zakat fitrah, 4 jiwa</div><div class="big" id="homeCalc" style="font-size:clamp(36px,4.2vw,52px)">-</div></div></div></div>
 <div class="tile tint"><h2>Kegiatan pekan ini</h2><p class="sub">Kajian, NDA, majelis taklim, dan Jum'atan.</p><div class="links"><a class="btn" href="#kegiatan">Semua kegiatan</a></div>
 <div class="art" style="text-align:left;padding-inline:max(4vw,20px)"><ul class="sched" id="homeAgenda" style="width:min(100%,420px)"></ul></div></div>
 <div class="tile tint"><h2>Program kolaborasi</h2><p class="sub">Tumbuh bersama komunitas dakwah, dari Triplequl Project sampai Soul Sister.</p><div class="links"><a class="btn" href="#program">Jelajahi program</a><a class="btn ghost" href="#daftar">Daftar</a></div>
@@ -467,9 +467,9 @@ input[type=checkbox]{accent-color:var(--blue)}
 <section class="page band" id="p-kalkulator" hidden><div class="wrap">
 <h1>Kalkulator zakat dan fidyah</h1>
 <div class="tabs" id="calcTabs"></div>
-<div class="two"><form id="fCalc" onsubmit="return false"></form>
+<div class="two"><form id="fCalc" style="align-content:start" onsubmit="return false"></form>
 <div class="result" aria-live="polite"><div class="small" id="cLabel" style="color:#cfe3db"></div><div class="big" id="cOut">Rp 0</div><p class="small" id="cWork" style="color:#e9f4ef;margin-top:12px"></p><p class="small" id="cVer" style="color:#a9c9bd;margin:0"></p></div></div>
-<p class="note" style="margin-top:20px">Hasil adalah estimasi. Nilai, satuan, dan rumus resmi ditetapkan otoritas yang ditunjuk DKM (keputusan D-07); parameter di sini contoh dan dapat diubah di menu Admin.</p>
+<p class="note" style="margin-top:20px">Hasil adalah estimasi. <span id="calcNote" hidden>Angka parameternya masih contoh sampai disahkan DKM; jangan dipakai sebagai dasar pembayaran.</span></p>
 </div></section>
 
 <!-- DAFTAR -->
@@ -540,7 +540,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 
 <footer class="foot band"><div class="wrap">
 <img class="logoimg" src="logo.png" alt="Al Lathiif" style="width:130px;height:auto;margin-bottom:14px">
-<p>Parameter kalkulator di situs ini adalah contoh sampai disahkan DKM. Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
+<p>Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:20px">
 <div><b>Jelajahi</b><a href="#kegiatan">Kegiatan</a><a href="#program">Program kolaborasi</a><a href="#ramadhan">Ramadhan</a><a href="#qurban">Qurban</a><a href="#media">Media</a></div>
 <div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a></div>
@@ -605,11 +605,10 @@ const seed=()=>({
  reg:[{ref:'REG-7KQ2M',prog:'NDA KIDZ',name:'Aisyah',wa:'0812xxxx',st:'confirmed'}],
  itk:[{ref:'ITK-4RT9A',name:'Hamzah',wa:'0813xxxx',g:'Ikhwan',st:'confirmed',ci:null},{ref:'ITK-8PL3D',name:'Maryam',wa:'0857xxxx',g:'Akhwat',st:'pending',ci:null}],
  don:[],
- param:[{v:1,from:'2026-12-01',fitrah:45000,beras:2.5,emas:2300000,nisabG:85,fidyah:60000,by:'Super Admin'}],
  audit:[['2026-12-06 09:12','Bendahara','Membuat transaksi TX-1008']]
 });
 let S;
-if(!S||!S.param)S=seed();
+if(!S)S=seed();
 const save=()=>{};
 S.tx=[];S.reg=[];S.itk=[];S.don=[];S.khatib=[];S.audit=[];S.book=[];
 const db=window.supabase&&window.supabase.createClient('https://bnxbfnsojlouzxsmckuy.supabase.co','sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr',{auth:{persistSession:false,storageKey:'publik'}});
@@ -620,7 +619,8 @@ async function kirim(form,fn){const b=form.querySelector('button.btn:last-of-typ
 const now=()=>{const d=new Date();return ymd(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 let role='Sekretariat';
 const log=m=>{S.audit.unshift([now(),role,m]);save()};
-const P=()=>S.param[S.param.length-1];
+/* parameter kalkulator dibaca dari tabel zakat_parameter (diatur di web admin); null = belum termuat */
+let ZP=null,zMsg='Memuat parameter...';
 
 /* occurrences */
 function occ(days){const out=[],t=new Date();t.setHours(0,0,0,0);
@@ -652,7 +652,7 @@ function renderRamadan(){
 
 /* donasi */
 $('#donCat').innerHTML=ZIS.map(z=>`<option>${z[0]}</option>`).join('');
-function renderChips(){$('#homeChips').innerHTML=kolab().map(a=>`<a href="#acara-${slug(a.name)}">${esc(a.name)}</a>`).join('');$('#homeCalc').textContent=rp(4*P().fitrah)}
+function renderChips(){$('#homeChips').innerHTML=kolab().map(a=>`<a href="#acara-${slug(a.name)}">${esc(a.name)}</a>`).join('');$('#homeCalc').textContent=ZP?rp(4*ZP.fitrah):'-';$('#homeCalcKet').textContent='Zakat fitrah, 4 jiwa'+(ZP&&!ZP.disahkan?' (contoh)':'')}
 function renderCamps(){const h='<p class="small" style="margin-top:12px">Target kampanye belum ditetapkan.</p>';$('#camps').innerHTML=h;$('#camps2').innerHTML=h}
 $('#fDon').addEventListener('submit',e=>{e.preventDefault();const f=e.target,amt=+$('#donAmt').value.replace(/\D/g,'');if(!amt)return toast('Nominal belum diisi.');
  const cat=$('#donCat').value;kirim(f,async()=>{const r=await rpc('donasi',{p_pos:ZIS.find(z=>z[0]===cat)[1],p_kategori:cat,p_nama:$('#donName').value,p_nominal:amt,p_wa:$('#donWa').value});
@@ -664,13 +664,15 @@ let ck='fitrah';
 $('#calcTabs').innerHTML=Object.entries(CALC).map(([k,c])=>`<button type="button" data-k="${k}">${c.n}</button>`).join('');
 function calcForm(){document.querySelectorAll('#calcTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===ck));
  $('#fCalc').innerHTML=CALC[ck].f.map(f=>`<label for="c_${f[0]}">${f[1]}<input id="c_${f[0]}" inputmode="numeric" value="${f[2].toLocaleString('id-ID')}"></label>`).join('');calc()}
-function calc(){const v=k=>+(($('#c_'+k)||{}).value||'0').replace(/\D/g,'');const p=P();let out=0,w='';
- const nisab=p.nisabG*p.emas;
- if(ck==='fitrah'){out=v('jiwa')*p.fitrah;w=`${v('jiwa')} jiwa × ${rp(p.fitrah)} (setara ${p.beras} kg beras per jiwa).`}
- if(ck==='maal'){const h=v('tab')+v('emasr')-v('utang');out=h>=nisab?h*.025:0;w=`Harta bersih ${rp(h)}. Nisab ${p.nisabG} g emas = ${rp(nisab)}. ${h>=nisab?'Mencapai nisab, zakat 2,5%.':'Belum mencapai nisab.'} Haul satu tahun.`}
+function calc(){const v=k=>+(($('#c_'+k)||{}).value||'0').replace(/\D/g,'');const p=ZP;let out=0,w='';
+ $('#cLabel').textContent='Estimasi '+CALC[ck].n.toLowerCase();$('#calcNote').hidden=!p||p.disahkan;
+ if(!p){$('#cOut').textContent='-';$('#cWork').textContent=zMsg;$('#cVer').textContent='';return}
+ const nisab=p.nisab_gram*p.emas,kom=n=>Number(n).toLocaleString('id-ID');
+ if(ck==='fitrah'){out=v('jiwa')*p.fitrah;w=`${v('jiwa')} jiwa × ${rp(p.fitrah)} (setara ${kom(p.beras)} kg beras per jiwa).`}
+ if(ck==='maal'){const h=v('tab')+v('emasr')-v('utang');out=h>=nisab?h*.025:0;w=`Harta bersih ${rp(h)}. Nisab ${kom(p.nisab_gram)} g emas = ${rp(nisab)}. ${h>=nisab?'Mencapai nisab, zakat 2,5%.':'Belum mencapai nisab.'} Haul satu tahun.`}
  if(ck==='dagang'){const h=v('modal')+v('piutang')-v('utang');out=h>=nisab?h*.025:0;w=`Aset dagang bersih ${rp(h)}. Nisab ${rp(nisab)}. ${h>=nisab?'Zakat 2,5%.':'Belum mencapai nisab.'}`}
  if(ck==='fidyah'){out=v('hari')*p.fidyah;w=`${v('hari')} hari × ${rp(p.fidyah)} per hari (satu porsi makan).`}
- $('#cLabel').textContent='Estimasi '+CALC[ck].n.toLowerCase();$('#cOut').textContent=rp(out);$('#cWork').textContent=w;$('#cVer').textContent=`Parameter versi ${p.v}, berlaku sejak ${p.from}.`}
+ $('#cOut').textContent=rp(out);$('#cWork').textContent=w;$('#cVer').textContent=p.disahkan?`Parameter disahkan DKM, berlaku sejak ${tgl0(p.berlaku).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}.`:'Parameter contoh, belum disahkan DKM.'}
 $('#calcTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ck=b.dataset.k;calcForm()}});
 $('#fCalc').addEventListener('input',calc);
 
@@ -841,6 +843,8 @@ function route(){const h=location.hash.slice(1);const isEv=/^acara-[a-z0-9-]+$/.
 $('#menuBtn').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
 addEventListener('hashchange',route);
 renderReg();calcForm();renderAll();route();
+(async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('zakat_parameter').select('*').maybeSingle();if(error)throw error;ZP=data;if(!ZP)zMsg='Parameter belum diisi pengurus.'}
+ catch(e){console.warn(e);zMsg='Parameter belum bisa dimuat. Coba muat ulang halaman.'}calc();renderChips()})();
 (async()=>{try{if(!db)throw new Error('offline');const hitung=muatQN(),{data,error}=await db.from('qurban_pilihan').select('*').eq('terbit',true).order('id');await hitung;if(error)throw error;QP=data;qMsg=''}
  catch(e){console.warn(e);qMsg='Harga belum bisa dimuat. Coba muat ulang halaman.'}renderQurban()})();
 (async()=>{if(!db){ramMsg='Jadwal belum bisa dimuat.';return renderRamadan()}
