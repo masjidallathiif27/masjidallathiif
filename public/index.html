@@ -316,7 +316,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <div class="art"><div class="result" style="width:min(100%,380px);text-align:left"><div class="small" style="color:#a1a1a6">Zakat fitrah, 4 jiwa</div><div class="big" id="homeCalc" style="font-size:clamp(36px,4.2vw,52px)">Rp 180.000</div></div></div></div>
 <div class="tile tint"><h2>Kegiatan pekan ini</h2><p class="sub">Kajian, NDA, majelis taklim, dan Jum'atan.</p><div class="links"><a class="btn" href="#kegiatan">Semua kegiatan</a></div>
 <div class="art" style="text-align:left;padding-inline:max(4vw,20px)"><ul class="sched" id="homeAgenda" style="width:min(100%,420px)"></ul></div></div>
-<div class="tile tint"><h2>Program kolaborasi</h2><p class="sub">Tumbuh bersama 12 komunitas dakwah, dari SF Mengaji sampai Soul Sister.</p><div class="links"><a class="btn" href="#program">Jelajahi program</a><a class="btn ghost" href="#daftar" data-prog="SF MENGAJI">Daftar</a></div>
+<div class="tile tint"><h2>Program kolaborasi</h2><p class="sub">Tumbuh bersama komunitas dakwah, dari Triplequl Project sampai Soul Sister.</p><div class="links"><a class="btn" href="#program">Jelajahi program</a><a class="btn ghost" href="#daftar">Daftar</a></div>
 <div class="art"><div id="homeChips" class="chips" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px;padding:0 16px"></div></div></div>
 <div class="tile deep"><h2>Donasi dan ZISWAF</h2><p class="sub" style="color:#a1a1a6">Setiap rupiah tercatat di pos dananya, diverifikasi bendahara.</p><div class="links"><a class="btn" href="#donasi">Donasi</a><a class="btn ghost" href="#laporan">Lihat laporan</a></div>
 <div class="art"><div id="camps" style="width:min(100%,380px);text-align:left;padding:0 16px"></div></div></div>
@@ -421,7 +421,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <div class="row"><label for="agWhen" class="sr">Waktu</label><select id="agWhen" class="lk-sel"><option value="60">Semua waktu</option><option value="1">Hari ini</option><option value="2">Sampai besok</option><option value="7">Pekan ini</option><option value="30">Bulan ini</option></select>
 <label for="agSort" class="sr">Urutkan</label><select id="agSort" class="lk-sel"><option value="d">Terdekat</option><option value="a">Nama A–Z</option></select></div></div>
 <div class="lk-grid" id="agGrid"></div>
-<p class="small mute" style="margin-top:18px">Jam kegiatan dan jadwal kolaborasi adalah contoh sampai disahkan DKM. Zona waktu WIB.</p>
+<p class="small mute" style="margin-top:18px">Jadwal dapat berubah; perubahan diumumkan di WhatsApp Channel. Zona waktu WIB.</p>
 <h2 style="margin-top:40px">Khatib Jumat</h2><div class="lk-grid" id="khatib"></div>
 </div></div>
 </div>
@@ -481,7 +481,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <div>
 <label for="regProg">Program<select id="regProg"></select></label>
 <div class="cal" id="cal" aria-label="Kalender jadwal program"></div>
-<p class="small mute" style="margin:10px 0 0"><span class="dot"></span> Tanggal merah: ada sesi program. Jadwal kolaborasi dan Ramadan adalah contoh.</p>
+<p class="small mute" style="margin:10px 0 0"><span class="dot"></span> Tanggal merah: ada sesi program. Jadwal Ramadan adalah contoh.</p>
 </div>
 <div class="fcol">
 <div class="pick" id="regPick" aria-live="polite"></div>
@@ -541,7 +541,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 
 <footer class="foot band"><div class="wrap">
 <img class="logoimg" src="logo.png" alt="Al Lathiif" style="width:130px;height:auto;margin-bottom:14px">
-<p>Jam kegiatan, nominal, nama vendor, dan parameter kalkulator di situs ini adalah contoh sampai disahkan DKM. Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
+<p>Jadwal Ramadan, nominal, nama vendor, dan parameter kalkulator di situs ini adalah contoh sampai disahkan DKM. Rekening donasi belum ditetapkan; jangan transfer berdasarkan prototipe ini.</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:20px">
 <div><b>Jelajahi</b><a href="#kegiatan">Kegiatan</a><a href="#program">Program kolaborasi</a><a href="#ramadhan">Ramadhan</a><a href="#qurban">Qurban</a><a href="#media">Media</a></div>
 <div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a></div>
@@ -557,31 +557,28 @@ input[type=checkbox]{accent-color:var(--blue)}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
-const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const HARI=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const fmtD=d=>d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const ref=p=>p+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3600)};
 
-/* rule: w = weekday, nth = n-th weekday of month */
-const ACTS=[
-['AFTER WORK','Kajian',[{w:2,t:'19.30'}],'Kajian ringan sepulang kerja'],
-['RE-LIFE','Kajian',[{w:1,t:'19.30'}],'Kajian pemuda tentang hidup sehari-hari'],
-['GOOD WAY SATURDAY','Pemuda',[{w:6,t:'16.00'}],'Pertemuan pemuda akhir pekan'],
-['TAHSIN KOLOSAL','Ngaji',[{w:0,t:'06.30'}],'Perbaikan bacaan Al-Qur\'an bersama'],
-['SABTU SUBUH WARGA','Kajian',[{w:6,t:'04.45'}],'Kajian ba\'da subuh untuk warga'],
-['MAJELIS KONSPIRASI','Kajian',[{w:2,nth:4,t:'20.00'}],'Selasa pekan ke-4 setiap bulan'],
-['KAJIAN AKHWAT AL LATHIIF','Akhwat',[{w:4,t:'09.00'}],'Kajian muslimah pekanan'],
-['MEETING AKHWAT AL LATHIIF','Akhwat',[{w:5,t:'13.30'}],'Rapat akhwat, memakai ploting ruangan'],
-['NGAJI DI AL LATHIIF (NDA)','Ngaji',[{w:3,t:'19.30'}],'Bawaan hari Rabu; hari lain lewat ploting ruangan'],
-['NDA KIDZ','Anak',[{w:0,t:'09.00'}],'Ngaji anak-anak'],
-['JUM\'ATAN','Jumat',[{w:5,t:'11.45'}],'Shalat Jumat, jadwal khatib di bawah'],
-['MT AL HIDAYAH','Ibu-ibu',[{w:1,t:'09.00'}],'Majelis taklim ibu-ibu warga'],
-['MT FATUN NISA','Ibu-ibu',[{w:3,t:'09.00'}],'Majelis taklim ibu-ibu warga'],
-['MT UMMUL KHAIR','Ibu-ibu',[{w:4,t:'13.00'}],'Majelis taklim ibu-ibu warga'],
-['MT MUSLIMAT AL LATHIIF','Ibu-ibu',[{w:6,t:'09.00'}],'Majelis taklim ibu-ibu warga'],
-['NDA PARA MENTOR','Ngaji',[{w:4,t:'20.00'}],'Pembinaan mentor NDA']];
-const COLLAB=['TRIPELQUL PROJECT','FUN TA\'LIM','MT AL MUHAJIRAT','TETANGGA SESURGA','SF MENGAJI','SHALAT CENTRE BANDUNG','JEJAK SAHABAT','MARKAZ ILMU','AL BAZZI','LIQO AHAD','SOUL SISTER','HALAQAH KECIL (NDA, TARBITAH, LIQO)'];
+/* Jadwal pekanan dibaca dari tabel jadwal_pekanan (diatur di web admin).
+   JAD: baris asli; ACTS: digabung per nama, karena satu kegiatan bisa punya beberapa hari. */
+let JAD=[],ACTS=[],jadMsg='Memuat jadwal...';
+const jam=t=>t.slice(0,5).replace(':','.');
+const pekanIn=(p,n)=>p.replace('H','').split(',').includes(String(n));
+const hijri=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric'});
+const kena=(r,d)=>r.hari===d.getDay()&&(!r.pekan||pekanIn(r.pekan,Math.ceil((r.pekan[0]==='H'?parseInt(hijri.formatToParts(d).find(x=>x.type==='day').value):d.getDate())/7)));
+const rentang=r=>jam(r.mulai)+'–'+jam(r.selesai);
+const aturan=r=>(r.pekan?HARI[r.hari]+' pekan ke-'+r.pekan.replace('H','').split(',').join(' dan ')+(r.pekan[0]==='H'?' bulan Hijriah':''):'Setiap '+HARI[r.hari])+', '+rentang(r);
+const baris=t=>(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const ringkas=r=>[r.keterangan,baris(r.pemateri).join(', '),r.ruang].filter(Boolean).join(' · ');
+function setJad(rows){JAD=rows.sort((a,b)=>(a.hari+6)%7-(b.hari+6)%7||a.mulai.localeCompare(b.mulai));
+ const m=new Map();JAD.forEach(r=>{if(!m.has(r.nama))m.set(r.nama,{name:r.nama,cat:r.kategori,org:r.penyelenggara||'DKM Al Lathiif',rows:[]});m.get(r.nama).rows.push(r)});ACTS=[...m.values()]}
+/* mitra tanpa jadwal pekanan tetap */
+const MITRA=['Markaz Ilmu','Soul Sister'];
+const kolab=()=>ACTS.filter(a=>a.cat==='Kolaborasi');
 const POS=['Operasional rutin','Zakat','Wakaf','Pelayanan jemaah','Bank infaq','Unit usaha wakaf produktif'];
 const ZIS=[['Zakat fitrah','Zakat'],['Zakat maal','Zakat'],['Zakat perdagangan','Zakat'],['Infaq','Bank infaq'],['Sedekah','Pelayanan jemaah'],['Wakaf','Wakaf'],['Fidyah','Zakat'],['Operasional masjid','Operasional rutin']];
 const RPROG=[['Donasi Ramadan','Kampanye dana untuk seluruh program Ramadan'],['Iftar dan takjil','Buka puasa bersama setiap hari'],['Sahur','Sahur bersama, termasuk 10 malam terakhir'],['Tasmi Idol','Tasmi hafalan Qur\'an 1 hari 1 juz, 30 juz'],['Pesantren Pemuda','Pesantren kilat untuk pemuda'],['Sharing is Caring','Sesi berbagi dengan pemateri dan peserta'],['Ngabuburit','Kegiatan menjelang berbuka'],['Pesantren Kidz','Pesantren kilat anak'],['Bukber sosial','Untuk yatim piatu, dhuafa, penghafal Qur\'an, dan difabel'],['Muhasabah','Malam renungan'],['Itikaf','Reservasi dan check-in 10 malam terakhir'],['Idul Fitri','Shalat Id dan silaturahmi']];
@@ -592,7 +589,6 @@ const ROOMS=['Ruang utama','Ruang kajian lantai 2','Ruang akhwat','Ruang anak'];
 const R0=new Date(2027,1,8);
 const IMAM=['Ust. Fulan A.','Ust. Fulan B.','Ust. Fulan C.','Ust. Fulan D.','Ust. Fulan E.'];
 const seed=()=>({
- pub:Object.fromEntries(ACTS.map(a=>[a[0],true])),
  news:[['Undangan Kajian Kamis','Kajian pekanan Kamis terbuka untuk umum. Ajak keluarga dan tetangga.','2026-12-01'],['SF Mengaji kembali','Kelas SF Mengaji dibuka lagi. Siapkan waktu untuk mengisi amunisi hati.','2026-12-05'],['Pendaftaran panitia Ramadan','DKM membuka pendaftaran relawan panitia Ramadan 1448 H.','2026-12-06']],
  khatib:Array.from({length:4},(_,i)=>IMAM[(i+2)%5]),
  tx:[
@@ -630,16 +626,17 @@ const P=()=>S.param[S.param.length-1];
 /* occurrences */
 function occ(days){const out=[],t=new Date();t.setHours(0,0,0,0);
  for(let i=0;i<days;i++){const d=new Date(t);d.setDate(t.getDate()+i);
-  ACTS.forEach(a=>a[2].forEach(r=>{if(r.w!==d.getDay()||!S.pub[a[0]])return;if(r.nth&&Math.ceil(d.getDate()/7)!==r.nth)return;out.push({d,t:r.t,name:a[0],cat:a[1],desc:a[3]})}))}
+  JAD.forEach(r=>{if(kena(r,d))out.push({d,t:jam(r.mulai),name:r.nama,cat:r.kategori,desc:ringkas(r)})})}
  return out.sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t))}
 const li=o=>`<li><span class="t">${o.t}</span><div><b>${esc(o.name)}</b><div class="d">${esc(o.desc)}</div></div><span class="tag">${esc(o.cat)}</span></li>`;
 
 function renderHome(){const o=occ(7).filter(x=>x.d>=new Date(new Date().setHours(0,0,0,0)));let last='',h='';
- o.slice(0,4).forEach(x=>{const k=fmtD(x.d);if(k!==last)h+=`<li style="display:block;border:0;padding:12px 0 0" class="day">${k}</li>`;last=k;h+=li(x)});$('#homeAgenda').innerHTML=h;}
+ o.slice(0,4).forEach(x=>{const k=fmtD(x.d);if(k!==last)h+=`<li style="display:block;border:0;padding:12px 0 0" class="day">${k}</li>`;last=k;h+=li(x)});$('#homeAgenda').innerHTML=h||`<li style="display:block">${jadMsg||'Belum ada jadwal pekan ini.'}</li>`;}
 
 function renderProgram(){
- $('#progDkm').innerHTML=ACTS.map(a=>`<div class="card"><span class="tag">${esc(a[1])}</span><h3 style="margin-top:8px">${esc(a[0])}</h3><p class="small mute" style="margin:0">${esc(a[3])}. ${a[2].map(r=>(r.nth?'Selasa pekan 4':'Setiap '+HARI[r.w])+', '+r.t).join('')}</p></div>`).join('');
- $('#progCollab').innerHTML=COLLAB.map(c=>`<div class="card"><span class="tag blue">Kolaborasi</span><h3 style="margin-top:8px">${esc(c)}</h3><p class="small mute">${CSCHED[c].map(r=>(r.nth?'Pekan '+r.nth+', ':'Setiap ')+HARI[r.w]+', '+r.t).join('')} (contoh)</p><a class="btn sm" href="#daftar" data-prog="${esc(c)}">Daftar</a></div>`).join('')}
+ const kartu=(a,biru)=>`<div class="card"><span class="tag${biru?' blue':''}">${esc(a.cat)}</span><h3 style="margin-top:8px"><a href="#acara-${slug(a.name)}" style="color:inherit">${esc(a.name)}</a></h3><p class="small mute" style="margin:0">${a.rows.map(r=>esc(aturan(r))).join('<br>')}</p>${a.rows[0].keterangan?`<p class="small mute" style="margin:0">${esc(a.rows[0].keterangan)}</p>`:''}${a.rows.some(r=>r.daftar)?'':`<p class="small mute" style="margin:0">${esc(a.rows[0].peserta||'')}</p>`}</div>`,kosong=`<p class="mute">${jadMsg||'Belum ada jadwal.'}</p>`;
+ $('#progDkm').innerHTML=ACTS.filter(a=>a.cat!=='Kolaborasi').map(a=>kartu(a)).join('')||kosong;
+ $('#progCollab').innerHTML=(kolab().map(a=>kartu(a,1)).join('')||kosong)+MITRA.map(m=>`<div class="card"><span class="tag blue">Kolaborasi</span><h3 style="margin-top:8px">${esc(m)}</h3><p class="small mute" style="margin:0">Jadwal tidak tetap, ikuti pengumuman.</p></div>`).join('')}
 
 const rDate=i=>{const d=new Date(R0);d.setDate(d.getDate()+i);return d};
 function renderRamadan(){
@@ -651,7 +648,7 @@ function renderRamadan(){
 
 /* donasi */
 $('#donCat').innerHTML=ZIS.map(z=>`<option>${z[0]}</option>`).join('');
-function renderChips(){$('#homeChips').innerHTML=COLLAB.map(c=>`<a href="#daftar" data-prog="${esc(c)}">${esc(c.split(' (')[0])}</a>`).join('');$('#homeCalc').textContent=rp(4*P().fitrah)}
+function renderChips(){$('#homeChips').innerHTML=kolab().map(a=>`<a href="#acara-${slug(a.name)}">${esc(a.name)}</a>`).join('');$('#homeCalc').textContent=rp(4*P().fitrah)}
 function renderCamps(){const h='<p class="small" style="margin-top:12px">Target kampanye belum ditetapkan.</p>';$('#camps').innerHTML=h;$('#camps2').innerHTML=h}
 $('#fDon').addEventListener('submit',e=>{e.preventDefault();const f=e.target,amt=+$('#donAmt').value.replace(/\D/g,'');if(!amt)return toast('Nominal belum diisi.');
  const cat=$('#donCat').value;kirim(f,async()=>{const r=await rpc('donasi',{p_pos:ZIS.find(z=>z[0]===cat)[1],p_kategori:cat,p_nama:$('#donName').value,p_nominal:amt,p_wa:$('#donWa').value});
@@ -674,11 +671,11 @@ $('#calcTabs').addEventListener('click',e=>{const b=e.target.closest('button');i
 $('#fCalc').addEventListener('input',calc);
 
 /* daftar */
-const CSCHED={'TRIPELQUL PROJECT':[{w:6,t:'08.00'}],"FUN TA'LIM":[{w:0,t:'16.00'}],'MT AL MUHAJIRAT':[{w:2,t:'09.00'}],'TETANGGA SESURGA':[{w:0,t:'08.00',nth:2}],'SF MENGAJI':[{w:5,t:'19.30'}],'SHALAT CENTRE BANDUNG':[{w:6,t:'19.30',nth:1}],'JEJAK SAHABAT':[{w:1,t:'20.00'}],'MARKAZ ILMU':[{w:3,t:'16.30'}],'AL BAZZI':[{w:4,t:'19.30'}],'LIQO AHAD':[{w:0,t:'07.00'}],'SOUL SISTER':[{w:6,t:'10.00'}],'HALAQAH KECIL (NDA, TARBITAH, LIQO)':[{w:2,t:'20.00'}]};
 const RAMS={'Tasmi Idol':[...Array(30).keys()].map(i=>[i,'16.00']),'Pesantren Pemuda':[10,11,12].map(i=>[i,'08.00']),'Pesantren Kidz':[13,14,15].map(i=>[i,'08.00']),'Sharing is Caring':[...Array(30).keys()].filter(i=>rDate(i).getDay()===6).map(i=>[i,'16.00']),'Muhasabah':[[26,'22.00']]};
-const REGP={'Kegiatan DKM':ACTS.filter(a=>a[1]!=='Jumat').map(a=>a[0]),'Kolaborasi':COLLAB,'Ramadan 1448 H':Object.keys(RAMS)};
-function sessOn(name,d){const a=ACTS.find(x=>x[0]===name),rules=a?a[2]:CSCHED[name];
- if(rules)for(const r of rules){if(r.w===d.getDay()&&(!r.nth||Math.ceil(d.getDate()/7)===r.nth))return r.t}
+const bisaDaftar=k=>ACTS.filter(a=>(a.cat==='Kolaborasi')===k&&a.rows.some(r=>r.daftar)).map(a=>a.name);
+const REGP=()=>({'Kegiatan rutin':bisaDaftar(false),'Kolaborasi':bisaDaftar(true),'Ramadan 1448 H':Object.keys(RAMS)});
+const sesi=(name,d)=>ACTS.find(a=>a.name===name)?.rows.find(r=>kena(r,d));
+function sessOn(name,d){const r=sesi(name,d);if(r)return jam(r.mulai);
  if(RAMS[name])for(const [i,tm] of RAMS[name]){if(ymd(rDate(i))===ymd(d))return tm}
  return null}
 const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
@@ -695,9 +692,9 @@ $('#cal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.dataset.m){calM+=+b.dataset.m;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}renderCal();return}
  if(b.dataset.d){calSel=b.dataset.d;calT=b.dataset.t;renderCal()}});
 function setProg(n){$('#regProg').value=n;calSel=null;jumpCal();renderCal()}
-function renderReg(){$('#regProg').innerHTML=Object.entries(REGP).map(([g,l])=>`<optgroup label="${g}">${l.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');setProg('SF MENGAJI')}
+function renderReg(){$('#regProg').innerHTML=Object.entries(REGP()).filter(([,l])=>l.length).map(([g,l])=>`<optgroup label="${g}">${l.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');setProg($('#regProg').value)}
 $('#regProg').addEventListener('change',e=>setProg(e.target.value));
-document.addEventListener('click',e=>{const a=e.target.closest('[data-prog]');if(a)setProg(a.dataset.prog)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-prog]');if(a&&a.dataset.prog)setProg(a.dataset.prog)});
 $('#fReg').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!calSel)return toast('Pilih dulu tanggal merah di kalender.');kirim(f,async()=>{const r=await rpc('daftar',{p_jenis:'kegiatan',p_program:$('#regProg').value,p_tanggal:calSel+' '+calT,p_nama:$('#regName').value,p_wa:$('#regWa').value,p_detail:{catatan:$('#regNote').value.slice(0,500)}});
  S.reg.push({ref:r});
  ['#regName','#regWa','#regNote'].forEach(s=>$(s).value='');$('#regOk').checked=false;const prog=$('#regProg').value;$('#cekRef').value=r;cek();toast('Terdaftar di '+prog+'. Simpan nomor '+r+'.')})});
@@ -728,46 +725,47 @@ function renderAll(){if(typeof renderQurban==='function'&&$('#qGroups'))try{rend
 
 const CATC={Kajian:'#0b6b50',Ngaji:'#0071e3',Pemuda:'#e5352b',Akhwat:'#9b4dca','Ibu-ibu':'#b8790f',Anak:'#f08a00',Jumat:'#2c2c2e',Kolaborasi:'#5e5ce6'};
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const evAll=()=>[...ACTS.map(a=>({name:a[0],cat:a[1],desc:a[3],org:'DKM Al Lathiif'})),...COLLAB.map(c=>({name:c,cat:'Kolaborasi',desc:'Program kolaborasi bersama komunitas '+c.split(' (')[0]+'.',org:c.split(' (')[0]}))].filter(e=>e.cat==='Kolaborasi'||S.pub[e.name]).map(e=>({...e,id:slug(e.name),c:CATC[e.cat]}));
-const nextDates=(name,n,days)=>{const out=[],t=today0();for(let i=0;i<days&&out.length<n;i++){const d=new Date(t);d.setDate(t.getDate()+i);const tm=sessOn(name,d);if(tm)out.push({d,tm})}return out};
+const evAll=()=>ACTS.map(a=>({...a,desc:ringkas(a.rows[0]),id:slug(a.name),c:CATC[a.cat]||'#5e5ce6'}));
+const nextDates=(name,n,days)=>{const out=[],t=today0();for(let i=0;i<days&&out.length<n;i++){const d=new Date(t);d.setDate(t.getDate()+i);const tm=sessOn(name,d);if(tm)out.push({d,tm,r:sesi(name,d)})}return out};
 const sdate=d=>d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const ini=s=>s.split(/\s+/).filter(w=>/^[A-Z]/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const CATDESC={Kajian:'Kajian terbuka untuk umum, laki-laki dan perempuan. Datang lebih awal agar dapat tempat di saf depan.',Ngaji:'Belajar membaca dan memahami Al-Qur\'an bersama pengajar. Bawa mushaf sendiri bila ada.',Pemuda:'Ruang bertumbuh untuk pemuda: kajian santai, diskusi, dan kebersamaan.',Akhwat:'Khusus muslimah.','Ibu-ibu':'Majelis taklim ibu-ibu warga sekitar masjid.',Anak:'Untuk anak-anak, didampingi pengajar NDA. Orang tua diminta mengantar dan menjemput tepat waktu.',Jumat:'Shalat Jumat berjamaah. Khatib bergiliran setiap pekan.',Kolaborasi:'Diselenggarakan bersama mitra komunitas di Masjid Al Lathiif.'};
+const CATDESC={Kajian:'Kajian untuk laki-laki dan perempuan. Datang lebih awal agar dapat tempat di saf depan.',Ngaji:'Belajar membaca dan memahami Al-Qur\'an bersama pengajar. Bawa mushaf sendiri bila ada.',Pemuda:'Ruang bertumbuh untuk pemuda: kajian santai, diskusi, dan kebersamaan.',Akhwat:'Khusus muslimah.','Ibu-ibu':'Majelis taklim ibu-ibu warga sekitar masjid.',Anak:'Untuk anak-anak. Orang tua diminta mengantar dan menjemput tepat waktu.',Jumat:'Rangkaian ibadah dan berbagi di hari Jumat.',Kolaborasi:'Diselenggarakan bersama mitra komunitas di Masjid Al Lathiif.'};
 const ICO={cal:'<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="1.6"/></svg>',clock:'<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5V10l3 2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>',pin:'<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.4 6-10a6 6 0 0 0-12 0c0 4.6 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2.2" fill="currentColor"/></svg>'};
 let agCat='Semua',agQ='',agWhen=60,agSort='d',agDetail=null,banI=0,dtab='desc';
-const FEAT=['MAJELIS KONSPIRASI','SF MENGAJI','TAHSIN KOLOSAL','GOOD WAY SATURDAY'];
+const FEAT=['Majelis Konspirasi','After Work','Re-Life','Good Way Saturday'];
+const jumat4=()=>{const t=today0();t.setDate(t.getDate()+(12-t.getDay())%7);return[0,7,14,21].map(n=>{const d=new Date(t);d.setDate(t.getDate()+n);return d})};
 const poster=(e,extra='')=>`<div class="poster" style="--c:${e.c}"><span class="pk">${esc(e.cat)}</span><span class="pt">${esc(e.name)}</span>${extra}</div>`;
 function renderAgenda(){
  $('#agHome').hidden=!!agDetail;$('#agDetail').hidden=!agDetail;
  if(agDetail)return renderDetail();
  const all=evAll();
- $('#agBan').innerHTML=FEAT.map(n=>all.find(e=>e.name===n)).filter(Boolean).map(e=>{const nd=nextDates(e.name,1,62)[0];return`<a href="#acara-${e.id}" aria-label="${esc(e.name)}">${poster(e,`<span class="pd">${nd?sdate(nd.d)+' · '+nd.tm+' WIB':''} · Masjid Al Lathiif</span>`)}</a>`}).join('');
- $('#agDots').innerHTML=FEAT.map((_,i)=>`<i class="${i===banI?'on':''}"></i>`).join('');
+ const feat=[...FEAT.map(n=>all.find(e=>e.name===n)).filter(Boolean),...all.filter(e=>!FEAT.includes(e.name))].slice(0,4);
+ $('#agBan').hidden=!feat.length;$('#agBan').innerHTML=feat.map(e=>{const nd=nextDates(e.name,1,62)[0];return`<a href="#acara-${e.id}" aria-label="${esc(e.name)}">${poster(e,`<span class="pd">${nd?sdate(nd.d)+' · '+nd.tm+' WIB':''} · Masjid Al Lathiif</span>`)}</a>`}).join('');
+ $('#agDots').innerHTML=feat.map((_,i)=>`<i class="${i===banI?'on':''}"></i>`).join('');
  const cats=['Semua',...Object.keys(CATC)];
  $('#agCats').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===agCat}" data-c="${c}"><i style="--c:${CATC[c]||'var(--blue)'}"></i>${c}</button>`).join('');
  let list=all.filter(e=>(agCat==='Semua'||e.cat===agCat)&&(!agQ||(e.name+' '+e.desc+' '+e.org+' '+e.cat).toLowerCase().includes(agQ))).map(e=>({...e,nd:nextDates(e.name,1,agWhen)[0]})).filter(e=>e.nd);
  list.sort(agSort==='a'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>a.nd.d-b.nd.d||a.nd.tm.localeCompare(b.nd.tm));
  $('#agTitle').textContent=(agCat==='Semua'?'Kegiatan terdekat':agCat)+' ('+list.length+')';
- $('#agGrid').innerHTML=list.length?list.map(e=>`<a class="ev" href="#acara-${e.id}">${poster(e)}<div class="bd"><span class="nm">${esc(e.name)}</span><span class="dt">${sdate(e.nd.d)} · ${e.nd.tm}</span><span class="pr">Gratis</span></div><div class="og"><span class="av" style="--c:${e.c}">${esc(ini(e.org))}</span>${esc(e.org)}</div></a>`).join(''):'<p class="mute">Tidak ada kegiatan yang cocok. Coba kategori atau waktu lain.</p>';
- const fr=nextDates("JUM'ATAN",4,35),je={c:CATC.Jumat};
- $('#khatib').innerHTML=fr.map((x,i)=>`<div class="ev"><div class="bd"><span class="dt">${sdate(x.d)} · 11.45</span><span class="nm">${esc(S.khatib[i]||'Menyusul')}</span><span class="dt">Khatib Jumat</span></div></div>`).join('')}
+ $('#agGrid').innerHTML=list.length?list.map(e=>`<a class="ev" href="#acara-${e.id}">${poster(e)}<div class="bd"><span class="nm">${esc(e.name)}</span><span class="dt">${sdate(e.nd.d)} · ${rentang(e.nd.r)}</span><span class="pr">Gratis</span></div><div class="og"><span class="av" style="--c:${e.c}">${esc(ini(e.org))}</span>${esc(e.org)}</div></a>`).join(''):`<p class="mute">${jadMsg||'Tidak ada kegiatan yang cocok. Coba kategori atau waktu lain.'}</p>`;
+ $('#khatib').innerHTML=jumat4().map((d,i)=>`<div class="ev"><div class="bd"><span class="dt">${sdate(d)}</span><span class="nm">${esc(S.khatib[i]||'Menyusul')}</span><span class="dt">Khatib Jumat</span></div></div>`).join('')}
 function renderDetail(){const e=evAll().find(x=>x.id===agDetail);
- if(!e){$('#agDetail').innerHTML='<div class="band"><div class="wrap"><h1>Kegiatan tidak ditemukan</h1><p><a href="#kegiatan">Kembali ke daftar kegiatan</a></p></div></div>';return}
- const ds=nextDates(e.name,8,90),f=ds[0],reg=e.name!=="JUM'ATAN";
+ if(!e){$('#agDetail').innerHTML='<div class="band"><div class="wrap"><h1>'+(jadMsg||'Kegiatan tidak ditemukan')+'</h1><p><a href="#kegiatan">Kembali ke daftar kegiatan</a></p></div></div>';return}
+ const ds=nextDates(e.name,8,90),f=ds[0],r0=f?f.r:e.rows[0],reg=e.rows.some(r=>r.daftar),pem=[...new Set(e.rows.flatMap(r=>baris(r.pemateri)))],ket=[...new Set(e.rows.map(r=>r.keterangan).filter(Boolean))];
  $('#agDetail').innerHTML=`<div class="band" style="padding-top:20px"><div class="wrap" style="max-width:1180px">
  <p class="crumb"><a href="#kegiatan">Kegiatan</a> › ${esc(e.cat)} › ${esc(e.name)}</p>
  <div class="lk-det"><div>${poster(e)}
  <h1 style="margin-top:22px">${esc(e.name)}</h1>
  <div class="dtabs" role="tablist"><button type="button" role="tab" data-dt="desc" aria-selected="${dtab==='desc'}">Deskripsi</button><button type="button" role="tab" data-dt="jadwal" aria-selected="${dtab==='jadwal'}">Jadwal</button></div>
- ${dtab==='desc'?`<p>${esc(e.desc.replace(/\.$/,''))}.</p><p>${esc(CATDESC[e.cat]||'')}</p><h3 style="margin-top:20px">Syarat dan ketentuan</h3><ul class="small mute"><li>Gratis, terbuka untuk jamaah sesuai kategori kegiatan.</li><li>Pendaftaran membantu panitia menyiapkan tempat dan konsumsi.</li><li>Jadwal dapat berubah; perubahan diumumkan di WhatsApp Channel.</li></ul>`
- :`<ul class="sched">${ds.map(x=>`<li><span class="t" style="font-size:20px">${x.tm}</span><div><b>${fmtD(x.d)}</b><div class="d">Masjid Al Lathiif</div></div>${reg?`<a class="btn sm ghost" href="#daftar" data-reg="${esc(e.name)}" data-d="${ymd(x.d)}" data-t="${x.tm}">Pilih</a>`:''}</li>`).join('')}</ul>`}
+ ${dtab==='desc'?`${ket.map(k=>`<p>${esc(k.replace(/\.$/,''))}.</p>`).join('')}<p>${esc(CATDESC[e.cat]||'')}</p><h3 style="margin-top:20px">Jadwal rutin</h3><ul>${e.rows.map(r=>`<li>${esc(aturan(r))} WIB${r.ruang?' · '+esc(r.ruang):''}</li>`).join('')}</ul>${pem.length?`<h3 style="margin-top:20px">Pemateri</h3><ul>${pem.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<h3 style="margin-top:20px">Syarat dan ketentuan</h3><ul class="small mute"><li>Gratis. ${esc(e.rows[0].peserta||'Terbuka untuk umum')}.</li>${reg?'<li>Pendaftaran membantu panitia menyiapkan tempat dan konsumsi.</li>':''}<li>Jadwal dapat berubah; perubahan diumumkan di WhatsApp Channel.</li></ul>`
+ :`<ul class="sched">${ds.map(x=>`<li><span class="t" style="font-size:20px">${x.tm}</span><div><b>${fmtD(x.d)}</b><div class="d">${esc(x.r.ruang||'Masjid Al Lathiif')}</div></div>${reg?`<a class="btn sm ghost" href="#daftar" data-reg="${esc(e.name)}" data-d="${ymd(x.d)}" data-t="${x.tm}">Pilih</a>`:''}</li>`).join('')}</ul>`}
  </div>
- <aside class="tix"><div class="meta">${ICO.cal}<span>${f?fmtD(f.d):'Jadwal menyusul'}</span></div><div class="meta">${ICO.clock}<span>${f?f.tm+' WIB':'-'}</span></div><div class="meta">${ICO.pin}<span>Masjid Al Lathiif<br><span class="small mute">Wilayah RW 04, 05, 06</span></span></div>
+ <aside class="tix"><div class="meta">${ICO.cal}<span>${f?fmtD(f.d):'Jadwal menyusul'}</span></div><div class="meta">${ICO.clock}<span>${rentang(r0)} WIB</span></div><div class="meta">${ICO.pin}<span>Masjid Al Lathiif<br><span class="small mute">${esc(r0.ruang||'Wilayah RW 04, 05, 06')}</span></span></div>
  <div class="meta"><span class="av" style="--c:${e.c}">${esc(ini(e.org))}</span><span><span class="small mute">Diselenggarakan oleh</span><br><b>${esc(e.org)}</b></span></div>
  <hr style="border:0;border-top:1px solid var(--line);margin:4px 0;width:100%">
  ${reg&&ds.length?`<label for="tixD">Pilih jadwal<select id="tixD">${ds.map(x=>`<option value="${ymd(x.d)}|${x.tm}">${sdate(x.d)} · ${x.tm}</option>`).join('')}</select></label>`:''}
  <div class="row" style="justify-content:space-between"><span class="small mute">Harga</span><span class="price">Gratis</span></div>
- ${reg?`<a class="btn" href="#daftar" id="tixGo" data-reg="${esc(e.name)}">Daftar sekarang</a>`:'<p class="small mute" style="margin:0">Tidak perlu daftar, langsung hadir.</p>'}
+ ${reg?`<a class="btn" href="#daftar" id="tixGo" data-reg="${esc(e.name)}">Daftar sekarang</a>`:`<p class="small mute" style="margin:0">${esc(e.rows[0].peserta||'Terbuka untuk umum')}. Tidak perlu daftar di web.</p>`}
  </aside></div></div></div>`}
 $('#agDetail').addEventListener('click',e=>{const t=e.target.closest('[data-dt]');if(t){dtab=t.dataset.dt;renderDetail()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-reg]');if(!a)return;let d=a.dataset.d,tm=a.dataset.t;
@@ -780,14 +778,14 @@ $('#agSearchF').addEventListener('submit',e=>e.preventDefault());
 $('#agWhen').addEventListener('change',e=>{agWhen=+e.target.value;renderAgenda()});
 $('#agSort').addEventListener('change',e=>{agSort=e.target.value;renderAgenda()});
 const ban=$('#agBan');
-const banGo=i=>{banI=(i+FEAT.length)%FEAT.length;ban.scrollTo({left:banI*ban.clientWidth+banI*16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const banGo=i=>{const n=ban.children.length;if(!n)return;banI=(i+n)%n;ban.scrollTo({left:banI*ban.clientWidth+banI*16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('#banPrev').addEventListener('click',()=>banGo(banI-1));$('#banNext').addEventListener('click',()=>banGo(banI+1));
 ban.addEventListener('keydown',e=>{if(e.key==='ArrowRight')banGo(banI+1);if(e.key==='ArrowLeft')banGo(banI-1)});
 ban.addEventListener('scroll',()=>{const i=Math.round(ban.scrollLeft/(ban.clientWidth+16));if(i!==banI){banI=i;document.querySelectorAll('#agDots i').forEach((d,k)=>d.classList.toggle('on',k===i))}},{passive:true});
 const banTimer=setInterval(()=>{if(!$('#p-agenda').hidden&&!agDetail&&!ban.matches(':hover')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)banGo(banI+1)},6000);
 
 /* profil, layanan, qurban, media */
-const BIDANG=[['Dakwah dan kajian','Kajian','AFTER WORK, RE-LIFE, SABTU SUBUH WARGA, MAJELIS KONSPIRASI'],['Pemuda','Pemuda','GOOD WAY SATURDAY dan kajian pemuda'],['Pendidikan Al-Qur\'an','Ngaji','NDA, NDA KIDZ, TAHSIN KOLOSAL, NDA PARA MENTOR'],['Akhwat dan majelis taklim','Akhwat','Kajian dan meeting akhwat, MT AL HIDAYAH, MT FATUN NISA, MT UMMUL KHAIR, MT MUSLIMAT AL LATHIIF'],['Kolaborasi dan kemitraan','','12 komunitas, dari TRIPELQUL PROJECT sampai SOUL SISTER'],['Keuangan dan ZISWAF','','Enam pos dana: operasional, zakat, wakaf, pelayanan jemaah, bank infaq, wakaf produktif'],['Ramadhan dan hari besar','','Program Ramadhan, itikaf, Idul Fitri, dan qurban'],['Kesekretariatan','','Jadwal kegiatan, ploting ruangan, arsip, dan struktur organisasi'],['Kemakmuran masjid','','Marbot, kebersihan, dan kesiapan ruang ibadah']];
+const BIDANG=[['Dakwah dan kajian','Kajian','After Work, Re-Life, Kajian Subuh Warga, Majelis Konspirasi'],['Pemuda','Pemuda','Good Way Saturday dan kajian pemuda'],['Pendidikan Al-Qur\'an','Ngaji','Tahsin Qur\'an dan halaqah NDA'],['Akhwat dan majelis taklim','Akhwat','Akhwat Al Lathiif, MT Al Hidayah, MT Fatun Nisa, MT Ummul Khoir, MT Marathus Sholihah, MT Muslimah'],['Kolaborasi dan kemitraan','','Bersama komunitas, dari Triplequl Project sampai Soul Sister'],['Keuangan dan ZISWAF','','Enam pos dana: operasional, zakat, wakaf, pelayanan jemaah, bank infaq, wakaf produktif'],['Ramadhan dan hari besar','','Program Ramadhan, itikaf, Idul Fitri, dan qurban'],['Kesekretariatan','','Jadwal kegiatan, ploting ruangan, arsip, dan struktur organisasi'],['Kemakmuran masjid','','Marbot, kebersihan, dan kesiapan ruang ibadah']];
 $('#bidang').innerHTML=BIDANG.map(b=>`<div class="card"><h3>${esc(b[0])}</h3><p class="small mute" style="margin:0">${esc(b[2])}</p></div>`).join('');
 const LAYANAN=[['Pendaftaran program','Pilih tanggal di kalender, terima nomor referensi.','#daftar','Daftar'],['Reservasi itikaf','10 malam terakhir, cukup sekali check-in.','#itikaf','Reservasi'],['Kalkulator zakat','Fitrah, maal, perdagangan, dan fidyah.','#kalkulator','Hitung'],['Donasi dan ZISWAF','Tercatat per pos dana, diverifikasi bendahara.','#donasi','Donasi'],['Qurban','Kambing, sapi utuh, atau patungan sapi 1/7.','#qurban','Daftar qurban'],['Cek status','Pendaftaran, itikaf, donasi, dan qurban.','#daftar','Cek'],['Peminjaman ruang','Ajukan ploting ruangan lewat sekretariat; jadwal bentrok otomatis ditolak.','#kontak','Hubungi sekretariat'],['Laporan dana','Ringkasan penerimaan dan pengeluaran per pos.','#laporan','Lihat laporan'],['Jadwal kegiatan','Kajian, ngaji, dan khatib Jumat.','#kegiatan','Lihat jadwal'],['Kontak dan bantuan','FAQ, kanal resmi, dan pemberitahuan privasi.','#kontak','Buka']];
 $('#layanan').innerHTML=LAYANAN.map(l=>`<a class="card svc" href="${l[2]}"><h3 style="margin:0">${esc(l[0])}</h3><span class="small mute">${esc(l[1])}</span><span class="go">${esc(l[3])} ›</span></a>`).join('');
@@ -836,10 +834,11 @@ function route(){const h=location.hash.slice(1);const isEv=/^acara-[a-z0-9-]+$/.
 $('#menuBtn').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
 addEventListener('hashchange',route);
 S.qurban=[];renderReg();calcForm();renderAll();route();
-(async()=>{if(!db)return;try{
- const[k,p,n,l,q]=await Promise.all([db.from('khatib').select('*'),db.from('activity_publish').select('*'),db.from('announcements').select('judul,isi,tanggal').order('tanggal',{ascending:false}).limit(3),db.rpc('laporan_publik'),db.rpc('kuota_itikaf')]);
- const fr=nextDates("JUM'ATAN",4,35);S.khatib=fr.map(x=>(k.data||[]).find(r=>r.tanggal===ymd(x.d))?.nama);
- (p.data||[]).forEach(r=>S.pub[r.nama]=r.terbit);
+(async()=>{const gagal=()=>{jadMsg='Jadwal belum bisa dimuat. Coba muat ulang halaman.';renderAll()};if(!db)return gagal();
+ try{const{data,error}=await db.from('jadwal_pekanan').select('*').eq('terbit',true);if(error)throw error;jadMsg='';setJad(data);renderReg();renderAll()}catch(e){console.warn(e);gagal()}
+ try{
+ const[k,n,l,q]=await Promise.all([db.from('khatib').select('*'),db.from('announcements').select('judul,isi,tanggal').order('tanggal',{ascending:false}).limit(3),db.rpc('laporan_publik'),db.rpc('kuota_itikaf')]);
+ S.khatib=jumat4().map(d=>(k.data||[]).find(r=>r.tanggal===ymd(d))?.nama);
  S.tx=(l.data||[]).map(r=>({pos:r.pos,dir:r.arah,amt:+r.total,st:'posted'}));
  S.itk=(q.data||[]).flatMap(r=>Array.from({length:+r.jumlah},()=>({g:r.gender,st:'pending'})));
  renderAll();

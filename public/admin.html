@@ -111,19 +111,20 @@ const say=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTim
 function el(tag,attrs={},...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k.startsWith('on'))n[k]=v;else if(v!==false&&v!=null)n.setAttribute(k,v===true?'':v)}n.append(...kids.flat().filter(x=>x!=null&&x!==false));return n}
 const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
 const PERAN={super:'Super Admin',ketua:'Ketua DKM',sekretariat:'Sekretariat',bendahara:'Bendahara',panitia:'Panitia',konten:'Admin Konten',pengawas:'Pengawas'};
-/* nama harus sama persis dengan ACTS di index.html */
-const ACTS=['AFTER WORK','RE-LIFE','GOOD WAY SATURDAY','TAHSIN KOLOSAL','SABTU SUBUH WARGA','MAJELIS KONSPIRASI','KAJIAN AKHWAT AL LATHIIF','MEETING AKHWAT AL LATHIIF','NGAJI DI AL LATHIIF (NDA)','NDA KIDZ',"JUM'ATAN",'MT AL HIDAYAH','MT FATUN NISA','MT UMMUL KHAIR','MT MUSLIMAT AL LATHIIF','NDA PARA MENTOR'];
+const HARI=[['1','Senin'],['2','Selasa'],['3','Rabu'],['4','Kamis'],['5','Jumat'],['6','Sabtu'],['0','Ahad']];
+const PEKAN=[['','Setiap pekan'],...['1','2','3','4','5','1,3','2,4','1,2','1,4','2,3','3,4','1,3,5'].map(p=>[p,'Pekan '+p.split(',').join(' & ')]),...['1','2','3','4','5'].map(p=>['H'+p,'Pekan '+p+' bulan Hijriah'])];
+const KATEGORI=['Kajian','Ngaji','Pemuda','Akhwat','Ibu-ibu','Anak','Jumat','Kolaborasi'],YA=[['true','Ya'],['false','Tidak']];
 const STATUS={pending:'Menunggu',verified:'Diverifikasi',approved:'Disetujui',rejected:'Ditolak'};
 const CIP={draft:['Draft','tunggu'],pending:['Menunggu','tunggu'],verified:['Diverifikasi','biru'],approved:['Disetujui','ok'],confirmed:['Terkonfirmasi','ok'],posted:['Dibukukan','ok'],rejected:['Ditolak','tolak']};
 const cip=s=>el('span',{class:'cip '+CIP[s][1]},CIP[s][0]);
 const BENTUK={utama:'Kajian / acara utama',halaqah:'Halaqah kecil'};
-const IKON={'ringkas':'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z','daftar':'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 11l2 2 4-4','konten':'M4 10v4h3l8 4V6L7 10zM18.5 9.5a4 4 0 0 1 0 5','uang':'M3 6h18v12H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6.5 12h.01M17.5 12h.01','ruang':'M5 21V3h11v18M3 21h18M12.5 12h.01M16 7h3v14','ramadan':'M19.5 14.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 9.5 10.5z','qurban':'M4 9l3 2h10l3-2M7 11v4a5 5 0 0 0 10 0v-4M7 11C5 9 5 6 6 4M17 11c2-2 2-5 1-7M10 16h4','dokumen':'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6','master':'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.300-8-3 3.600-3 8-3zM4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3','orang':'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4','audit':'M12 21a9 9 0 1 0-9-9M3 5v7h5M12 7v5l3 2'};
+const IKON={'ringkas':'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z','jadwal':'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M8 17h6','daftar':'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 11l2 2 4-4','konten':'M4 10v4h3l8 4V6L7 10zM18.5 9.5a4 4 0 0 1 0 5','uang':'M3 6h18v12H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6.5 12h.01M17.5 12h.01','ruang':'M5 21V3h11v18M3 21h18M12.5 12h.01M16 7h3v14','ramadan':'M19.5 14.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 9.5 10.5z','qurban':'M4 9l3 2h10l3-2M7 11v4a5 5 0 0 0 10 0v-4M7 11C5 9 5 6 6 4M17 11c2-2 2-5 1-7M10 16h4','dokumen':'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6','master':'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.300-8-3 3.600-3 8-3zM4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3','orang':'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4','audit':'M12 21a9 9 0 1 0-9-9M3 5v7h5M12 7v5l3 2'};
 function ikon(k){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const[a,b]of Object.entries({width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))s.setAttribute(a,b);const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',IKON[k]);s.append(p);return s}
 let me,tab='ringkas',edit=null;
 const boleh=(...p)=>me.peran==='super'||p.includes(me.peran);
-const TABS=[['ringkas','Ringkasan',()=>true],['daftar','Pendaftaran',()=>boleh('sekretariat','panitia')],['konten','Pengumuman & jadwal',()=>boleh('ketua','sekretariat','konten')],['uang','Keuangan ZISWAF',()=>boleh('ketua','bendahara','pengawas')],['ruang','Peminjaman ruangan',()=>boleh('ketua','sekretariat')],['ramadan','Ramadan',()=>true],['qurban','Qurban',()=>true],['dokumen','Dokumen',()=>true],['master','Data masjid',()=>true],['orang','Pengurus',()=>boleh()],['audit','Riwayat',()=>boleh('ketua','pengawas')]];
+const TABS=[['ringkas','Ringkasan',()=>true],['daftar','Pendaftaran',()=>boleh('sekretariat','panitia')],['jadwal','Jadwal pekanan',()=>boleh('ketua','sekretariat','konten')],['konten','Pengumuman & khatib',()=>boleh('ketua','sekretariat','konten')],['uang','Keuangan ZISWAF',()=>boleh('ketua','bendahara','pengawas')],['ruang','Peminjaman ruangan',()=>boleh('ketua','sekretariat')],['ramadan','Ramadan',()=>true],['qurban','Qurban',()=>true],['dokumen','Dokumen',()=>true],['master','Data masjid',()=>true],['orang','Pengurus',()=>boleh()],['audit','Riwayat',()=>boleh('ketua','pengawas')]];
 
-const GALAT={'23P01':'Jadwal ruangan bentrok dengan yang sudah disetujui','23505':'Data dengan nama atau kode yang sama sudah ada','23503':'Data ini masih dipakai oleh data lain','23502':'Ada isian wajib yang masih kosong','23514':'Isian tidak sesuai ketentuan (cek angka dan tautan)','42501':'Peran Anda tidak berhak melakukan ini'};
+const GALAT={'23P01':'Jadwal ruangan bentrok dengan yang sudah disetujui','23505':'Data dengan nama atau kode yang sama sudah ada','23503':'Data ini masih dipakai oleh data lain','23502':'Ada isian wajib yang masih kosong','23514':'Isian tidak sesuai ketentuan (cek angka, jam, dan tautan)','42501':'Peran Anda tidak berhak melakukan ini'};
 async function q(p){const{data,error}=await p;if(error)throw new Error(GALAT[error.code]||error.message);return data}
 async function semua(table,order,asc=false){return q(db.from(table).select('*').order(order,{ascending:asc}).limit(1000))}
 async function act(fn){try{const r=await fn();if(Array.isArray(r)&&!r.length)throw new Error('Tidak ada data yang berubah (cek hak akses)');edit=null;await render();say('Tersimpan')}catch(e){say('Gagal: '+e.message)}}
@@ -139,15 +140,17 @@ function csv(name,rows){if(!rows.length)return say('Belum ada data');const k=Obj
  const a=el('a',{href:URL.createObjectURL(new Blob(['\ufeff'+[k.join(','),...rows.map(r=>k.map(c=>cell(r[c])).join(','))].join('\n')],{type:'text/csv'})),download:name+'.csv'});a.click();URL.revokeObjectURL(a.href)}
 
 /* Tabel sederhana: tambah, ubah, hapus. kolom = [label, nama kolom, opsi].
-   opsi.kunci: tidak bisa diubah setelah dibuat, karena data lain menyimpan namanya sebagai teks. */
-function kelola({judul,t,data,tulis,kolom,info,nama=r=>r.nama}){const bisa=boleh(...tulis),r=bisa&&edit?.t===t?data.find(x=>x.id===edit.id):null;
- const isi=(c,o,x)=>{const v=x[c];if(v==null||v==='')return'-';if(c==='status')return cip(v);if(o.options){const p=o.options.find(z=>Array.isArray(z)&&z[0]===String(v));if(p)return p[1]}
+   opsi.kunci: tidak bisa diubah setelah dibuat, karena data lain menyimpan namanya sebagai teks.
+   opsi.form: hanya ada di form, tidak jadi kolom tabel. */
+function kelola({judul,t,data,tulis,kolom,info,nama=r=>r.nama,aksi=()=>[]}){const bisa=boleh(...tulis),r=bisa&&edit?.t===t?data.find(x=>x.id===edit.id):null;
+ const tampil=kolom.filter(k=>!k[2]?.form),jam=(o,v)=>o.type==='time'&&v?v.slice(0,5):v;
+ const isi=(c,o,x)=>{const v=jam(o,x[c]);if(o.options){const p=o.options.find(z=>Array.isArray(z)&&z[0]===String(v??''));if(p)return p[1]}if(v==null||v==='')return'-';if(c==='status')return cip(v);if(o.area)return el('span',{style:'white-space:pre-line'},v);
   return /^https:\/\//.test(v)?el('a',{href:v,target:'_blank',rel:'noopener'},'Buka'):String(v)};
  return[el('h2',{},judul),info&&el('p',{class:'mute'},info),
-  bisa&&form(kolom.map(([l,c,{kunci,...o}={}])=>field(l,c,{...o,value:r?r[c]:o.value,disabled:!!(r&&kunci)})),r?'Simpan perubahan':'Tambah',v=>{for(const k in v){v[k]=v[k].trim();if(v[k]==='')v[k]=null}
+  bisa&&form(kolom.map(([l,c,{kunci,form:_,...o}={}])=>field(l,c,{...o,value:r?jam(o,r[c]):o.value,disabled:!!(r&&kunci)})),r?'Simpan perubahan':'Tambah',v=>{for(const k in v){v[k]=v[k].trim();if(v[k]==='')v[k]=null}
     return q(r?db.from(t).update(v).eq('id',r.id).select():db.from(t).insert(v).select())},r&&(()=>{edit=null;render()})),
   data.length?btn('Unduh CSV',()=>csv(t,data)):null,
-  table([...kolom.map(k=>k[0]),...(bisa?['Aksi']:[])],data.map(x=>[...kolom.map(([,c,o={}])=>isi(c,o,x)),...(bisa?[[btn('Ubah',async()=>{edit={t,id:x.id};await render();$('form.ubah')?.scrollIntoView({block:'center'})}),btn('Hapus',()=>confirm('Hapus "'+nama(x)+'"?')&&act(()=>q(db.from(t).delete().eq('id',x.id).select())))]]:[])]))]}
+  table([...tampil.map(k=>k[0]),...(bisa?['Aksi']:[])],data.map(x=>[...tampil.map(([,c,o={}])=>isi(c,o,x)),...(bisa?[[...aksi(x),btn('Ubah',async()=>{edit={t,id:x.id};await render();$('form.ubah')?.scrollIntoView({block:'center'})}),btn('Hapus',()=>confirm('Hapus "'+nama(x)+'"?')&&act(()=>q(db.from(t).delete().eq('id',x.id).select())))]]:[])]))]}
 const ops={required:false},angka={type:'number',min:0,step:'any',required:false};
 
 const VIEW={
@@ -160,16 +163,18 @@ const VIEW={
  async daftar(){const d=await semua('registrations','id');
   return[el('h2',{},'Pendaftaran jamaah'),btn('Unduh CSV',()=>csv('pendaftaran',d)),table(['Nomor','Nama / WA','Program','Status','Aksi'],d.map(r=>[r.ref,[r.nama,el('br'),r.wa],[r.program,el('br'),[r.tanggal,r.detail.gender,r.detail.catatan,r.detail.bagian?'Ambil bagian daging':''].filter(Boolean).join(' · ')],[cip(r.status),r.checkin_at?' Hadir':''],
    [r.status!=='confirmed'&&btn('Konfirmasi',()=>upd('registrations',r.id,{status:'confirmed'})),r.status!=='rejected'&&btn('Tolak',()=>upd('registrations',r.id,{status:'rejected'})),r.jenis==='itikaf'&&r.status==='confirmed'&&!r.checkin_at&&btn('Check-in',()=>upd('registrations',r.id,{checkin_at:new Date().toISOString()})),boleh('sekretariat')&&btn('Hapus',()=>confirm('Hapus pendaftaran '+r.ref+'?')&&act(()=>q(db.from('registrations').delete().eq('id',r.id).select())))]]))]},
- async konten(){const[n,k,p]=await Promise.all([semua('announcements','id'),semua('khatib','tanggal'),q(db.from('activity_publish').select('*'))]);
-  const off=new Set(p.filter(x=>!x.terbit).map(x=>x.nama));
+ async jadwal(){const d=(await semua('jadwal_pekanan','mulai',true)).sort((a,b)=>(a.hari+6)%7-(b.hari+6)%7);
+  return kelola({judul:'Jadwal kegiatan pekanan',t:'jadwal_pekanan',data:d,tulis:['ketua','sekretariat','konten'],info:'Perubahan di sini langsung dipakai situs publik. Kalau satu kegiatan ada di beberapa hari, buat satu baris per hari dengan nama yang sama persis. "Pekan 2" berarti hari itu yang kedua di bulan tersebut.',
+   nama:x=>x.nama+' ('+HARI.find(h=>h[0]===String(x.hari))[1]+')',
+   aksi:x=>[btn(x.terbit?'Sembunyikan':'Tampilkan',()=>upd('jadwal_pekanan',x.id,{terbit:!x.terbit}))],
+   kolom:[['Hari','hari',{options:HARI}],['Pekan','pekan',{options:PEKAN,required:false}],['Mulai','mulai',{type:'time'}],['Selesai','selesai',{type:'time'}],['Kegiatan','nama',{maxlength:120}],['Kategori','kategori',{options:KATEGORI,form:true}],['Pemateri (satu per baris)','pemateri',{area:true,maxlength:600,...ops}],['Ruang','ruang',{maxlength:120,...ops}],['Penyelenggara','penyelenggara',{maxlength:120,form:true,...ops}],['Peserta','peserta',{maxlength:120,value:'Terbuka untuk umum',...ops}],['Keterangan','keterangan',{maxlength:600,form:true,...ops}],['Bisa daftar di web','daftar',{options:YA,form:true}],['Tampil di web','terbit',{options:YA}]]})},
+ async konten(){const[n,k]=await Promise.all([semua('announcements','id'),semua('khatib','tanggal')]);
   return[el('h2',{},'Pengumuman'),
    form([field('Judul','judul',{maxlength:160}),field('Isi','isi',{area:true,maxlength:3000})],'Terbitkan',v=>q(db.from('announcements').insert({...v,terbit:true}).select())),
    table(['Tanggal','Judul','Status','Aksi'],n.map(a=>[a.tanggal,[el('b',{},a.judul),el('br'),a.isi],el('span',{class:'cip'+(a.terbit?' ok':'')},a.terbit?'Terbit':'Disembunyikan'),[btn(a.terbit?'Sembunyikan':'Terbitkan',()=>upd('announcements',a.id,{terbit:!a.terbit})),btn('Hapus',()=>confirm('Hapus pengumuman ini?')&&act(()=>q(db.from('announcements').delete().eq('id',a.id).select())))]])),
    el('h2',{},'Khatib Jumat'),
    form([field('Tanggal Jumat','tanggal',{type:'date'}),field('Nama khatib','nama',{maxlength:120})],'Simpan',v=>{if(new Date(v.tanggal+'T12:00').getDay()!==5)throw new Error('Tanggal yang dipilih bukan hari Jumat');return q(db.from('khatib').upsert(v).select())}),
-   table(['Tanggal','Khatib','Aksi'],k.map(x=>[x.tanggal,x.nama,btn('Hapus',()=>act(()=>q(db.from('khatib').delete().eq('tanggal',x.tanggal).select())))])),
-   el('h2',{},'Kegiatan yang tampil di web'),
-   table(['Kegiatan','Tampil'],ACTS.map(a=>[a,el('input',{type:'checkbox',checked:!off.has(a),'aria-label':a,onchange:e=>act(()=>q(db.from('activity_publish').upsert({nama:a,terbit:e.target.checked}).select()))})]))]},
+   table(['Tanggal','Khatib','Aksi'],k.map(x=>[x.tanggal,x.nama,btn('Hapus',()=>act(()=>q(db.from('khatib').delete().eq('tanggal',x.tanggal).select())))]))]},
  async uang(){const[d,pos]=await Promise.all([semua('transactions','id'),semua('pos_keuangan','id',true)]);
   return[el('h2',{},'Keuangan ZISWAF'),
    el('p',{},'Alur: draft, diverifikasi bendahara, lalu disetujui ketua DKM. Pemverifikasi dan penyetuju harus orang berbeda.'),
@@ -201,7 +206,7 @@ const VIEW={
     kolom:[['Jenis','jenis',{options:j.map(x=>[x.nama,x.kategori+': '+x.nama])}],['Judul','judul'],['Tanggal','tanggal',{type:'date'}],['Tautan','tautan',{type:'url',pattern:'https://.*',placeholder:'https://',required:false}],['Catatan','catatan',ops]]}),
    ...kelola({judul:'Jenis dokumen',t:'jenis_dokumen',data:j,tulis:['sekretariat'],kolom:[['Kategori','kategori',{options:['Arsip dan surat','Keputusan','Rapat','Laporan']}],['Nama','nama'],['Keterangan','keterangan',ops]]})]},
  async master(){const[k,r,p,s]=await Promise.all(['kegiatan','ruangan','pos_keuangan','struktur'].map(t=>semua(t,'id',true)));
-  return[...kelola({judul:'Kegiatan',t:'kegiatan',data:k,tulis:['ketua','sekretariat','konten'],info:'Daftar internal. Yang tampil di web diatur di menu Pengumuman & jadwal.',kolom:[['Nama','nama'],['Jenis','jenis',{options:[['rutin','Rutin DKM'],['kolaborasi','Kolaborasi']]}],['Catatan','catatan',ops]]}),
+  return[...kelola({judul:'Kegiatan',t:'kegiatan',data:k,tulis:['ketua','sekretariat','konten'],info:'Daftar internal. Yang tampil di web diatur di menu Jadwal pekanan.',kolom:[['Nama','nama'],['Jenis','jenis',{options:[['rutin','Rutin DKM'],['kolaborasi','Kolaborasi']]}],['Catatan','catatan',ops]]}),
    ...kelola({judul:'Ruangan',t:'ruangan',data:r,tulis:['ketua','sekretariat'],kolom:[['Nama','nama',{kunci:true}],['Kapasitas halaqah','halaqah',{type:'number',min:0,step:1,value:0}],['Bisa acara utama','bisa_utama',{options:[['true','Ya'],['false','Tidak']]}],['Catatan','catatan',ops]]}),
    ...kelola({judul:'Pos keuangan',t:'pos_keuangan',data:p,tulis:['bendahara'],info:'Nama pos tidak bisa diubah karena dipakai transaksi dan form donasi.',kolom:[['Nama','nama',{kunci:true,maxlength:80}]]}),
    ...kelola({judul:'Struktur organisasi',t:'struktur',data:s,tulis:['ketua','sekretariat'],nama:x=>x.unit,kolom:[['Unit','unit'],['Induk','induk',ops],['Pejabat','pejabat',ops]]})]},

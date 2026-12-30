@@ -29,7 +29,8 @@ select id, 'Nama Anda', 'super' from auth.users where email = 'email-anda';
 
 Pengurus berikutnya ditambahkan dari menu Pengurus di web admin.
 
-## Yang harus tetap sama
+## Jadwal pekanan
 
-Nama di `ACTS` pada `index.html` dan `admin.html` harus sama persis, karena tombol tampil/sembunyi
-kegiatan memakai nama itu.
+Jadwal di situs publik dibaca dari tabel `jadwal_pekanan`, diatur di web admin menu Jadwal pekanan.
+Kolom `pekan`: kosong = setiap pekan, `1,3` = pekan ke-1 dan ke-3, `H1` = pekan ke-1 bulan Hijriah.
+Tabel `activity_publish` sudah tidak dipakai.
