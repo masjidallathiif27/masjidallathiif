@@ -331,6 +331,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 @media(max-width:420px){.ikal button{font-size:13px;white-space:nowrap}.dua{grid-template-columns:minmax(0,1fr);gap:20px}}
 #p-pinjam [hidden]{display:none!important}
 #p-pinjam form{max-width:none}
+#p-salingbantu form{max-width:none}
 </style>
 </head>
 <body>
@@ -414,7 +415,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <!-- LAYANAN -->
 <section class="page band" id="p-layanan" hidden><div class="wrap">
 <h1>Layanan</h1><p class="mute">Semua layanan untuk jamaah, di satu tempat.</p>
-<div class="row"><a class="btn" href="#pinjam">Pinjam tempat</a><a class="btn ghost" href="#halaqah">Daftar halaqah / liqo</a></div>
+<div class="row"><a class="btn" href="#pinjam">Pinjam tempat</a><a class="btn ghost" href="#halaqah">Daftar halaqah / liqo</a><a class="btn ghost" href="#saling-bantu">Saling Bantu: pinjaman UMKM</a></div>
 <div class="grid" id="layanan" style="margin-top:20px"></div>
 </div></section>
 
@@ -471,6 +472,38 @@ input[type=checkbox]{accent-color:var(--blue)}
 <label for="pbWa">Nomor WhatsApp saat mendaftar<input id="pbWa" required inputmode="tel"></label>
 <label for="pbHari">Hari<select id="pbHari"></select></label><label for="pbSesi">Jam<select id="pbSesi"></select></label><label for="pbRuang">Tempat<select id="pbRuang" required></select></label><button class="btn">Perbarui</button><p id="pbOut" class="small" aria-live="polite"></p></form></div>
 </div></div>
+</div></section>
+
+<section class="page band" id="p-salingbantu" hidden><div class="wrap">
+<h2>Al Lathiif Saling Bantu</h2>
+<p class="mute">Qordul Hasan (Pinjaman Baik) untuk pelaku UMKM. Pinjaman Rp500 ribu, Rp1 juta, Rp1,5 juta, atau Rp2 juta, dikembalikan dalam 10 kali cicilan setiap pekan. Disetujui Koordinator Bank Infaq.</p>
+<div class="card"><h3>1. Unduh, isi, dan tanda tangani</h3><p><a href="formulir/surat-pengajuan-pinjaman.pdf" download>Surat Pengajuan Pinjaman</a><br><a href="formulir/surat-niat-infaq.pdf" download>Surat Niat Infaq Sukarela</a><br><a href="formulir/surat-pernyataan-muqtaridh.pdf" download>Surat Pernyataan Muqtaridh</a></p><p class="small mute" style="margin:0">Infaq sukarela, bukan kewajiban.</p></div>
+<div class="card" style="margin-top:12px"><h3>2. Ajukan pinjaman</h3><form id="fPj">
+<label for="pjNama">Nama sesuai KTP<input id="pjNama" required maxlength="100" minlength="3"></label>
+<label for="pjWa">Nomor WhatsApp<input id="pjWa" required inputmode="tel" minlength="8" maxlength="25"></label>
+<label for="pjAlamat">Alamat tinggal saat ini<input id="pjAlamat" required maxlength="300" minlength="5"></label>
+<label for="pjUsaha">Nama dan jenis usaha<input id="pjUsaha" required maxlength="150" minlength="3"></label>
+<label for="pjTujuan">Dana dipakai untuk apa<input id="pjTujuan" required maxlength="500" minlength="3"></label>
+<label for="pjKelompok">Nama kelompok (jika ada)<input id="pjKelompok" maxlength="100"></label>
+<label for="pjJumlah">Jumlah yang diajukan<select id="pjJumlah"><option value="500000">Rp500.000 (cicilan Rp50.000 per pekan)</option><option value="1000000">Rp1.000.000 (cicilan Rp100.000 per pekan)</option><option value="1500000">Rp1.500.000 (cicilan Rp150.000 per pekan)</option><option value="2000000">Rp2.000.000 (cicilan Rp200.000 per pekan)</option></select></label>
+<p class="small mute">Berkas PDF/JPG/PNG, masing-masing maksimal 5 MB.</p>
+<label for="pj_surat_pengajuan">Surat Pengajuan Pinjaman<input id="pj_surat_pengajuan" data-b="surat_pengajuan" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+<label for="pj_surat_niat_infaq">Surat Niat Infaq Sukarela<input id="pj_surat_niat_infaq" data-b="surat_niat_infaq" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+<label for="pj_surat_pernyataan">Surat Pernyataan Muqtaridh<input id="pj_surat_pernyataan" data-b="surat_pernyataan" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+<label for="pj_ktp">Fotokopi KTP<input id="pj_ktp" data-b="ktp" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+<label for="pj_kk">Fotokopi Kartu Keluarga<input id="pj_kk" data-b="kk" type="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+<label for="pj_foto_kegiatan">Foto kegiatan usaha<input id="pj_foto_kegiatan" data-b="foto_kegiatan" type="file" accept=".jpg,.jpeg,.png" required></label>
+<label for="pj_foto_tempat">Foto tempat usaha<input id="pj_foto_tempat" data-b="foto_tempat" type="file" accept=".jpg,.jpeg,.png" required></label>
+<label class="chk"><input type="checkbox" required> Saya setuju berkas dan nomor saya disimpan dan dipakai pengurus untuk memproses dan menagih pinjaman ini.</label>
+<button class="btn">Ajukan pinjaman</button><div id="pjOut" aria-live="polite"></div></form></div>
+<div class="card" style="margin-top:12px"><h3>Cek status</h3><form id="fCekPj"><label for="cpRef">Nomor pengajuan (PNJ-...)<input id="cpRef" required ></label><label for="cpWa">Nomor WhatsApp saat mengajukan<input id="cpWa" required inputmode="tel"></label><button class="btn">Cek</button><div id="cpOut" aria-live="polite"></div></form></div>
+<h2 style="margin-top:32px">Laporan keuangan</h2>
+<p class="mute">Juni sampai 31 Desember 2026, menurut buku kas program.</p>
+<div class="card"><p style="margin:0">Disalurkan <b>Rp34.500.000</b> dalam 54 pinjaman<br>Cicilan kembali <b>Rp21.100.000</b><br>Masih di peminjam <b>Rp13.400.000</b><br>Saldo kas <b>Rp12.461.500</b><br>Infaq terkumpul <b>Rp1.603.000</b></p><p class="small mute" style="margin:8px 0 0">Saldo kas sudah memuat honor bertanggal 15 Januari 2027.</p></div>
+<img src="saling-bantu/g-arus.png" alt="Grafik pinjaman disalurkan dan cicilan kembali per periode" loading="lazy" style="width:100%;margin-top:12px;border-radius:12px">
+<img src="saling-bantu/g-saldo.png" alt="Grafik saldo kas akhir tiap periode" loading="lazy" style="width:100%;margin-top:12px;border-radius:12px">
+<img src="saling-bantu/g-histogram.png" alt="Histogram besar pinjaman dan setoran cicilan per pekan" loading="lazy" style="width:100%;margin-top:12px;border-radius:12px">
+<div class="card" style="margin-top:12px"><h3>Laporan PDF</h3><ul style="padding-left:18px"><li><a href="saling-bantu/ringkasan.pdf" target="_blank" rel="noopener">Ringkasan dan statistik</a> <button type="button" class="btn sm ghost" data-salin="saling-bantu/ringkasan.pdf">Salin link</button></li><li><a href="saling-bantu/laporan-2026-06_07.pdf" target="_blank" rel="noopener">Juni - Juli 2026</a> <button type="button" class="btn sm ghost" data-salin="saling-bantu/laporan-2026-06_07.pdf">Salin link</button></li><li><a href="saling-bantu/laporan-2026-07_08.pdf" target="_blank" rel="noopener">Juli - Agustus 2026</a> <button type="button" class="btn sm ghost" data-salin="saling-bantu/laporan-2026-07_08.pdf">Salin link</button></li><li><a href="saling-bantu/laporan-2026-08_09.pdf" target="_blank" rel="noopener">Agustus - September 2026</a> <button type="button" class="btn sm ghost" data-salin="saling-bantu/laporan-2026-08_09.pdf">Salin link</button></li><li><a href="saling-bantu/laporan-2026-09_10.pdf" target="_blank" rel="noopener">September - Oktober 2026</a> <button type="button" class="btn sm ghost" data-salin="saling-bantu/laporan-2026-09_10.pdf">Salin link</button></li><li><a href="saling-bantu/laporan-2026-10_11.pdf" target="_blank" rel="noopener">Oktober - November 2026</a> <button type="button" class="btn sm ghost" data-salin="saling-bantu/laporan-2026-10_11.pdf">Salin link</button></li><li><a href="saling-bantu/laporan-2026-11_12.pdf" target="_blank" rel="noopener">November - Desember 2026</a> <button type="button" class="btn sm ghost" data-salin="saling-bantu/laporan-2026-11_12.pdf">Salin link</button></li><li><a href="saling-bantu/laporan-2026-12_2027-01.pdf" target="_blank" rel="noopener">Desember 2026 - Januari 2027 (sementara)</a> <button type="button" class="btn sm ghost" data-salin="saling-bantu/laporan-2026-12_2027-01.pdf">Salin link</button></li></ul></div>
 </div></section>
 
 <!-- QURBAN -->
@@ -691,7 +724,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <p id="footRek"></p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:20px">
 <div><b>Jelajahi</b><a href="#kegiatan">Kegiatan</a><a href="#program">Program kolaborasi</a><a href="#ramadhan">Ramadhan</a><a href="#qurban">Qurban</a><a href="#media">Media</a></div>
-<div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a><a href="#pinjam">Pinjam tempat</a></div>
+<div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a><a href="#pinjam">Pinjam tempat</a><a href="#saling-bantu">Saling Bantu (Qordul Hasan)</a></div>
 <div><b>Profile</b><a href="#sejarah">Sejarah</a><a href="#visi">Visi dan misi</a><a href="#kepengurusan">Kepengurusan</a><a href="#bidang">Bidang</a><a href="#laporan">Laporan dana</a></div>
 <div><b>Terhubung</b><a href="https://www.instagram.com/masjidallathiif/">Instagram</a><a href="https://www.whatsapp.com/channel/0029VbC6KIc6mYPFVl5Odq0d">WhatsApp Channel</a><a href="#kontak">Kontak dan bantuan</a><a href="#admin">Masuk pengurus</a></div>
 </div>
@@ -1101,9 +1134,9 @@ $('#vids').innerHTML=VIDS.map(v=>`<a class="vc" href="https://www.youtube.com/wa
 $('#arts').innerHTML=ARTS.map(a=>`<a class="art" href="https://www.instagram.com/p/${a[2]}/"><b>${esc(a[0])}</b><p>${esc(a[1])}</p><span>${dShort(a[3])} · Disarikan dari unggahan Instagram</span></a>`).join('');
 
 /* routing */
-const PAGES=['beranda','profil','agenda','program','ramadan','donasi','kalkulator','daftar','itikaf','organisasi','laporan','kontak','admin','layanan','qurban','media','pinjam'];
-const ALIAS={tentang:'profil',sejarah:'profil',visi:'profil',misi:'profil',bidang:'profil',kepengurusan:'organisasi',kegiatan:'agenda',ramadhan:'ramadan',halaqah:'pinjam'};
-const GROUP={profil:'profil',organisasi:'profil',agenda:'kegiatan',program:'kegiatan',layanan:'layanan',kalkulator:'layanan',daftar:'layanan',itikaf:'layanan',laporan:'layanan',kontak:'layanan',pinjam:'layanan',ramadan:'ramadhan',qurban:'qurban',media:'media',donasi:'donasi'};
+const PAGES=['beranda','profil','agenda','program','ramadan','donasi','kalkulator','daftar','itikaf','organisasi','laporan','kontak','admin','layanan','qurban','media','pinjam','salingbantu'];
+const ALIAS={tentang:'profil',sejarah:'profil',visi:'profil',misi:'profil',bidang:'profil',kepengurusan:'organisasi',kegiatan:'agenda',ramadhan:'ramadan',halaqah:'pinjam','saling-bantu':'salingbantu'};
+const GROUP={profil:'profil',organisasi:'profil',agenda:'kegiatan',program:'kegiatan',layanan:'layanan',kalkulator:'layanan',daftar:'layanan',itikaf:'layanan',laporan:'layanan',kontak:'layanan',pinjam:'layanan',salingbantu:'layanan',ramadan:'ramadhan',qurban:'qurban',media:'media',donasi:'donasi'};
 const dd=$('#dd'),ddBtn=$('#ddBtn');
 const ddSet=o=>{dd.classList.toggle('open',o);ddBtn.setAttribute('aria-expanded',o)};
 ddBtn.addEventListener('click',e=>{e.stopPropagation();ddSet(!dd.classList.contains('open'))});
@@ -1154,5 +1187,6 @@ rpc('struktur_publik').then(renderOrg).catch(e=>{console.warn(e);$('#org').inner
 }
 </script>
 <script src="pinjam.js"></script>
+<script src="pinjaman.js"></script>
 </body>
 </html>
