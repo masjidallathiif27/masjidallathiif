@@ -162,6 +162,7 @@ details summary{cursor:pointer}
 .calg .wd{text-align:center;font-size:12px;color:var(--mute);font-weight:600;padding-bottom:6px}
 .calg button{aspect-ratio:1;min-height:40px;border:0;border-radius:clamp(10px,1.4vw,16px);background:transparent;color:var(--ink);font:600 clamp(15px,2vw,21px)/1 Inter,sans-serif;position:relative;padding:0;display:grid;place-content:center;gap:3px}
 .calg button small{font-size:11px;font-weight:500;opacity:.9}
+#sdkKal .calhd b{font-size:18px}#sdkKal .calhd{margin-bottom:8px}#sdkKal .calg button.on{background:var(--bg);color:var(--ink)}#sdkKal .calg button.sel{background:#2b4a3c;color:#fff}#sdkKal .calg button small{display:block!important;font-size:10px}
 .calg button.on{background:#ff3b30;color:#fff;cursor:pointer}
 .calg button.on:hover{filter:brightness(1.1)}
 .calg button.on.past{opacity:.4;cursor:not-allowed}
@@ -797,7 +798,7 @@ const save=()=>{};
 S.tx=[];S.reg=[];S.don=[];S.khatib=[];S.audit=[];S.book=[];
 const db=window.supabase&&window.supabase.createClient('https://bnxbfnsojlouzxsmckuy.supabase.co','sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr',{auth:{persistSession:false,storageKey:'publik'}});
 async function rpc(fn,args){if(!db)throw new Error('Server tidak terjangkau');const{data,error}=await db.rpc(fn,args);if(error)throw new Error(error.message);return data}
-async function kirim(form,fn){const b=form.querySelector('button.btn:last-of-type')||form.querySelector('button');if(b.disabled)return;b.disabled=true;
+async function kirim(form,fn){const b=form.querySelector('button.btn:not([type=button])')||form.querySelector('button');if(b.disabled)return;b.disabled=true;
  try{await fn()}catch(x){toast('Belum terkirim: '+x.message)}finally{b.disabled=false}}
 
 const now=()=>{const d=new Date();return ymd(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -866,11 +867,44 @@ function renderSdk(){const sd=$('#donCat').value==='Sedekah',k=sdkIni(),uang=k==
   'Makanan ringan':()=>pil('sdkJenis','Jenis',['Takjil','Kue basah','Kurma','Makanan ringan'])+`<label for="sdkN">Keterangan (opsional)<input id="sdkN" maxlength="150" placeholder="Misalnya: risol dan lontong"></label><div class="dua">${jml('Berapa banyak?',1)}${pil('sdkS','Satuan',['pcs','kg'])}</div>`,
   'Minuman':()=>brg('Jenis minuman','Misalnya: air mineral 330 ml')+`<div class="dua">${jml('Berapa banyak?',1)}${pil('sdkS','Satuan',['botol','gelas','dus','galon','liter'])}</div>`,
   'Jasa':()=>brg('Jasa yang diberikan','Misalnya: memasak, mengantar, membagikan makanan')+jml('Jumlah orang (opsional)',0),
-  'Lain-lain':()=>brg('Apa yang disedekahkan?','Misalnya: alat makan, tikar')+`<div class="dua">${jml('Jumlah (opsional)',0,'any')}<label for="sdkS">Satuan (opsional)<input id="sdkS" maxlength="20" placeholder="Misalnya: buah"></label></div>`})[k]()+`<div class="dua"><label for="sdkT">${k==='Jasa'?'Tanggal bisa membantu (opsional)':'Diantar tanggal'}<input id="sdkT" type="date" min="${ymd(new Date())}"${k==='Jasa'?'':' required'}></label><label for="sdkW">${k==='Jasa'?'Jam (opsional)':'Jam diantar (WIB)'}<input id="sdkW" type="time"${k==='Jasa'?'':' required'}></label></div><label for="sdkC">Catatan (opsional)<input id="sdkC" maxlength="300"></label>`;
+  'Lain-lain':()=>brg('Apa yang disedekahkan?','Misalnya: alat makan, tikar')+`<div class="dua">${jml('Jumlah (opsional)',0,'any')}<label for="sdkS">Satuan (opsional)<input id="sdkS" maxlength="20" placeholder="Misalnya: buah"></label></div>`})[k]()+`<div id="sdkMulti" hidden></div><div class="dua" id="sdkSatu"><label for="sdkT">${k==='Jasa'?'Tanggal bisa membantu (opsional)':'Diantar tanggal'}<input id="sdkT" type="date" min="${ymd(new Date())}"${k==='Jasa'?'':' required'}></label><label for="sdkW">${k==='Jasa'?'Jam (opsional)':'Jam diantar (WIB)'}<input id="sdkW" type="time"${k==='Jasa'?'':' required'}></label></div><label for="sdkC">Catatan (opsional)<input id="sdkC" maxlength="300"></label>`;
+ multiSdk();
  const s=$('#sdkS'),j=$('#sdkJ');if(s?.tagName==='SELECT')s.onchange=()=>{const pecah=/kg|liter/.test(s.value);j.step=pecah?'0.1':'1';j.min=pecah?'0.1':'1'}}
+/* iftar dan sahur: boleh memilih beberapa tanggal, tiap tanggal punya menu, jumlah, dan jam sendiri */
+const UNTUK_KAL=['Iftar Ramadhan','Sahur Ramadhan','Iftar Shaum Sunnah'],JPL=new Map();let kalB=null,TERISI={},TGT={};
+const multiAktif=()=>sdkIni()!=='Uang'&&UNTUK_KAL.includes($('#sdkU').value);
+const ramadanKah=()=>/Ramadhan/.test($('#sdkU').value);
+async function muatTerisi(){try{const a=ymd(rDate(0)),z=ymd(rDate(29)),dari=ramadanKah()?a:ymd(new Date(kalB.getFullYear(),kalB.getMonth(),1)),sampai=ramadanKah()?z:ymd(new Date(kalB.getFullYear(),kalB.getMonth()+1,0));
+ const[l,t]=await Promise.all([rpc('sedekah_terisi',{p_dari:dari,p_sampai:sampai}),db.from('sedekah_target').select('iftar,sahur').maybeSingle()]);TGT=t.data||{};TERISI={};for(const x of l)TERISI[x.tanggal+'|'+x.untuk]=x.porsi;kalender()}catch(e){console.warn(e)}}
+function multiSdk(){const box=$('#sdkMulti');if(!box)return;const m=multiAktif();box.hidden=!m;$('#sdkSatu').hidden=m;const jasa=sdkIni()==='Jasa';$('#sdkT').required=$('#sdkW').required=!m&&!jasa;
+ if(!m){JPL.clear();box.innerHTML='';return}
+ if(box.dataset.u!==$('#sdkU').value){box.dataset.u=$('#sdkU').value;JPL.clear()}
+ const awal=ramadanKah()&&rDate(0)>new Date()?rDate(0):new Date();kalB=new Date(awal.getFullYear(),awal.getMonth(),1);
+ box.innerHTML=`<p class="small" style="margin:0 0 6px"><b>Pilih tanggal</b> (boleh lebih dari satu). Isi dulu menu dan jumlah di atas, lalu ketuk tanggalnya. Menu dan jumlah tiap tanggal masih bisa diubah di daftar jadwal.</p><div id="sdkKal"></div><div id="sdkList"></div>`;
+ kalender();daftarJadwal();muatTerisi()}
+function kalender(){const k=$('#sdkKal');if(!k||!kalB)return;const u=$('#sdkU').value,ram=ramadanKah(),first=new Date(kalB),n=new Date(first.getFullYear(),first.getMonth()+1,0).getDate(),hari=ymd(new Date()),tg=u==='Iftar Ramadhan'?TGT.iftar:u==='Sahur Ramadhan'?TGT.sahur:null,berat=sdkIni()==='Makanan berat';
+ let h=`<div class="calhd"><b>${first.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</b><span><button type="button" data-bl="-1" aria-label="Bulan sebelumnya">‹</button><button type="button" data-bl="1" aria-label="Bulan berikutnya">›</button></span></div><div class="calg">`+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(w=>`<div class="wd">${w}</div>`).join('')+'<span></span>'.repeat((first.getDay()+6)%7);
+ for(let i=1;i<=n;i++){const d=new Date(first.getFullYear(),first.getMonth(),i),t=ymd(d),ke=Math.round((d-rDate(0))/864e5)+1,bisa=t>=hari&&(!ram||(ke>=1&&ke<=30)),isi=TERISI[t+'|'+u]||0,ket=!bisa?'':berat&&isi?(tg?(isi>=tg?'cukup':'-'+(tg-isi)):isi+' prs'):ram?'R'+ke:'';
+  h+=`<button type="button" class="${bisa?'on':'past'}${JPL.has(t)?' sel':''}" ${bisa?`data-tg="${t}" aria-pressed="${JPL.has(t)}" aria-label="${fmtD(d)}${isi?', sudah '+isi+' porsi':''}"`:'tabindex="-1" aria-hidden="true"'}>${i}${ket?`<small>${ket}</small>`:''}</button>`}
+ k.innerHTML=h+'</div>'+(berat?`<p class="small mute" style="margin:6px 0 0">${tg?`Angka minus: porsi yang masih kurang dari kebutuhan ${tg} porsi.`:'"prs": porsi yang sudah disanggupi jemaah lain.'}</p>`:'')}
+function daftarJadwal(){const l=$('#sdkList');if(!l)return;const jasa=sdkIni()==='Jasa';l.innerHTML=[...JPL.entries()].sort().map(([t,v])=>`<div class="jpl" data-t="${t}" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;display:grid;gap:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b class="small">${fmtD(new Date(t+'T00:00'))}</b><button type="button" class="btn sm ghost" data-hapus="${t}">Hapus</button></div><label>Menu / keterangan<input data-f="barang" required maxlength="150" value="${esc(v.barang)}"></label><div class="dua"><label>Jumlah${jasa?' orang':''}<input data-f="jumlah" type="number" min="0.1" step="any" ${jasa?'':'required'} value="${esc(v.jumlah)}"></label><label>Jam kirim (WIB)<input data-f="jam" type="time" required value="${v.jam}"></label></div></div>`).join('')+(JPL.size?`<p class="small" style="margin:8px 0 0"><b>${JPL.size} tanggal dipilih.</b></p>`:'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bl],[data-tg],[data-hapus]');if(!b||!b.closest('#sdkMulti'))return;
+ if(b.dataset.bl){kalB.setMonth(kalB.getMonth()+ +b.dataset.bl);kalender();muatTerisi();return}
+ if(b.dataset.hapus)JPL.delete(b.dataset.hapus);
+ else if(JPL.has(b.dataset.tg))JPL.delete(b.dataset.tg);
+ else{if(JPL.size>=31)return toast('Paling banyak 31 tanggal sekali kirim.');const jn=$('#sdkJenis')?.value||'',n=$('#sdkN')?.value.trim()||'';JPL.set(b.dataset.tg,{barang:n||jn,jumlah:$('#sdkJ')?.value||'',jam:$('#sdkW').value||(/Sahur/.test($('#sdkU').value)?'02:30':'16:30')})}
+ kalender();daftarJadwal();wajibUtama()});
+/* kalau sudah ada jadwal, isian menu dan jumlah di atas hanya jadi contoh */
+function wajibUtama(){const m=multiAktif()&&JPL.size>0;for(const i of['#sdkN','#sdkJ']){const x=$(i);if(x){if(x.dataset.w===undefined)x.dataset.w=x.required?'1':'';x.required=!m&&x.dataset.w==='1'}}}
+document.addEventListener('input',e=>{const r=e.target.closest('.jpl');if(r&&e.target.dataset.f)JPL.get(r.dataset.t)[e.target.dataset.f]=e.target.value});
+$('#sdkU').addEventListener('change',()=>{multiSdk();wajibUtama()});
 $('#donCat').addEventListener('change',()=>{pilihKamp();renderSdk()});$('#sdkK').addEventListener('change',renderSdk);
-document.addEventListener('click',e=>{const a=e.target.closest('[data-sedekah]');if(!a)return;$('#donCat').value='Sedekah';$('#sdkU').value=a.dataset.sedekah;pilihKamp();renderSdk()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-sedekah]');if(!a)return;$('#donCat').value='Sedekah';$('#sdkU').value=a.dataset.sedekah;pilihKamp();renderSdk();multiSdk()});
 async function kirimBarang(k){const v=i=>$(i)?.value.trim()||'',n=v('#sdkN'),jn=v('#sdkJenis'),j=v('#sdkJ'),sat=k==='Makanan berat'?'porsi':k==='Jasa'?'orang':v('#sdkS');
+ if(multiAktif()){if(!JPL.size)throw new Error('ketuk dulu tanggal di kalender');const untuk=$('#sdkU').value,jadwal=[...JPL.entries()].sort().map(([tanggal,x])=>({tanggal,jam:x.jam,barang:[k==='Makanan ringan'&&x.barang!==jn?jn:'',x.barang.trim()].filter(Boolean).join(': '),jumlah:x.jumlah,satuan:x.jumlah?sat:''}));
+  const r=await rpc('kirim_sedekah_jadwal',{p:{kelompok:k,untuk,nama:v('#donName'),wa:v('#donWa'),catatan:v('#sdkC'),usaha:v('#sdkUs'),alamat:v('#sdkAl'),jadwal}});
+  donRef='';JPL.clear();delete $('#sdkB').dataset.k;$('#donOk').checked=false;renderSdk();
+  $('#donOut').innerHTML=`<div class="result"><div class="small" style="color:#a1a1a6">${jadwal.length} jadwal sedekah ${esc(untuk)}</div><div class="big">${esc(r.paket)}</div><p class="small" style="margin:10px 0 0">Terima kasih. Simpan nomor tiap tanggal untuk cek status:</p><ul class="small">${jadwal.map((x,i)=>`<li>${fmtD(new Date(x.tanggal+'T00:00'))}, ${x.jam} WIB: ${esc(x.barang)}${x.jumlah?', '+(+x.jumlah).toLocaleString('id-ID')+' '+esc(sat):''} — <b>${esc(r.ref[i])}</b></li>`).join('')}</ul><p class="small" style="margin:0">Panitia akan menghubungi Anda lewat WhatsApp.</p></div>`;$('#donOut').scrollIntoView({block:'center'});return}
  if(k==='Lain-lain'&&!!j!==!!sat)throw new Error('isi jumlah dan satuannya, atau kosongkan keduanya');
  const barang=[jn,n].filter(Boolean).join(': '),untuk=$('#sdkU').value,r=await rpc('kirim_sedekah',{p:{kelompok:k,untuk,barang,jumlah:j,satuan:j?sat:'',tanggal:v('#sdkT'),jam:v('#sdkW'),nama:v('#donName'),wa:v('#donWa'),catatan:v('#sdkC'),usaha:v('#sdkUs'),alamat:v('#sdkAl')}});
  donRef='';delete $('#sdkB').dataset.k;$('#donOk').checked=false;renderSdk();
