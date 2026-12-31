@@ -691,6 +691,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <h1>Laporan keuangan</h1>
 <p class="mute" id="lapKet">Memuat laporan...</p>
 <div class="grid" id="lapSaldo"></div>
+<p style="margin:16px 0"><a class="btn" href="keuangan.html">Laporan bulanan &amp; pekanan 2026 (kesimpulan, grafik, PDF)</a></p>
 <div id="lapIsi" hidden>
 <h2 style="margin-top:40px">Penerimaan dan pengeluaran</h2>
 <div class="grid" style="max-width:640px;margin-bottom:16px"><label for="lapPos">Pos dana<select id="lapPos"></select></label><label for="lapTh">Tahun<select id="lapTh"></select></label></div>
@@ -1032,7 +1033,7 @@ async function muatLap(){let web=null;
  try{const r=await fetch('laporan-arsip.json');if(!r.ok)throw new Error(r.status);const ar=await r.json();try{web=await rpc('laporan_keuangan')}catch(e){console.warn(e)}
   LAP=gabungLap(ar,web);$('#lapSaldo').innerHTML=LAP.map(p=>{const z=blnAda(p).at(-1);return`<div class="card"><div class="small mute">${esc(p.judul)}</div><div style="font-size:24px;font-weight:600;font-variant-numeric:tabular-nums">${rp(saldoDi(p,z))}</div><div class="small mute">Saldo per ${blnP(z)}</div></div>`}).join('');
   $('#lapPos').innerHTML=LAP.map(p=>`<option value="${esc(p.pos)}">${esc(p.judul)}</option>`).join('');$('#lapIsi').hidden=false;renderLap();
-  $('#lapKet').textContent='Sampai November 2026 bersumber dari Laporan Pertanggungjawaban Pengurus DKM 2023–2026. Sesudahnya dihitung dari transaksi yang sudah diverifikasi bendahara dan disetujui ketua DKM.'+(web?'':' Transaksi terbaru belum bisa dimuat; coba muat ulang halaman.')}
+  $('#lapKet').textContent='Bersumber dari Laporan Pertanggungjawaban Pengurus DKM 2023–2026; Pos Rutin sudah sampai Desember 2026 mengikuti rekap Keuangan DKM 2026. Sesudahnya dihitung dari transaksi yang sudah diverifikasi bendahara dan disetujui ketua DKM.'+(web?'':' Transaksi terbaru belum bisa dimuat; coba muat ulang halaman.')}
  catch(e){console.warn(e);$('#lapKet').textContent='Laporan belum bisa dimuat. Coba muat ulang halaman.'}
  try{if(!db)throw new Error('offline');const{data,error}=await db.from('zis_ramadan').select('*').eq('terbit',true).order('tahun',{ascending:false});if(error)throw error;renderZis(data)}catch(e){console.warn(e)}}
 function renderAll(){if(typeof renderQurban==='function'&&$('#qGroups'))try{renderQurban()}catch(e){}renderHome();renderChips();renderAgenda();renderProgram();renderRamadan();renderCamps();renderItk()}
