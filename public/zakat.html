@@ -1,0 +1,100 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pembayaran ZISWAF Ramadhan · Masjid Al Lathiif</title>
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#f6f8f7;color:#26332d;font:15px/1.55 Inter,system-ui,sans-serif}main{max-width:900px;margin:auto;padding:20px 16px 56px}h1{font-size:24px;margin:8px 0;color:#14231c}h2{font-size:17px;margin:0 0 10px;color:#14231c}a{color:#2b4a3c}p{margin:0 0 10px}
+.card{background:#fff;border:1px solid #dde5e1;border-radius:12px;padding:16px;margin:0 0 14px}.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+label{display:grid;gap:4px;margin:0 0 10px;font-size:13px;font-weight:500}input,textarea,select{font:inherit;padding:9px 11px;border:1px solid #c5d0ca;border-radius:8px;background:#fff;width:100%}
+.pil{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:15px}.pil input{width:18px;height:18px;accent-color:#2b4a3c}
+.btn{display:inline-block;font:inherit;font-weight:600;padding:10px 16px;border-radius:9px;border:1px solid #2b4a3c;background:#2b4a3c;color:#fff;cursor:pointer;text-decoration:none;margin:0 6px 6px 0}.btn.g{background:#fff;color:#2b4a3c}.btn:disabled{opacity:.6}
+.total{font-size:30px;font-weight:700;color:#14231c;font-variant-numeric:tabular-nums}.mute{color:#66756d;font-size:13px}.warn{background:#fff6e0;border:1px solid #efd690;border-radius:9px;padding:9px 12px;font-size:13px}
+.rek{font-size:28px;font-weight:700;letter-spacing:.03em}.qris{width:100%;height:auto;max-width:360px;border:1px solid #dde5e1;border-radius:10px;display:block;margin:auto}[hidden]{display:none!important}
+.kw-wrap{overflow-x:auto;margin-bottom:12px}
+.kw{width:780px;background:#fff;color:#000;border:1.5px solid #000;font:13px/1.45 Roboto,Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.kw-h{display:grid;grid-template-columns:180px 1fr 190px;border-bottom:1.5px solid #000}.kw-h>div{padding:8px 10px}.kw-h>div+div{border-left:1.5px solid #000}
+.kw-l{text-align:center;font-size:11.5px}.kw-l img{height:52px;display:block;margin:2px auto}.kw-j{font-size:27px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.kw-b{padding:6px 28px 12px}.kw-bs{text-align:center;font-size:21px;margin-bottom:6px}.kw-r{display:grid;grid-template-columns:130px 1fr;gap:4px}.kw-r span:last-child{border-bottom:1px dotted #000}
+.kw-m{display:grid;grid-template-columns:300px 1fr;gap:18px;margin:12px 0 10px}.kw-m table{width:100%;border-collapse:collapse;height:max-content}.kw-m td{padding:3px 0}.kw-m td:last-child{text-align:right;font-variant-numeric:tabular-nums}.kw-m tr.j td{border-top:1.5px solid #000;font-weight:800;font-size:16px}
+.kw-d{border:1px solid #000;text-align:center;padding:8px 14px}.kw-d .ar{font-size:18px;line-height:1.9}.kw-d b{display:block;font-size:11.5px}.kw-d small{display:block;font-size:10px;line-height:1.35}
+.kw-t{display:grid;grid-template-columns:90px 1fr;align-items:center}.kw-t span:last-child{border:1px solid #000;padding:5px 10px;text-transform:capitalize;font-style:italic}
+.kw-s{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1.5px solid #000;text-align:center}.kw-s>div{display:grid;grid-template-rows:24px 82px 24px}.kw-s>div+div{border-left:1.5px solid #000}.kw-s>div>*{display:flex;align-items:center;justify-content:center}.kw-s .k,.kw-s .n{border-bottom:1px solid #000}.kw-s .n{border:0;border-top:1px solid #000;font-weight:600;font-size:12px}
+.kw-ttd{position:relative}.kw-ttd .t{max-height:70px;max-width:150px}.kw-ttd .c{position:absolute;width:88px;left:18px;top:-4px;opacity:.82;mix-blend-mode:multiply}
+.kw-f{display:flex;gap:10px;align-items:center;border-top:1.5px solid #000;padding:6px 10px;font-size:10px}.kw-f svg{width:62px;height:62px;flex:none}
+@media print{@page{size:A5 landscape;margin:5mm}body{background:#fff}main>:not(#status),#status>:not(.kw-wrap){display:none!important}main{padding:0;max-width:none}.kw-wrap{overflow:visible;margin:0}html,body{margin:0;min-height:0}.kw{zoom:.8;break-inside:avoid}}
+</style></head><body><main>
+<a href="index.html#donasi">← Donasi dan ZISWAF</a>
+<h1>Pembayaran ZISWAF Ramadhan</h1>
+<p>Zakat fitrah sekaligus infaq, sedekah, fidyah, zakat maal, dan zakat perdagangan dalam satu pembayaran.</p>
+<div id="status" aria-live="polite"></div>
+<div class="two" id="bayar">
+<form class="card" id="f">
+<h2>Data muzakki</h2>
+<label>Nama<input name="nama" required maxlength="100" autocomplete="name"></label>
+<label>Alamat<textarea name="alamat" required maxlength="250" rows="2" autocomplete="street-address"></textarea></label>
+<label>Nomor WhatsApp<input name="wa" required inputmode="tel" maxlength="25" autocomplete="tel"></label>
+<h2>Zakat fitrah</h2>
+<label>Jumlah jiwa<input name="jiwa" type="number" min="0" max="100" value="1" inputmode="numeric"></label>
+<p class="mute" id="tarif"></p>
+<h2>Tambah sekalian (boleh lebih dari satu)</h2>
+<div id="lain"></div>
+<h2 style="margin-top:14px">Cara pembayaran</h2>
+<label class="pil"><input type="radio" name="metode" value="qris" checked>QRIS</label>
+<label class="pil"><input type="radio" name="metode" value="transfer">Transfer bank</label>
+<label class="pil"><input type="radio" name="metode" value="tunai">Tunai (cash) ke petugas di masjid</label>
+<p class="mute" style="margin-top:12px">Total</p><p class="total" id="total">Rp0</p><p class="mute" id="rinci"></p>
+<button class="btn" id="kirim">Lanjutkan pembayaran</button>
+<p class="mute">Data dipakai pengurus untuk mencatat dan membuat kwitansi.</p>
+</form>
+<div id="cara"><div class="card"><h2>Rekening khusus ZISWAF Ramadhan</h2><p class="mute" id="bank"></p><p class="rek" id="nomor">-</p><p id="an"></p><button type="button" class="btn g" id="salin">Salin nomor</button></div>
+<div class="card"><h2>QRIS DKM Al Lathiif (Zakat)</h2><img class="qris" src="img/qris-ziswaf.jpg" alt="QRIS DKM AL LATHIIF (ZAKAT), NMID ID1022163866653" width="900" height="1273"><p class="mute" style="margin-top:8px">Pastikan nama penerima di aplikasi Anda: <b>DKM AL LATHIIF (ZAKAT)</b>.</p><a class="btn g" href="img/qris-ziswaf.jpg" download="QRIS-ZISWAF-Al-Lathiif.jpg">Unduh gambar QRIS</a></div></div>
+</div>
+</main>
+<script src="qrcode-generator-1.4.4.js"></script>
+<script>
+const U='https://bnxbfnsojlouzxsmckuy.supabase.co/rest/v1/',K='sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr';
+const api=async(path,body)=>{const r=await fetch(U+path,{method:body?'POST':'GET',headers:{apikey:K,'content-type':'application/json'},body:body&&JSON.stringify(body)});const d=await r.json().catch(()=>null);if(!r.ok)throw new Error(d?.message||'Server belum bisa dihubungi');return d};
+const $=s=>document.querySelector(s),f=$('#f'),rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID'),angka=s=>+String(s||'').replace(/\D/g,'')||0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAIN=[['infaq','Infaq','Nominal infaq (Rp)'],['sedekah','Sedekah','Nominal sedekah (Rp)'],['hari_fidyah','Fidyah','Jumlah hari tidak berpuasa'],['maal','Zakat Maal','Nominal zakat maal (Rp)'],['perdagangan','Zakat Perdagangan','Nominal zakat perdagangan (Rp)']];
+$('#lain').innerHTML=LAIN.map(([n,j,l])=>`<label class="pil"><input type="checkbox" data-p="${n}">${j}</label><label id="l-${n}" hidden>${l}<input name="${n}" inputmode="numeric"></label>`).join('')+'<p class="mute">Belum tahu nominal zakat maal atau perdagangan? <a href="index.html#kalkulator" target="_blank">Buka kalkulator zakat</a>.</p>';
+let ZP=null,SET=null;
+const nilai=n=>$('#l-'+n).hidden?0:angka(f.elements[n].value);
+function hitung(){const j=Math.min(100,angka(f.elements.jiwa.value)),h=nilai('hari_fidyah'),p=[['Zakat fitrah',j*(ZP?.fitrah||0)],['Infaq',nilai('infaq')],['Sedekah',nilai('sedekah')],['Fidyah',h*(ZP?.fidyah||0)],['Zakat maal',nilai('maal')],['Zakat perdagangan',nilai('perdagangan')]].filter(x=>x[1]>0);
+ $('#total').textContent=rp(p.reduce((a,x)=>a+x[1],0));$('#rinci').textContent=p.map(x=>x[0]+' '+rp(x[1])).join(' + ')}
+f.addEventListener('input',e=>{const c=e.target.dataset.p;if(c)$('#l-'+c).hidden=!e.target.checked;if(e.target.name in {infaq:1,sedekah:1,maal:1,perdagangan:1}){const n=angka(e.target.value);e.target.value=n?n.toLocaleString('id-ID'):''}hitung()});
+f.addEventListener('submit',async e=>{e.preventDefault();const b=$('#kirim');b.disabled=true;const v=Object.fromEntries(new FormData(f));for(const[n]of LAIN)v[n]=nilai(n);v.jiwa=angka(v.jiwa);
+ try{const r=await api('rpc/bayar_ziswaf',{p:v});simpan(r.ref,r.token);location.href='zakat.html?ref='+r.ref+'&k='+r.token}catch(x){alert('Gagal: '+x.message);b.disabled=false}});
+$('#salin').onclick=async e=>{try{await navigator.clipboard.writeText(SET.nomor);e.target.textContent='Tersalin'}catch{alert('Salin nomornya secara manual')}};
+const lama=()=>{try{return JSON.parse(localStorage.getItem('ziswaf')||'[]')}catch{return[]}},simpan=(ref,k)=>{try{localStorage.setItem('ziswaf',JSON.stringify([{ref,k},...lama().filter(x=>x.ref!==ref)].slice(0,5)))}catch{}};
+
+/* kwitansi */
+function terbilang(n){const S=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'],t=n=>n<12?S[n]:n<20?S[n-10]+' belas':n<100?S[Math.floor(n/10)]+' puluh '+S[n%10]:n<200?'seratus '+t(n-100):n<1000?S[Math.floor(n/100)]+' ratus '+t(n%100):n<2000?'seribu '+t(n-1000):n<1e6?t(Math.floor(n/1000))+' ribu '+t(n%1000):n<1e9?t(Math.floor(n/1e6))+' juta '+t(n%1e6):t(Math.floor(n/1e9))+' miliar '+t(n%1e9);return t(Number(n)).replace(/ +/g,' ').trim()+' rupiah'}
+function kwitansi(d){const t=d.ttd||{},img=(s,c,a)=>s?.startsWith('data:image/png;base64,')?`<img class="${c}" src="${esc(s)}" alt="${a}">`:'',q=qrcode(0,'M');q.addData(location.href);q.make();
+ const baris=[['Zakat Fitrah'+(d.jiwa?' ('+d.jiwa+' jiwa)':''),d.fitrah],['Zakat Maal',d.maal],['Infaq / Sedekah',d.infaq+d.sedekah],...(d.perdagangan?[['Zakat Perdagangan',d.perdagangan]]:[]),...(d.fidyah?[['Fidyah ('+d.hari_fidyah+' hari)',d.fidyah]]:[])];
+ const kol=(k,isi,n)=>`<div><span class="k">${k}</span><span class="kw-ttd">${isi}</span><span class="n">${esc(n)}</span></div>`;
+ return`<div class="kw-wrap"><div class="kw"><div class="kw-h"><div class="kw-l">Dewan Keluarga Masjid<img src="logo.png" alt="Al Lathiif">Jl. Saninten 2 Bandung</div><div class="kw-j">BUKTI PENERIMAAN</div><div>No. : <b>${esc(d.no_kwitansi)}</b><br>Tanggal : ${new Date(d.diterima_pada).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'})}</div></div>
+ <div class="kw-b"><div class="kw-bs" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div><div class="kw-r"><span>DITERIMA DARI</span><span>${esc(d.nama)}</span></div><div class="kw-r"><span>ALAMAT</span><span>${esc(d.alamat)}</span></div>
+ <div class="kw-m"><table>${baris.map((b,i)=>`<tr><td>${i+1}. ${b[0]}</td><td>${b[1]?rp(b[1]):'Rp -'}</td></tr>`).join('')}<tr class="j"><td><i>Jumlah</i></td><td>${rp(d.total)}</td></tr></table>
+ <div class="kw-d"><div class="ar" lang="ar" dir="rtl">آجَرَكَ اللهُ فِيْمَا أَعْطَيْتَ، وَبَارَكَ فِيْمَا أَبْقَيْتَ<br>وَجَعَلَهُ لَكَ طَهُوْرًا</div><b>AAJAROKALLAAHU FIIMAA A'THOITA WABAAROKA<br>FIIMAA ABQOITA WAJA'ALAHU LAKA THOHUURON</b><small>Artinya: Semoga Allah memberikan pahala kepadamu pada barang yang engkau berikan (zakatkan) dan semoga Allah memberkahimu dalam harta-harta yang masih engkau sisakan dan semoga pula menjadikannya sebagai pembersih (dosa) bagimu</small></div></div>
+ <div class="kw-t"><span>Terbilang :</span><span>${terbilang(d.total)}</span></div></div>
+ <div class="kw-s">${kol('Ketua',img(t.cap,'c','Cap DKM Al Lathiif')+img(t.ttd_ketua,'t','Tanda tangan ketua'),d.nama_ketua)}${kol('Bendahara',img(t.ttd_bendahara,'t','Tanda tangan bendahara'),d.nama_bendahara)}${kol('Penerima','',d.nama_petugas||'Petugas')}</div>
+ <div class="kw-f">${q.createSvgTag({cellSize:2,margin:0,scalable:true})}<span>Kwitansi digital ${esc(d.ref)} · dibayar ${d.metode==='tunai'?'tunai':d.metode==='qris'?'lewat QRIS':'lewat transfer'}.<br>Pindai kode ini untuk memeriksa keasliannya. Alamatnya harus berawalan ${esc(location.host)}.</span></div></div></div>
+ <button type="button" class="btn" onclick="print()">Cetak kwitansi / simpan PDF</button>${t.cap&&t.ttd_ketua&&t.ttd_bendahara?'':'<p class="warn">Tanda tangan atau cap digital belum diunggah pengurus di web admin.</p>'}`}
+
+async function status(ref,k){const o=$('#status');$('#bayar').hidden=false;f.hidden=true;o.innerHTML='<p>Memeriksa status...</p>';
+ try{const d=await api('rpc/kwitansi_ziswaf',{p_ref:ref,p_token:k});if(!d)throw new Error('Pembayaran tidak ditemukan');simpan(ref,k);
+  if(d.status==='diterima'){$('#bayar').hidden=true;o.innerHTML=`<p class="card"><b>Pembayaran sudah diterima.</b> Jazakumullahu khairan.</p>`+kwitansi(d)+' <a class="btn g" href="zakat.html">Pembayaran baru</a>';return}
+  if(d.status==='ditolak'){$('#bayar').hidden=true;o.innerHTML=`<div class="card"><h2>Pembayaran ${esc(ref)} tidak diterima</h2><p>${esc(d.alasan||'Silakan hubungi petugas di masjid.')}</p><a class="btn" href="zakat.html">Buat pembayaran baru</a></div>`;return}
+  if(d.metode==='tunai')$('#cara').hidden=true;
+  o.innerHTML=`<div class="card"><h2>Nomor ${esc(ref)} · menunggu verifikasi petugas</h2><p class="total">${rp(d.total)}</p><p>${d.metode==='tunai'?'Serahkan uang tunai ke petugas di masjid dan sebutkan nomor di atas.':d.metode==='qris'?'Pindai QRIS di bawah, masukkan nominal persis di atas, lalu tunjukkan atau kirim bukti bayar ke petugas.':'Transfer nominal persis di atas ke rekening di bawah, lalu tunjukkan atau kirim bukti bayar ke petugas.'}</p><p class="mute">Kwitansi muncul di halaman ini setelah petugas menerima. Simpan link halaman ini.</p>
+  <button type="button" class="btn" id="cek">Cek status lagi</button><a class="btn g" href="https://wa.me/?text=${encodeURIComponent('Link kwitansi ZISWAF '+ref+': '+location.href)}" target="_blank" rel="noopener">Simpan link ke WhatsApp</a><a class="btn g" href="zakat.html">Pembayaran baru</a></div>`;$('#cek').onclick=()=>status(ref,k)}
+ catch(x){o.innerHTML=`<div class="card"><p>${esc(x.message)}</p><a class="btn" href="zakat.html">Kembali</a></div>`;$('#bayar').hidden=true}}
+
+(async()=>{const q=new URLSearchParams(location.search),ref=q.get('ref'),k=q.get('k');
+ try{[[SET],[ZP]]=await Promise.all([api('ziswaf_pengaturan?select=*'),api('zakat_parameter?select=*')]);
+  $('#bank').textContent=SET.bank;$('#nomor').textContent=SET.nomor;$('#an').textContent='a.n. '+SET.atas_nama;
+  $('#tarif').innerHTML=ZP?.fitrah?`${rp(ZP.fitrah)} per jiwa. Fidyah ${rp(ZP.fidyah)} per hari.`+(ZP.disahkan?'':'<br><span class="warn" style="display:inline-block;margin-top:4px">Tarif ini belum disahkan DKM.</span>'):'Tarif belum diisi pengurus.';hitung()}
+ catch(x){$('#status').innerHTML='<p class="warn">Data pembayaran belum bisa dimuat. Muat ulang halaman sebelum membayar.</p>';$('#kirim').disabled=true}
+ if(ref&&k)return status(ref,k);
+ if(SET&&!SET.buka){f.hidden=true;$('#status').innerHTML='<p class="warn">Pembayaran ZISWAF Ramadhan sedang ditutup.</p>';$('#cara').hidden=true}
+ const l=lama();if(l.length)$('#status').insertAdjacentHTML('beforeend','<p class="mute">Pembayaran Anda sebelumnya: '+l.map(x=>`<a href="zakat.html?ref=${encodeURIComponent(x.ref)}&k=${encodeURIComponent(x.k)}">${esc(x.ref)}</a>`).join(', ')+'</p>')})();
+</script></body></html>

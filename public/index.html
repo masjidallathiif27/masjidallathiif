@@ -373,7 +373,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 </div>
 
 <div class="tiles">
-<div class="tile tint"><h2>Kalkulator zakat</h2><p class="sub">Fitrah, maal, perdagangan, dan fidyah.</p><div class="links"><a class="btn" href="#kalkulator">Hitung sekarang</a></div>
+<div class="tile tint"><h2>Kalkulator zakat</h2><p class="sub">Fitrah, maal, perdagangan, dan fidyah.</p><div class="links"><a class="btn" href="#kalkulator">Hitung sekarang</a><a class="btn" href="zakat.html">Bayar zakat</a></div>
 <div class="art"><div class="result" style="width:min(100%,380px);text-align:left"><div class="small" style="color:#a1a1a6" id="homeCalcKet">Zakat fitrah, 4 jiwa</div><div class="big" id="homeCalc" style="font-size:clamp(36px,4.2vw,52px)">-</div></div></div></div>
 <div class="tile tint"><h2>Kegiatan pekan ini</h2><p class="sub">Kajian, NDA, majelis taklim, dan Jum'atan.</p><div class="links"><a class="btn" href="#kegiatan">Semua kegiatan</a></div>
 <div class="art" style="text-align:left;padding-inline:max(4vw,20px)"><ul class="sched" id="homeAgenda" style="width:min(100%,420px)"></ul></div></div>
@@ -611,13 +611,14 @@ input[type=checkbox]{accent-color:var(--blue)}
 <p class="small mute" id="donBukti"></p>
 <label class="chk"><input type="checkbox" id="donOk" required> Saya setuju data ini dipakai untuk mengurus donasi atau sedekah saya.</label>
 <button class="btn">Kirim konfirmasi</button></form><div id="donOut" style="margin-top:14px" aria-live="polite"></div></div>
-<div><div class="card"><h3>Rekening penerima</h3><div id="rek"></div></div>
+<div><div class="card" style="margin-bottom:16px"><h3>ZISWAF Ramadhan</h3><p class="small mute">Zakat fitrah sekaligus infaq, sedekah, fidyah, zakat maal, dan perdagangan. Bayar lewat QRIS, transfer, atau tunai, lalu dapatkan kwitansi digital.</p><p><img src="img/qris-ziswaf.jpg" alt="QRIS DKM AL LATHIIF (ZAKAT)" width="900" height="1273" loading="lazy" style="width:100%;max-width:260px;height:auto"></p><p class="small">Bank Syariah Indonesia <b>7555521213</b><br>a.n. DKM AL LATHIIF-AFTER WORK</p><a class="btn" href="zakat.html">Bayar ZISWAF Ramadhan</a></div><div class="card"><h3>Rekening penerima</h3><div id="rek"></div></div>
 <div class="card" style="margin-top:16px"><h3>Kampanye aktif</h3><div id="camps2"></div></div></div>
 </div></section>
 
 <!-- KALKULATOR -->
 <section class="page band" id="p-kalkulator" hidden><div class="wrap">
 <h1>Kalkulator zakat dan fidyah</h1>
+<p><a class="btn" href="zakat.html">Bayar ZISWAF Ramadhan</a></p>
 <div class="tabs" id="calcTabs"></div>
 <div class="two"><form id="fCalc" style="align-content:start" onsubmit="return false"></form>
 <div class="result" aria-live="polite"><div class="small" id="cLabel" style="color:#cfe3db"></div><div class="big" id="cOut">Rp 0</div><p class="small" id="cWork" style="color:#e9f4ef;margin-top:12px"></p><p class="small" id="cVer" style="color:#a9c9bd;margin:0"></p></div></div>
@@ -725,7 +726,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <p id="footRek"></p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(9em,1fr));margin-top:20px">
 <div><b>Jelajahi</b><a href="#kegiatan">Kegiatan</a><a href="#program">Program kolaborasi</a><a href="#ramadhan">Ramadhan</a><a href="#qurban">Qurban</a><a href="#media">Media</a></div>
-<div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a><a href="#pinjam">Pinjam tempat</a><a href="#saling-bantu">Saling Bantu (Qordul Hasan)</a></div>
+<div><b>Layanan</b><a href="#donasi">Donasi dan ZISWAF</a><a href="#kalkulator">Kalkulator zakat</a><a href="zakat.html">Bayar ZISWAF Ramadhan</a><a href="#daftar">Pendaftaran</a><a href="#itikaf">Reservasi itikaf</a><a href="#pinjam">Pinjam tempat</a><a href="#saling-bantu">Saling Bantu (Qordul Hasan)</a></div>
 <div><b>Profile</b><a href="#sejarah">Sejarah</a><a href="#visi">Visi dan misi</a><a href="#kepengurusan">Kepengurusan</a><a href="#bidang">Bidang</a><a href="#laporan">Laporan dana</a></div>
 <div><b>Terhubung</b><a href="https://www.instagram.com/masjidallathiif/">Instagram</a><a href="https://www.whatsapp.com/channel/0029VbC6KIc6mYPFVl5Odq0d">WhatsApp Channel</a><a href="#kontak">Kontak dan bantuan</a><a href="#admin">Masuk pengurus</a></div>
 </div>
