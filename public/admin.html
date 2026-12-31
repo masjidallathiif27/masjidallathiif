@@ -492,13 +492,13 @@ const rinci=d=>Object.entries(d).filter(([k,x])=>x!==''&&x!=null).map(([k,x])=>(
 Object.assign(VIEW,{
  async kolab(){const[d,pg]=await Promise.all([semua('reservasi','id'),q(db.from('reservasi_pengaturan').select('*').single())]);
   const hapus=r=>confirm('Hapus '+r.ref+' beserta berkasnya?')&&act(async()=>{const f=Object.values(r.berkas);if(f.length){const{error}=await db.storage.from('surat-reservasi').remove(f);if(error)throw error}return q(db.from('reservasi').delete().eq('id',r.id).select())});
-  return[el('h2',{},'Reservasi kolaborasi'),el('p',{class:'mute'},'Alur: periksa berkas, tekan Verifikasi, lalu Setujui. Yang disetujui memesan ruangan dan tampil di daftar kegiatan web publik. Untuk akad hanya tertulis "Akad nikah / walimah".'),
+  return[el('h2',{},'Reservasi kolaborasi'),el('p',{class:'mute'},'Alur: periksa berkas, tekan Verifikasi, lalu Setujui. Akad dan kegiatan berbayar baru bisa disetujui setelah infaq ditandai diterima (sesuai SOP). Yang disetujui memesan ruangan dan tampil di daftar kegiatan web publik. Untuk akad hanya tertulis "Akad nikah / walimah".'),
    btn('Unduh CSV',()=>csv('reservasi',d.map(({berkas,...r})=>r))),
    table(['Nomor / pengaju','Kegiatan','Jadwal','Infaq','Berkas','Status','Aksi'],d.map(r=>[
     [el('b',{},r.ref),el('br'),r.organisasi,el('br'),r.pic+' · ',waLink(r.wa)],
     [el('span',{class:'mute'},JENIS_R[r.jenis]),el('br'),r.judul,el('br'),[r.pemateri,r.peserta&&r.peserta+' orang',rinci(r.detail)].filter(Boolean).join(' · ')],
     [tglP(r.tanggal),el('br'),r.sesi.map(x=>SESI[x]).join(', '),el('br'),r.ruang.join(', ')],
-    [rp(r.komitmen),el('br'),r.metode==='tunai'?'Tunai setelah kegiatan':'Transfer',el('br'),r.infaq_diterima?'Sudah diterima':'Belum diterima'],
+    [rp(r.komitmen),el('br'),(r.metode==='tunai'?'Tunai':'Transfer')+(r.jenis==='akad'||r.detail.berbayar?' saat mendaftar':r.metode==='tunai'?' setelah kegiatan':''),el('br'),r.infaq_diterima?'Sudah diterima':'Belum diterima'],
     Object.entries(r.berkas).map(([k,path])=>btn(k.replace(/_/g,' '),()=>bukaBerkas(path))),
     cip(r.status),
     [r.status==='pending'&&btn('Verifikasi',()=>upd('reservasi',r.id,{status:'verified'})),r.status==='verified'&&btn('Setujui',()=>upd('reservasi',r.id,{status:'approved'})),

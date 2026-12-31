@@ -18,6 +18,7 @@ const ruangDipilih=()=>{const j=$('#rsJenis').value;if(j==='akad')return{A:['Rua
  if(j==='booth'&&$('#rsTransaksi').value==='ya')return[BOOTH];return terpilih('ruang')};
 const BERKAS={surat_permohonan:'Surat permohonan resmi',surat_pengantar:'Surat pengantar peminjaman',profil_organisasi:'Profil komunitas / organisasi',rundown:'Rundown acara',profil_pemateri:'Profil pemateri / coach / ustadz',ktp_pria:'KTP calon mempelai pria',ktp_wanita:'KTP calon mempelai wanita',foto_pria:'Foto tampak muka calon mempelai pria',foto_wanita:'Foto tampak muka calon mempelai wanita',surat_kua:'Surat rekomendasi / keterangan KUA'};
 const wajib=()=>{const j=$('#rsJenis').value;return j==='akad'?['surat_permohonan','ktp_pria','ktp_wanita','foto_pria','foto_wanita','surat_kua']:['surat_pengantar','profil_organisasi','rundown',...(j==='kajian'?['profil_pemateri']:[])]};
+const diAwal=()=>{const j=$('#rsJenis').value;return j==='akad'||(j==='kajian'&&$('#rsBayar').value==='ya')};
 const minimal=()=>{const j=$('#rsJenis').value;return j==='akad'?{A:2e6,B:3e6,C:45e5}[paket()]:j==='kajian'&&$('#rsBayar').value==='ya'?1e6:0};
 
 function atur(){const j=$('#rsJenis').value;
@@ -26,6 +27,10 @@ function atur(){const j=$('#rsJenis').value;
  $('#rsBerkas').replaceChildren(...wajib().map(k=>el('label',{},BERKAS[k]+' (PDF/JPG/PNG, maks. 5 MB)',el('input',{type:'file','data-b':k,accept:'.pdf,.jpg,.jpeg,.png',required:true}))));
  const m=minimal();$('#rsInfo').textContent=m?'Minimal '+rp(m)+' sesuai SOP.':j==='booth'?'Nominal tidak ditentukan; berikan secara patut dan layak.':'Untuk kegiatan gratis dengan kotak amal, SOP menyarankan Rp 500.000–1.000.000, menyesuaikan kemampuan.';
  $('#rsKomitmen').placeholder=m?String(m):'500000';
+ const awal=diAwal(),[tf,tn]=$('#rsMetode').options;
+ tf.textContent=awal?'Transfer saat mendaftar':'Transfer';
+ tn.textContent=awal?'Tunai (cash) saat mendaftar, di sekretariat':'Tunai (cash) setelah kegiatan selesai';
+ $('#rsKapan').textContent=awal?'Sesuai SOP, infaq diserahkan sejak awal pendaftaran. Reservasi disetujui setelah infaq diterima.':'';
  $('#rsSop').textContent=sop[j]?.isi||'SOP belum bisa dimuat. Muat ulang halaman.';cekSesi()}
 let urut=0;
 async function cekSesi(){const n=++urut,t=v('#rsTgl'),r=ruangDipilih(),kotak=[...document.querySelectorAll('#fRsv [name=sesi]')];
