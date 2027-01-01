@@ -688,7 +688,7 @@ function keluarTampilan(){me=null;akunBaru=null;pratinjau=null;tab='ringkas';edi
 async function masuk(){const{data:{session}}=await db.auth.getSession();if(!session)return keluarTampilan();
  const{data,error}=await db.from('admins').select('*').eq('user_id',session.user.id).maybeSingle();
  if(error||!data){await db.auth.signOut();keluarTampilan();return say(error?'Gagal: '+error.message:'Akun ini belum terdaftar sebagai pengurus')}
- me=data;if(!umum())tab=me.peran==='bankinfaq'?'pinjaman':'kas';$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;$('#who').textContent=me.nama+' · '+PERAN[me.peran];$('#surel').textContent=session.user.email||'';render()}
+ me=data;tab=umum()?'ceklis':me.peran==='bankinfaq'?'pinjaman':'kas';$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;$('#who').textContent=me.nama+' · '+PERAN[me.peran];$('#surel').textContent=session.user.email||'';render()}
 $('#login').addEventListener('submit',async e=>{e.preventDefault();const{error}=await db.auth.signInWithPassword({email:$('#email').value,password:$('#pass').value});if(error)return say('Gagal masuk: email atau kata sandi salah');$('#pass').value='';$('#pass').type='password';masuk()});
 $('#menu').addEventListener('click',()=>{if($('#app').classList.contains('ciut'))return $('#app').classList.remove('ciut');menuSet(!$('#samping').classList.contains('buka'));scrollTo(0,0)});
 $('#ciut').addEventListener('click',()=>$('#app').classList.add('ciut'));
