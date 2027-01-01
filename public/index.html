@@ -721,6 +721,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <section class="page band" id="p-admin" hidden><div class="wrap"><h1>Admin</h1><p>Halaman khusus pengurus.</p><a class="btn" href="admin.html">Masuk web admin</a></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="hijri.js"></script>
 
 <footer class="foot band"><div class="wrap">
 <img class="logoimg" src="logo.png" alt="Al Lathiif" style="width:130px;height:auto;margin-bottom:14px">
@@ -1098,7 +1099,7 @@ function renderAgenda(){
  list.sort(agSort==='a'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>a.nd.d-b.nd.d||a.nd.tm.localeCompare(b.nd.tm));
  $('#agTitle').textContent=(agCat==='Semua'?'Kegiatan terdekat':agCat)+' ('+list.length+')';
  $('#agGrid').innerHTML=list.length?list.map(e=>`<a class="ev" href="#acara-${e.id}">${poster(e)}<div class="bd"><span class="nm">${esc(e.name)}</span><span class="dt">${sdate(e.nd.d)} · ${rentang(e.nd.r)}</span><span class="pr">Gratis</span></div><div class="og"><span class="av" style="--c:${e.c}">${esc(ini(e.org))}</span>${esc(e.org)}</div></a>`).join(''):`<p class="mute">${jadMsg||'Tidak ada kegiatan yang cocok. Coba kategori atau waktu lain.'}</p>`;
- $('#khatib').innerHTML=jumat4().map((d,i)=>`<div class="ev"><div class="bd"><span class="dt">${sdate(d)}</span><span class="nm">${esc(S.khatib[i]||'Menyusul')}</span><span class="dt">Khatib Jumat</span></div></div>`).join('')}
+ $('#khatib').innerHTML=jumat4().map((d,i)=>`<div class="ev"><div class="bd"><span class="dt">${sdate(d)}</span><span class="dt">${HIJRI(ymd(d))}</span><span class="nm">${esc(S.khatib[i]||'Menyusul')}</span>${S.khatibInfo?.[i]?.tema?`<span class="dt"><b>Tema:</b> ${esc(S.khatibInfo[i].tema)}</span>`:''}${S.khatibInfo?.[i]?.profil?`<span class="dt">${esc(S.khatibInfo[i].profil)}</span>`:''}<span class="dt">Khatib Jumat</span></div></div>`).join('')}
 function renderDetail(){const e=evAll().find(x=>x.id===agDetail);
  if(!e){$('#agDetail').innerHTML='<div class="band"><div class="wrap"><h1>'+(jadMsg||'Kegiatan tidak ditemukan')+'</h1><p><a href="#kegiatan">Kembali ke daftar kegiatan</a></p></div></div>';return}
  const ds=nextDates(e.name,8,90),f=ds[0],r0=f?f.r:e.rows[0],reg=e.rows.some(r=>r.daftar),pem=[...new Set(e.rows.flatMap(r=>baris(r.pemateri)))],ket=[...new Set(e.rows.map(r=>r.keterangan).filter(Boolean))];
@@ -1216,7 +1217,7 @@ rpc('struktur_publik').then(renderOrg).catch(e=>{console.warn(e);$('#org').inner
  try{const{data,error}=await db.from('jadwal_pekanan').select('*').eq('terbit',true);if(error)throw error;jadMsg='';setJad(data);renderReg();renderAll()}catch(e){console.warn(e);gagal()}
  try{
  const[k,n]=await Promise.all([db.from('khatib').select('*'),db.from('announcements').select('judul,isi,tanggal').order('tanggal',{ascending:false}).limit(3)]);
- S.khatib=jumat4().map(d=>(k.data||[]).find(r=>r.tanggal===ymd(d))?.nama);
+ S.khatib=jumat4().map(d=>(k.data||[]).find(r=>r.tanggal===ymd(d))?.nama);S.khatibInfo=jumat4().map(d=>(k.data||[]).find(r=>r.tanggal===ymd(d)));
  renderAll();
  if(n.data&&n.data.length){$('#umum').hidden=false;$('#umumList').innerHTML=n.data.map(a=>`<div class="card"><span class="small mute">${esc(a.tanggal)}</span><h3>${esc(a.judul)}</h3><p class="small" style="white-space:pre-line;margin:0">${esc(a.isi)}</p></div>`).join('')}
 }catch(e){console.warn(e)}})();

@@ -117,6 +117,8 @@ td:first-child{color:var(--ink);font-weight:500}
 <div id="msg" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="keuangan.js"></script>
+<script src="hijri.js"></script>
+<script src="jumat.js"></script>
 <script>
 const db=supabase.createClient('https://bnxbfnsojlouzxsmckuy.supabase.co','sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr');
 const $=s=>document.querySelector(s);
@@ -325,6 +327,18 @@ function grafikBanding(A,B,na,nb){const S='http://www.w3.org/2000/svg',W=900,H=2
  for(let i=0;i<30;i++){const x=44+i*28.4;[[A,'#2a78d6',na],[B,'#eb6834',nb]].forEach(([d,w,n],k)=>{const t=d[i]/max*188,r=g('rect',{x:x+k*12,y:200-t,width:10,height:t,rx:2,fill:w}),j=document.createElementNS(S,'title');j.textContent=n+' R'+(i+1)+': '+ang1(d[i])+' porsi';r.append(j)});g('text',{x:x+11,y:216,'text-anchor':'middle','font-size':10,fill:'#64748b'},i+1)}
  const leg=(w,n)=>el('span',{style:'margin-right:16px'},el('span',{style:'display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:'+w}),n);
  return el('div',{},el('div',{class:'mute'},leg('#2a78d6',na),leg('#eb6834',nb),'porsi per hari (R1 sampai R30)'),el('div',{class:'scroll'},el('div',{style:'min-width:640px'},sv)))}
+function khatibBagian(k){
+ const r=edit?.t==='khatib'?k.find(x=>x.tanggal===edit.id):null,ops={required:false};
+ const h=el('p',{class:'mute'}),hj=v=>{h.textContent=v?'Tanggal Hijriah: '+window.HIJRI(v):''};hj(r?.tanggal);
+ const f=form([field('Tanggal Jumat','tanggal',{type:'date',value:r?.tanggal,oninput:e=>hj(e.target.value)}),field('Nama khatib','nama',{maxlength:120,value:r?.nama}),field('Jam adzan (opsional)','adzan',{type:'time',value:r?.adzan?.slice(0,5),...ops}),field('Tema khutbah (opsional)','tema',{maxlength:200,value:r?.tema,...ops}),field('Profil singkat (opsional)','profil',{area:true,maxlength:600,value:r?.profil,...ops})],r?'Simpan perubahan':'Simpan',v=>{
+  if(new Date(v.tanggal+'T00:00Z').getUTCDay()!==5)throw new Error('Tanggal yang dipilih bukan hari Jumat');
+  for(const n in v)v[n]=v[n].trim()||null;
+  if(!r&&k.some(x=>x.tanggal===v.tanggal))throw new Error('Tanggal itu sudah ada. Tekan Edit pada barisnya');
+  return q(r?db.from('khatib').update(v).eq('tanggal',r.tanggal).select():db.from('khatib').insert(v).select())},r&&(()=>{edit=null;render()}));
+ f.dataset.k='khatib';
+ return[el('h2',{},'Khatib Jumat'),f,h,
+  table(['Tanggal','Khatib','Tema khutbah','Profil singkat','Aksi'],k.map(x=>[[x.tanggal,el('br'),el('span',{class:'mute'},window.HIJRI(x.tanggal))],x.nama,x.tema||'-',x.profil||'-',
+   [btn('Edit Khatib',async()=>{edit={t:'khatib',id:x.tanggal};await render();$('form[data-k=khatib]')?.scrollIntoView({block:'center'})}),btn('Hapus',()=>confirm('Hapus khatib '+x.nama+' tanggal '+x.tanggal+'?')&&act(()=>q(db.from('khatib').delete().eq('tanggal',x.tanggal).select())))]]))]}
 const VIEW={
  async banding(){const uangBoleh=boleh('ketua','bendahara','pengawas'),[d,tx,th,[r]]=await Promise.all([semua('sedekah_barang','id'),uangBoleh?semua('transactions','id'):[],semua('ramadan_tahun','hijriah'),semua('ramadan_pengaturan','id')]),l=dataSedekah(d,tx);
   const kelola=boleh('ketua','sekretariat','panitia')?[el('h2',{},'Daftar tahun Ramadhan'),el('p',{class:'mute'},'Tahun yang sedang berjalan tercatat otomatis dari menu Ramadan. Tambahkan tahun sebelumnya di sini kalau datanya ingin dibandingkan.'),
@@ -441,10 +455,9 @@ const VIEW={
  async konten(){const[n,k]=await Promise.all([semua('announcements','id'),semua('khatib','tanggal')]);
   return[el('h2',{},'Pengumuman'),
    form([field('Judul','judul',{maxlength:160}),field('Isi','isi',{area:true,maxlength:3000})],'Terbitkan',v=>q(db.from('announcements').insert({...v,terbit:true}).select())),
-   table(['Tanggal','Judul','Status','Aksi'],n.map(a=>[a.tanggal,[el('b',{},a.judul),el('br'),a.isi],el('span',{class:'cip'+(a.terbit?' ok':'')},a.terbit?'Terbit':'Disembunyikan'),[btn(a.terbit?'Sembunyikan':'Terbitkan',()=>upd('announcements',a.id,{terbit:!a.terbit})),btn('Hapus',()=>confirm('Hapus pengumuman ini?')&&act(()=>q(db.from('announcements').delete().eq('id',a.id).select())))]])),
-   el('h2',{},'Khatib Jumat'),
-   form([field('Tanggal Jumat','tanggal',{type:'date'}),field('Nama khatib','nama',{maxlength:120})],'Simpan',v=>{if(new Date(v.tanggal+'T12:00').getDay()!==5)throw new Error('Tanggal yang dipilih bukan hari Jumat');return q(db.from('khatib').upsert(v).select())}),
-   table(['Tanggal','Khatib','Aksi'],k.map(x=>[x.tanggal,x.nama,btn('Hapus',()=>act(()=>q(db.from('khatib').delete().eq('tanggal',x.tanggal).select())))]))]},
+   table(['Tanggal','Judul','Status','Aksi'],n.map(a=>[[a.tanggal,el('br'),el('span',{class:'mute'},window.HIJRI(a.tanggal))],[el('b',{},a.judul),el('br'),a.isi],el('span',{class:'cip'+(a.terbit?' ok':'')},a.terbit?'Terbit':'Disembunyikan'),[btn(a.terbit?'Sembunyikan':'Terbitkan',()=>upd('announcements',a.id,{terbit:!a.terbit})),btn('Hapus',()=>confirm('Hapus pengumuman ini?')&&act(()=>q(db.from('announcements').delete().eq('id',a.id).select())))]])),
+   ...khatibBagian(k),
+   ...await bagianJumat()]},
  async uang(){const[[qr],d,pos,zp,rek,kb,kamp,kat]=await Promise.all([semua('qris_donasi','id'),semua('transactions','id'),semua('pos_keuangan','id',true),semua('zakat_parameter','id'),semua('rekening_donasi','id',true),semua('kontak_bendahara','id'),semua('kampanye_donasi','id',true),semua('kategori_keuangan','urutan',true)]);
   const namaPos=n=>pos.find(p=>p.nama===n)?.judul||n;
   return[el('h2',{},'Keuangan ZISWAF'),
