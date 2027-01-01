@@ -1,6 +1,6 @@
 /* Pengaturan layar TV masjid, jadwal adzan, dan hari besar. */
 const TV_URL=()=>(location.hostname.includes('-admin')?'https://masjid-al-lathiif.vercel.app/':location.href.replace(/[^/]*$/,''))+'tv.html';
-const SLIDE_TV=[['keuangan','Laporan keuangan pekanan'],['adzan','Jadwal adzan'],['hari','Hitung mundur hari besar'],['kegiatan','Kegiatan pekan ini'],['khatib',"Khatib Jum'at"],['donasi','Ajakan donasi'],['info','Pengumuman tambahan']];
+const SLIDE_TV=[['keuangan','Laporan keuangan pekanan'],['adzan','Jadwal adzan'],['bidh','Ayyamul Bidh'],['hari','Hitung mundur hari besar'],['kegiatan','Kegiatan pekan ini'],['khatib',"Khatib Jum'at"],['donasi','Ajakan donasi'],['rekening','Rekening dan QRIS lainnya'],['info','Pengumuman tambahan']];
 const bisaTv=()=>boleh('ketua','sekretariat','konten'),bisaUangTv=()=>boleh('ketua','bendahara');
 const pindahTab=k=>{tab=k;edit=null;render()};
 const simpanTv=(t,lama,v)=>q(lama?db.from(t).update(v).eq('id',lama.id).select():db.from(t).insert(v).select());
@@ -29,7 +29,7 @@ async function lihatTv(){
   el('p',{class:'penuh mute'},'Koreksi jadwal adzan (menit, boleh minus). Isi bila berbeda dengan jadwal resmi. Berlaku di web publik dan TV.'),window.JADWAL.WAKTU.map(([k,n])=>angka(n,'k_'+k,s.koreksi?.[k]||0,{min:-15,max:15})),el('button',{class:'p'},'Simpan setelan'));
  const j=window.JADWAL.sholat(hariIni(),s.koreksi);
  return[el('div',{class:'lepas'},
-  el('div',{class:'blok tvbuka'},el('a',{class:'tvbesar',href:TV_URL(),target:'_blank',rel:'noopener'},'📺 Tampilkan di TV Masjid'),el('p',{class:'mute'},'Buka di komputer atau TV yang tersambung internet, lalu klik "Layar penuh". Layar memperbarui datanya sendiri tiap 5 menit.'),el('div',{},el('code',{},TV_URL()),' ',btn('Salin alamat',()=>salin(TV_URL())))),
+  el('div',{class:'blok tvbuka'},el('a',{class:'tvbesar',href:TV_URL(),target:'_blank',rel:'noopener'},'📺 Tampilkan di TV Masjid'),el('p',{class:'mute'},'Buka di komputer atau TV yang tersambung internet, lalu klik "Layar penuh". Operator tanpa akun admin cukup menekan tombol "📺 Tampilkan di TV Masjid" di web publik. Layar memperbarui datanya sendiri tiap 5 menit.'),el('div',{},el('code',{},TV_URL()),' ',btn('Salin alamat',()=>salin(TV_URL())))),
   el('div',{class:'blok'},el('b',{},'Data lain yang tampil di TV diatur di menunya masing-masing'),el('div',{class:'pdfbaris'},[['konten',"Khatib Jum'at"],['jadwal','Kegiatan pekanan'],['uang','Rekening donasi & QRIS']].map(([k,n])=>TABS.find(t=>t[0]===k)?.[2]()&&btn(n,()=>pindahTab(k)))),el('p',{class:'mute'},'Rekening dan QRIS tampil di TV setelah disahkan ketua DKM.')),
   el('h3',{},'Ringkasan keuangan pekanan'),el('p',{class:'mute'},'TV menampilkan pekan terbaru yang berstatus Tampil. Angka ini terlihat oleh umum, periksa dulu bersama bendahara.'),bisaUangTv()&&el('div',{class:'pdfbaris'},btn('Ambil dari pembukuan',ambilUang),btn('+ Isi manual',()=>formUang())),
   table(['Pekan','Saldo awal','Penerimaan','Pengeluaran','Saldo akhir','Status','Aksi'],uang.map(x=>[tglP(x.dari)+' - '+tglP(x.sampai),uangRp(x.saldo_awal),uangRp(x.masuk),uangRp(x.keluar),uangRp(x.saldo_akhir),cipTv(x),aksiTv('tv_keuangan',x,formUang,'ringkasan ini',bisaUangTv())])),

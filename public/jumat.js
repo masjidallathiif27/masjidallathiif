@@ -56,10 +56,10 @@ function pdfJumat({tanggal,khatib:k,teks,info,uang,dari,sampai,catatan,logo,rek,
 
 async function susunJumat(tanggal,catatan){
  const dari=geser(tanggal,-7),sampai=geser(tanggal,-1);
- const[khatib,teks,info,uang,rek,qris]=await Promise.all([q(db.from('khatib').select('*').eq('tanggal',tanggal)),q(db.from('laporan_jumat_teks').select('*')),q(db.from('announcements').select('judul,isi,tanggal').eq('terbit',true).gte('tanggal',dari).lte('tanggal',tanggal).order('tanggal')),uangJumat(dari,sampai).catch(()=>null),q(db.from('rekening_donasi').select('*').eq('terbit',true).order('id')),q(db.from('qris_donasi').select('*').eq('terbit',true))]);
+ const[khatib,teks,info,uang,rek,qris]=await Promise.all([q(db.from('khatib').select('*').eq('tanggal',tanggal)),q(db.from('laporan_jumat_teks').select('*')),q(db.from('announcements').select('judul,isi,tanggal').eq('terbit',true).gte('tanggal',dari).lte('tanggal',tanggal).order('tanggal')),uangJumat(dari,sampai).catch(()=>null),q(db.from('rekening_donasi').select('*').eq('terbit',true).order('id')),q(db.from('rekening_donasi').select('atas_nama,qris').eq('terbit',true).eq('kode','operasional'))]);
  const kurang=[!khatib[0]&&'nama khatib belum diisi',khatib[0]&&!khatib[0].tema&&'tema khutbah masih kosong',!uang&&'laporan keuangan pekan ini belum tersedia',sampai>=hariIni()&&'pekan keuangan belum selesai (sampai Kamis '+tglP(sampai)+')'].filter(Boolean);
  if(!window.jspdf)await muatPdf();
- const[logo,gambarQris]=await Promise.all([muatGambar('logo.png'),qris[0]?muatGambar(urlQris(qris[0])):null]);
+ const[logo,gambarQris]=await Promise.all([muatGambar('logo.png'),qris[0]?.qris?muatGambar(urlQris({berkas:qris[0].qris})):null]);
  return{kurang,blob:pdfJumat({tanggal,khatib:khatib[0],teks:teks[0]||{},info,uang,dari,sampai,catatan,logo,rek,qris:qris[0],gambarQris})}}
 
 async function pratinjauJumat(tanggal,catatan){

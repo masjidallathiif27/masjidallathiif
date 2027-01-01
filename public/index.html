@@ -335,13 +335,15 @@ input[type=checkbox]{accent-color:var(--blue)}
 #p-salingbantu form{max-width:none}
 .waktu{background:linear-gradient(160deg,#0f4636,#072a20);color:#f6f3ea;text-align:center;padding:34px 0 38px}
 .waktu .wrap{padding:0 16px}.waktu [hidden]{display:none!important}
-.waktu h2{color:#fff;margin:0 0 6px}.waktu .wk-tgl{color:#a9c4ba;margin:0 0 16px}.waktu .mute{color:#a9c4ba}
+.waktu h2{color:#fff;margin:0 0 6px}.waktu .wk-tgl{color:#a9c4ba;margin:0 auto 16px;max-width:none}.waktu p.small{max-width:none}.waktu .mute{color:#a9c4ba}
 .wk-mundur{display:inline-flex;flex-direction:column;border:1px solid rgba(231,199,122,.45);border-radius:18px;padding:12px 34px;margin-bottom:18px}.wk-mundur span{font-size:14px;color:#a9c4ba}.wk-mundur b{font-size:clamp(34px,8vw,54px);color:#e7c77a;font-variant-numeric:tabular-nums;line-height:1.15}
-.wk-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:34px}.wk-grid div{border:1px solid rgba(231,199,122,.28);background:rgba(255,255,255,.06);border-radius:14px;padding:12px 4px}.wk-grid small{display:block;color:#a9c4ba;font-size:13px}.wk-grid strong{font-size:22px;font-variant-numeric:tabular-nums}
+.wk-aksi{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.waktu .wk-tv{background:#e7c77a;color:#16261f}
+.wk-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:34px}.wk-grid div{border:1px solid rgba(231,199,122,.28);background:rgba(255,255,255,.06);border-radius:14px;padding:12px 4px}.wk-grid small{display:block;color:#a9c4ba;font-size:13px}.wk-grid strong{font-size:22px;font-variant-numeric:tabular-nums}
 .wk-grid .aktif{background:linear-gradient(160deg,#e7c77a,#c99c3f);color:#16261f}.wk-grid .aktif small{color:#3a3520}
 .wk-besar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}.wk-besar article{border:1px solid rgba(231,199,122,.28);background:rgba(0,0,0,.22);border-radius:16px;padding:18px 14px}.wk-besar article>b{display:block;font-size:42px;color:#e7c77a;line-height:1.1}.wk-besar em{display:block;font-style:normal;font-size:13px;color:#f6f3ea;font-weight:500}.wk-besar h3{color:#fff;font-size:17px;margin:10px 0 4px}.wk-besar p{margin:0;font-size:13px;color:#a9c4ba}.wk-besar .wk-ket{margin-top:8px}
 .waktu .btn.ghost{color:#e7c77a;border-color:#e7c77a;background:transparent;cursor:pointer}
-@media(max-width:700px){.wk-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.wk-grid{grid-template-columns:repeat(4,1fr)}}
+.rk{padding:14px 0;border-top:1px solid var(--line)}.rk .no{font-size:22px;font-weight:600;overflow-wrap:anywhere}.rk img{display:block;width:100%;max-width:220px;height:auto;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line);margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -351,7 +353,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <nav class="nav" id="nav">
 <div class="dd" id="dd"><button type="button" class="ddb" id="ddBtn" aria-expanded="false" aria-controls="ddp" data-g="profil">Profile<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
 <div class="ddp" id="ddp"><a href="#sejarah">Sejarah</a><a href="#visi">Visi</a><a href="#misi">Misi</a><a href="#kepengurusan">Kepengurusan</a><a href="#bidang">Bidang</a></div></div>
-<a href="#kegiatan" data-g="kegiatan">Kegiatan</a><a href="#layanan" data-g="layanan">Layanan</a><a href="#ramadhan" data-g="ramadhan">Ramadhan</a><a href="#qurban" data-g="qurban">Qurban</a><a href="#media" data-g="media">Media</a><a class="cta" href="#donasi" data-g="donasi">Donasi</a>
+<a href="#kegiatan" data-g="kegiatan">Kegiatan</a><a href="#layanan" data-g="layanan">Layanan</a><a href="#ramadhan" data-g="ramadhan">Ramadhan</a><a href="#qurban" data-g="qurban">Qurban</a><a href="#media" data-g="media">Media</a><a class="cta" href="#donasi" data-g="donasi">Donasi</a><a href="tv.html" data-tv>📺 Layar TV</a>
 </nav></div></header>
 
 <main>
@@ -486,6 +488,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 </div></section>
 
 <section class="page band" id="p-salingbantu" hidden><div class="wrap">
+<div class="card" id="rekBankInfaq" style="margin-bottom:20px"></div>
 <h2>Al Lathiif Saling Bantu</h2>
 <p class="mute">Qordul Hasan (Pinjaman Baik) untuk pelaku UMKM. Pinjaman Rp500 ribu, Rp1 juta, Rp1,5 juta, atau Rp2 juta, dikembalikan dalam 10 kali cicilan setiap pekan. Disetujui Koordinator Bank Infaq.</p>
 <div class="card"><h3>1. Unduh, isi, dan tanda tangani</h3><p><a href="formulir/surat-pengajuan-pinjaman.pdf" download>Surat Pengajuan Pinjaman</a><br><a href="formulir/surat-niat-infaq.pdf" download>Surat Niat Infaq Sukarela</a><br><a href="formulir/surat-pernyataan-muqtaridh.pdf" download>Surat Pernyataan Muqtaridh</a></p><p class="small mute" style="margin:0">Infaq sukarela, bukan kewajiban.</p></div>
@@ -609,6 +612,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 <div><h1>Donasi dan ZISWAF</h1><p>Pilih kategori agar dana tercatat di pos yang tepat. Setelah transfer, isi konfirmasi; bendahara memverifikasi lalu mengabari Anda. Sedekah makanan, minuman, dan jasa juga bisa: pilih kategori Sedekah.</p>
 <form id="fDon">
 <label for="donCat">Kategori<select id="donCat"></select></label>
+<div id="donRek" aria-live="polite"></div>
 <div id="sdk" hidden style="display:grid;gap:14px">
 <fieldset><legend>Bentuk sedekah</legend><div class="pil" id="sdkK"></div></fieldset>
 <label for="sdkU">Untuk<select id="sdkU"><option>Iftar Ramadhan</option><option>Sahur Ramadhan</option><option>Iftar Shaum Sunnah</option><option>Umum</option></select></label>
@@ -774,7 +778,7 @@ function setJad(rows){JAD=rows.sort((a,b)=>(a.hari+6)%7-(b.hari+6)%7||a.mulai.lo
 const MITRA=['Markaz Ilmu','Soul Sister'];
 const kolab=()=>ACTS.filter(a=>a.cat==='Kolaborasi');
 const POS=['Operasional rutin','Zakat','Wakaf','Pelayanan jemaah','Bank infaq','Unit usaha wakaf produktif'];
-const ZIS=[['Zakat fitrah','Zakat'],['Zakat maal','Zakat'],['Zakat perdagangan','Zakat'],['Infaq','Bank infaq'],['Sedekah','Pelayanan jemaah'],['Wakaf','Wakaf'],['Fidyah','Zakat'],['Operasional masjid','Operasional rutin']];
+const ZIS=[['Zakat fitrah','Zakat','zakat'],['Zakat maal','Zakat','zakat'],['Zakat perdagangan','Zakat','zakat'],['Fidyah','Zakat','zakat'],['Infaq','Operasional rutin','operasional'],['Sedekah','Operasional rutin','operasional'],['Operasional Rutin Masjid','Operasional rutin','operasional'],['Wakaf','Wakaf','wakaf'],['Pelayanan Jemaah','Pelayanan jemaah','pelayanan'],['Wakaf Dana Abadi Bank Infaq (Qordul Hasan)','Bank infaq','bank-infaq']];
 const ROLES={'Super Admin':['dash','agenda','ruang','keu','ramadan','itikaf','peserta','param','audit'],'Ketua DKM':['dash','agenda','ruang','keu','ramadan','audit'],'Sekretariat':['dash','agenda','ruang','peserta'],'Bendahara':['dash','keu'],'Panitia Ramadan':['dash','ramadan','itikaf','peserta'],'Admin Konten':['dash','agenda'],'Pengawas':['dash','keu','audit']};
 const MENU={dash:'Dashboard',agenda:'Kegiatan & publikasi',ruang:'Ploting ruangan',keu:'Keuangan',ramadan:'Tarawih & konsumsi',itikaf:'Check-in itikaf',peserta:'Pendaftar',param:'Parameter kalkulator',audit:'Audit log'};
 const ROOMS=['Ruang utama','Ruang kajian lantai 2','Ruang akhwat','Ruang anak'];
@@ -851,11 +855,15 @@ $('#donCat').innerHTML=ZIS.map(z=>`<option>${z[0]}</option>`).join('');
 function renderChips(){$('#homeChips').innerHTML=kolab().map(a=>`<a href="#acara-${slug(a.name)}">${esc(a.name)}</a>`).join('');$('#homeCalc').textContent=ZP?rp(4*ZP.fitrah):'-';$('#homeCalcKet').textContent='Zakat fitrah, 4 jiwa'+(ZP&&!ZP.disahkan?' (contoh)':'')}
 /* rekening dibaca dari rekening_donasi; hanya yang sudah disahkan ketua di web admin yang terkirim ke situs */
 let REK=null,rekMsg='Memuat rekening...';
+const urlQ=f=>f.includes('/')?f:db.storage.from('qris').getPublicUrl(f).data.publicUrl;
+const kartuRek=(r,i)=>`<div class="rk"><div class="small mute">${esc(r.peruntukan||'')}</div><div class="small">${esc(r.bank)}</div><div class="no">${esc(r.nomor)}</div><div class="small">a.n. ${esc(r.atas_nama)}</div><button type="button" class="btn ghost" data-salin="${esc(r.nomor.replace(/\D/g,''))}">Salin nomor</button>${r.qris?`<img src="${esc(urlQ(r.qris))}" alt="QRIS ${esc(r.atas_nama)}" loading="lazy" width="600" height="600">`:''}</div>`;
+function rekKategori(){const k=ZIS.find(z=>z[0]===$('#donCat').value)?.[2],r=REK?.find(x=>x.kode===k);$('#donRek').innerHTML=r?'<div class="card" style="background:var(--bg)"><b>Transfer atau pindai QRIS ini</b>'+kartuRek(r)+'</div>':'';
+ const b=document.getElementById('rekBankInfaq');if(b){const w=REK?.find(x=>x.kode==='bank-infaq');b.innerHTML=w?'<h3>Wakaf Dana Abadi Bank Infaq</h3>'+kartuRek(w):''}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-salin]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.salin);toast('Nomor rekening disalin.')}catch{toast('Tidak bisa menyalin, catat nomornya.')}});
 function renderRek(){
- $('#rek').innerHTML=REK?.length?REK.map((r,i)=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="small mute">${esc(r.bank)}${r.peruntukan?' · '+esc(r.peruntukan):''}</div><div style="font-size:22px;font-weight:600;overflow-wrap:anywhere">${esc(r.nomor)}</div><div class="small">a.n. ${esc(r.atas_nama)}</div><button type="button" class="btn ghost" style="margin-top:8px" data-rek="${i}">Salin nomor</button></div>`).join('')+'<p class="small mute" style="margin:0">Pastikan nama penerima di aplikasi bank Anda sama dengan yang tertulis di sini sebelum transfer.</p>'
+ $('#rek').innerHTML=REK?.length?REK.map(kartuRek).join('')
   :`<p class="small">${REK?'Rekening donasi belum ditetapkan. Mohon jangan transfer dulu.':rekMsg}</p>`;
- $('#footRek').textContent=REK?(REK.length?'Donasi hanya melalui rekening yang tertulis di halaman Donasi situs ini.':'Rekening donasi belum ditetapkan; mohon jangan transfer dulu.'):''}
-$('#rek').addEventListener('click',async e=>{const b=e.target.closest('[data-rek]');if(!b)return;try{await navigator.clipboard.writeText(REK[b.dataset.rek].nomor.replace(/\D/g,''));toast('Nomor rekening disalin.')}catch{toast('Tidak bisa menyalin otomatis. Salin nomornya secara manual.')}});
+ rekKategori();$('#footRek').textContent=REK?(REK.length?'Donasi hanya melalui rekening yang tertulis di halaman Donasi situs ini.':'Rekening donasi belum ditetapkan; mohon jangan transfer dulu.'):''}
 /* WhatsApp bendahara dari kontak_bendahara; null = belum diisi, disembunyikan, atau gagal dimuat */
 let KB=null,donRef='';
 const waTampil=n=>'0'+n.slice(2).replace(/^(\d{3})(\d{4})(\d+)$/,'$1-$2-$3');
@@ -909,8 +917,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bl],[data-
 function wajibUtama(){const m=multiAktif()&&JPL.size>0;for(const i of['#sdkN','#sdkJ']){const x=$(i);if(x){if(x.dataset.w===undefined)x.dataset.w=x.required?'1':'';x.required=!m&&x.dataset.w==='1'}}}
 document.addEventListener('input',e=>{const r=e.target.closest('.jpl');if(r&&e.target.dataset.f)JPL.get(r.dataset.t)[e.target.dataset.f]=e.target.value});
 $('#sdkU').addEventListener('change',()=>{multiSdk();wajibUtama()});
-$('#donCat').addEventListener('change',()=>{pilihKamp();renderSdk()});$('#sdkK').addEventListener('change',renderSdk);
-document.addEventListener('click',e=>{const a=e.target.closest('[data-sedekah]');if(!a)return;$('#donCat').value='Sedekah';$('#sdkU').value=a.dataset.sedekah;pilihKamp();renderSdk();multiSdk()});
+$('#donCat').addEventListener('change',()=>{pilihKamp();renderSdk();rekKategori()});$('#sdkK').addEventListener('change',renderSdk);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-sedekah]');if(!a)return;$('#donCat').value='Sedekah';$('#sdkU').value=a.dataset.sedekah;pilihKamp();renderSdk();rekKategori();multiSdk()});
 async function kirimBarang(k){const v=i=>$(i)?.value.trim()||'',n=v('#sdkN'),jn=v('#sdkJenis'),j=v('#sdkJ'),sat=k==='Makanan berat'?'porsi':k==='Jasa'?'orang':v('#sdkS');
  if(multiAktif()){if(!JPL.size)throw new Error('ketuk dulu tanggal di kalender');const untuk=$('#sdkU').value,jadwal=[...JPL.entries()].sort().map(([tanggal,x])=>({tanggal,jam:x.jam,barang:[k==='Makanan ringan'&&x.barang!==jn?jn:'',x.barang.trim()].filter(Boolean).join(': '),jumlah:x.jumlah,satuan:x.jumlah?sat:''}));
   const r=await rpc('kirim_sedekah_jadwal',{p:{kelompok:k,untuk,nama:v('#donName'),wa:v('#donWa'),catatan:v('#sdkC'),usaha:v('#sdkUs'),alamat:v('#sdkAl'),jadwal}});
@@ -920,7 +928,7 @@ async function kirimBarang(k){const v=i=>$(i)?.value.trim()||'',n=v('#sdkN'),jn=
  const barang=[jn,n].filter(Boolean).join(': '),untuk=$('#sdkU').value,r=await rpc('kirim_sedekah',{p:{kelompok:k,untuk,barang,jumlah:j,satuan:j?sat:'',tanggal:v('#sdkT'),jam:v('#sdkW'),nama:v('#donName'),wa:v('#donWa'),catatan:v('#sdkC'),usaha:v('#sdkUs'),alamat:v('#sdkAl')}});
  donRef='';delete $('#sdkB').dataset.k;$('#donOk').checked=false;renderSdk();
  $('#donOut').innerHTML=`<div class="result"><div class="small" style="color:#a1a1a6">Nomor sedekah</div><div class="big">${esc(r)}</div><p class="small" style="margin:10px 0 0">Terima kasih. ${esc(barang)}${j?`, ${(+j).toLocaleString('id-ID')} ${esc(sat)}`:''}${untuk==='Umum'?'':' untuk '+untuk}. Panitia akan menghubungi Anda lewat WhatsApp. Simpan nomor ini untuk cek status.</p></div>`;$('#donOut').scrollIntoView({block:'center'})}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-kamp]');if(!a)return;const k=KP.find(x=>x.id===+a.dataset.kamp);if(posKat()!==k.pos)$('#donCat').value=ZIS.find(z=>z[1]===k.pos)[0];pilihKamp(k.id);if(!$('#p-donasi').hidden){e.preventDefault();$('#donAmt').focus()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-kamp]');if(!a)return;const k=KP.find(x=>x.id===+a.dataset.kamp);if(posKat()!==k.pos){const z=ZIS.find(z=>z[1]===k.pos);if(z){$('#donCat').value=z[0];rekKategori()}}pilihKamp(k.id);if(!$('#p-donasi').hidden){e.preventDefault();$('#donAmt').focus()}});
 function renderCamps(){const h=KP?.length?KP.map(k=>{const pc=Math.floor(k.terkumpul/k.target*100);return`<div style="padding:14px 0;border-top:1px solid var(--line)"><b>${esc(k.nama)}</b>${k.keterangan?`<p class="small mute" style="margin:4px 0 0">${esc(k.keterangan)}</p>`:''}<div class="bar" style="margin:10px 0 6px" role="progressbar" aria-label="${esc(k.nama)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,pc)}"><i style="width:${Math.min(100,pc)}%"></i></div><div class="small">${rp(k.terkumpul)} dari ${rp(k.target)} (${pc}%)</div>${k.selesai?`<div class="small mute">Sampai ${tgl0(k.selesai).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div>`:''}${ZIS.some(z=>z[1]===k.pos)?`<a class="btn ghost" style="margin-top:10px" href="#donasi" data-kamp="${k.id}">Donasi untuk ini</a>`:''}</div>`}):null;
  const kosong=`<p class="small" style="margin-top:12px">${KP?'Belum ada kampanye aktif.':kpMsg}</p>`;
  $('#camps').innerHTML=h?h.slice(0,2).join(''):kosong;$('#camps2').innerHTML=h?h.join('')+'<p class="small mute" style="margin:0">Dana dihitung setelah diverifikasi bendahara dan disetujui ketua DKM.</p>':kosong}
@@ -985,7 +993,7 @@ const MLM=Array.from({length:10},(_,i)=>21+i),mDate=m=>rDate(m-2),iPilih=new Set
 const iF=n=>$('#fItk').elements[n].value,lewat=m=>mDate(m)<today0();
 async function muatItk(){try{if(!db)throw new Error('offline');const{data,error}=await db.from('itikaf_pengaturan').select('buka,disahkan,syarat').maybeSingle();if(error)throw error;if(!data)throw new Error('pengaturan itikaf kosong');IK=data}
  catch(e){console.warn(e);IK=null}renderItk()}
-async function muatQris(){try{const{data,error}=await db.from('qris_donasi').select('berkas,atas_nama,pos').eq('terbit',true).maybeSingle();if(error)throw error;QR=data}catch(e){console.warn(e)}}
+async function muatQris(){try{const{data,error}=await db.from('rekening_donasi').select('qris,atas_nama').eq('terbit',true).eq('kode','operasional').limit(1);if(error)throw error;QR=data[0]?.qris?{berkas:data[0].qris,atas_nama:data[0].atas_nama,pos:'Operasional rutin'}:null}catch(e){console.warn(e)}}
 const malamItk=()=>iF('mode')==='semua'?MLM.filter(m=>!lewat(m)):MLM.filter(m=>iPilih.has(m));
 const isiMalam=m=>{const l=RJ.filter(r=>r.tanggal===ymd(mDate(m))),s=(re,k)=>[...new Set(l.filter(r=>re.test(r.program)).map(r=>r[k]).filter(Boolean))].join(', ')||susul;
  return`<dl><dt>Kajian Muhasabah</dt><dd>${esc(s(/muhasabah/i,'pengisi'))}</dd><dt>Imam Tarawih</dt><dd>${esc(s(/tarawih|taraweh/i,'imam'))}</dd><dt>Imam Qiyamulail</dt><dd>${esc(s(/qiyam/i,'imam'))}</dd></dl>`};
@@ -1029,7 +1037,7 @@ async function tiketItk(k,ref,baris=[]){k.innerHTML='<p class="small mute">Menyi
  catch(e){console.warn(e);k.innerHTML=`<p class="small">Barcode belum bisa ditampilkan. Tunjukkan nomor <b>${esc(ref)}</b> saat check-in.</p>`}}
 /* sesudah reservasi: barcode, lalu tawaran donasi yang sukarela */
 function hasilItk(h){$('#itkIsi').hidden=true;const mlm=h.ml.length===10?'Semua 10 malam':'Malam ke-'+h.ml.join(', ');$('#itkHasil').innerHTML=`<h1>Reservasi berhasil</h1><p>Simpan barcode ini dan tunjukkan ke panitia saat datang pertama kali, malam ke-${h.ml[0]}, ${fmtD(mDate(h.ml[0]))}. Satu barcode berlaku untuk ${h.n>1?'semua '+h.n+' orang dalam reservasi ini':'reservasi ini'}.</p><div id="itkTiket"></div><p class="small mute" style="margin-top:14px">Barcode hilang? Buka <a href="#daftar">Cek status</a> dan masukkan nomor ${esc(h.r)}.</p>
- <div class="card" style="margin-top:20px"><h3>Ingin ikut mendukung Program Ramadhan?</h3><p class="small mute">Sukarela. Reservasi Anda sudah tercatat, berdonasi atau tidak.</p>${QR?(()=>{const u=db.storage.from('qris').getPublicUrl(QR.berkas).data.publicUrl;return`<img src="${esc(u)}" alt="QRIS donasi atas nama ${esc(QR.atas_nama)}" style="display:block;width:min(100%,300px);background:#fff;border-radius:14px;margin:0 auto 10px"><p class="small" style="text-align:center;margin:0 auto 6px">a.n. <b>${esc(QR.atas_nama)}</b><br><span class="mute">Pastikan nama ini muncul di aplikasi sebelum membayar.</span></p><p style="text-align:center;margin:0 auto 14px"><a class="btn sm ghost" href="${esc(u)}?download=qris-masjid-al-lathiif.png">Simpan gambar QRIS</a></p>
+ <div class="card" style="margin-top:20px"><h3>Ingin ikut mendukung Program Ramadhan?</h3><p class="small mute">Sukarela. Reservasi Anda sudah tercatat, berdonasi atau tidak.</p>${QR?(()=>{const u=urlQ(QR.berkas);return`<img src="${esc(u)}" alt="QRIS donasi atas nama ${esc(QR.atas_nama)}" style="display:block;width:min(100%,300px);background:#fff;border-radius:14px;margin:0 auto 10px"><p class="small" style="text-align:center;margin:0 auto 6px">a.n. <b>${esc(QR.atas_nama)}</b><br><span class="mute">Pastikan nama ini muncul di aplikasi sebelum membayar.</span></p><p style="text-align:center;margin:0 auto 14px"><a class="btn sm ghost" href="${esc(u)}?download=qris-masjid-al-lathiif.png">Simpan gambar QRIS</a></p>
  <form id="fItkDon"><label for="itkDon">Sudah berdonasi? Tulis nominalnya supaya dicatat bendahara (Rp)<input id="itkDon" inputmode="numeric" required placeholder="100000"></label><button class="btn">Kabari bendahara</button></form>`})():'<p class="small">QRIS donasi menyusul.</p><a class="btn ghost" href="#donasi">Cara donasi lainnya</a>'}</div>
  <p style="margin-top:20px"><button type="button" class="btn ghost" id="itkLagi">Buat reservasi lain</button></p>`;
  tiketItk($('#itkTiket'),h.r,[h.nama+(h.n>1?` dan ${h.n-1} orang lain`:''),h.tipe,mlm]);
@@ -1219,7 +1227,7 @@ muatItk();muatQris();muatKamp();muatLap();
  catch(e){console.warn(e);h='<p class="mute">Daftar bidang belum bisa dimuat. Coba muat ulang halaman.</p>'}$('#bidang').innerHTML=h})();
 rpc('struktur_publik').then(renderOrg).catch(e=>{console.warn(e);$('#org').innerHTML='<p class="mute">Susunan pengurus belum bisa dimuat. Coba muat ulang halaman.</p>'});
 (async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('kontak_bendahara').select('nomor,nama').eq('tampil',true).maybeSingle();if(error)throw error;KB=data}catch(e){console.warn(e)}renderKB()})();
-(async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('rekening_donasi').select('id,bank,nomor,atas_nama,peruntukan').eq('terbit',true).order('id');if(error)throw error;REK=data}
+(async()=>{try{if(!db)throw new Error('offline');const{data,error}=await db.from('rekening_donasi').select('id,bank,nomor,atas_nama,peruntukan,kode,qris').eq('terbit',true).order('id');if(error)throw error;REK=data}
  catch(e){console.warn(e);rekMsg='Rekening belum bisa dimuat. Coba muat ulang halaman, dan jangan transfer dulu.'}renderRek()})();
 (async()=>{try{if(!db)throw new Error('offline');const hitung=muatQN(),{data,error}=await db.from('qurban_pilihan').select('*').eq('terbit',true).order('id');await hitung;if(error)throw error;QP=data;qMsg=''}
  catch(e){console.warn(e);qMsg='Harga belum bisa dimuat. Coba muat ulang halaman.'}renderQurban()})();
