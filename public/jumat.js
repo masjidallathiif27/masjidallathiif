@@ -25,7 +25,7 @@ function pdfJumat({tanggal,khatib:k,teks,info,uang,dari,sampai}){
  const judul=t=>{ruang(16);y+=3;huruf(11,true);D.setTextColor(33,79,65);D.text(aman(t).toUpperCase(),K,y);y+=2;D.setDrawColor(33,79,65);D.line(K,y,R,y);y+=5};
  const baris=(a,b,tebal)=>{huruf(9.5,tebal);const s=D.splitTextToSize(aman(a),L-45);ruang(s.length*4.4+1);huruf(9.5,tebal);D.text(s,K,y);D.text(aman(b),R,y,{align:'right'});y+=s.length*4.4+.8};
  huruf(15,true);D.text("LAPORAN JUM'AT",105,y,{align:'center'});y+=6;huruf(11,true);D.text('DKM Masjid Al Lathiif',105,y,{align:'center'});y+=5.5;
- huruf(10);D.text(aman([window.HIJRI(tanggal),tglP(tanggal),k?.adzan&&'Adzan '+k.adzan.slice(0,5)].filter(Boolean).join('  /  ')),105,y,{align:'center'});y+=5;
+ huruf(10);D.text(aman([window.HIJRI(tanggal),tglP(tanggal),'Adzan '+(k?.adzan?.slice(0,5)||window.DZUHUR(tanggal))].filter(Boolean).join('  /  ')),105,y,{align:'center'});y+=5;
  judul('Imam dan Khatib');
  for(const[l,v]of[['Imam dan Khatib',k?.nama||'Menyusul'],['Profil singkat',k?.profil],['Tema khutbah',k?.tema]]){huruf(10);const s=D.splitTextToSize(aman(v||'-'),L-46);ruang(s.length*4.6+1);huruf(10,true);D.text(l,K,y);D.text(':',K+40,y);huruf(10);D.text(s,K+45,y);y+=s.length*4.6+1}
  if(teks.sebelum){judul('Sebelum melanjutkan informasi');para(teks.sebelum)}
