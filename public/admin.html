@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f8fafc;--card:#fff;--ink:#0f172a;--teks:#334155;--mute:#64748b;--line:#e2e8f0;--tepi:#cbd5e1;--hijau:#2b4a3c;--hijau2:#20392e;--muda:#edf3ef}
+:root{color-scheme:light;--bg:#f8fafc;--card:#fff;--ink:#0f172a;--teks:#334155;--mute:#64748b;--line:#e2e8f0;--tepi:#cbd5e1;--hijau:#2b4a3c;--hijau2:#20392e;--muda:#edf3ef;--aksen:#2b4a3c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--teks);font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--hijau)}
@@ -98,7 +98,50 @@ td:first-child{color:var(--ink);font-weight:500}
 .mx{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff}.mx table{border-collapse:separate;border-spacing:0;font-size:12px;width:max-content}.mx th,.mx td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:4px 7px;text-align:right;white-space:nowrap}.mx thead th{position:sticky;top:0;background:var(--hijau);color:#fff;text-align:center;z-index:2}.mx .nm{position:sticky;left:0;background:#fff;text-align:left;max-width:190px;overflow:hidden;text-overflow:ellipsis;z-index:1}.mx thead .nm{background:var(--hijau);z-index:3}.mx tr.grup td{background:var(--muda);font-weight:600;text-align:left}.mx tr.sub td{font-weight:600;background:#f8fafc}.mx tr.grand td{font-weight:700;background:#e4efe8}.mx td.kurang{color:#b42318}.mx td.tunggu{color:#8a5a00}.mx .tot{font-weight:700}
 .tb{display:grid;grid-template-columns:minmax(120px,1fr) 2fr auto;gap:8px;align-items:center;margin:4px 0}.tb i{display:block;height:10px;background:#2a78d6;border-radius:0 4px 4px 0;min-width:2px}
 @media print{body.cetak-mx *{visibility:hidden}body.cetak-mx .mx,body.cetak-mx .mx *{visibility:visible}body.cetak-mx .mx{position:absolute;left:0;top:0;max-height:none;overflow:visible;border:0}body.cetak-mx .mx .nm,body.cetak-mx .mx thead th{position:static}}
+
+/* menu berkelompok, checklist, tugas */
+.merek{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.publik{display:inline-block;margin-top:10px;font-weight:600;font-size:14px;text-decoration:none;color:var(--aksen)}
+#ciut{border:0;background:none;color:var(--mute);font-size:20px;padding:0 6px}
+nav{gap:10px}
+.grup{border:1px solid var(--line);border-radius:12px;padding:4px}
+.grup summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:7px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.grup summary::-webkit-details-marker{display:none}.grup summary::after{content:'▾';color:var(--mute)}.grup:not([open]) summary::after{content:'▸'}
+.grup button{width:100%}
+.kaki button{width:100%;padding:9px 12px;display:flex;justify-content:space-between}
+.kaki small{color:var(--mute);overflow-wrap:anywhere}
+@media(min-width:861px){aside{overflow:hidden}aside nav{flex:1;min-height:0;overflow-y:auto;align-content:start;grid-auto-rows:max-content;margin:0 -4px;padding:0 4px}.kaki{border-top:1px solid var(--line);gap:8px}}
+@media(min-width:861px){#app.ciut{grid-template-columns:minmax(0,1fr)}#app.ciut aside{display:none}#app.ciut .atas{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}}
+@media(max-width:860px){aside .merek{display:flex;padding:8px 8px 12px}aside .merek img{display:none}#ciut{display:none}}
+h3{font-size:13px;color:var(--ink);margin:14px 0 6px}
+.acara{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.acara summary{cursor:pointer}.acara summary b{color:var(--ink);font-size:15px;margin-right:8px}
+.maju{display:flex;gap:10px;align-items:center;margin-top:8px}.maju>div{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.maju i{display:block;height:100%;background:#10b981}
+.butir{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+.butir label{display:flex;gap:10px;align-items:center;flex:1;font-weight:400}.butir label input{width:18px;flex:none}.butir.beres span{text-decoration:line-through;color:var(--mute)}
+.papan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}
+.papan section{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}.papan h3{margin-top:0}
+.tugas{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;gap:6px;justify-items:start}.tugas b{color:var(--ink)}.tugas p{margin:0;white-space:pre-line}.lewat{color:#dc2626;font-weight:600}
+/* mode malam */
+@media screen{
+:root[data-tema=gelap]{color-scheme:dark;--bg:#0f172a;--card:#131c2e;--ink:#f1f5f9;--teks:#cbd5e1;--mute:#94a3b8;--line:#243049;--tepi:#334155;--hijau:#2f7256;--hijau2:#275f48;--muda:#12352f;--aksen:#34d399}
+[data-tema=gelap] a{color:var(--aksen)}
+[data-tema=gelap] a.p-btn{color:#fff}
+[data-tema=gelap] nav button[aria-pressed=true],[data-tema=gelap] nav button[aria-pressed=true] svg{color:var(--aksen)}
+[data-tema=gelap] img[src="logo.png"]{filter:brightness(0) invert(1)}
+[data-tema=gelap] #msg{background:#334155}
+[data-tema=gelap] .cip{background:#243049;color:#cbd5e1}
+[data-tema=gelap] .cip.ok,[data-tema=gelap] a.wa{background:#12352f;color:#6ee7b7}
+[data-tema=gelap] .cip.tunggu{background:#3b2f0e;color:#fcd34d}
+[data-tema=gelap] .cip.biru{background:#172c4d;color:#93c5fd}
+[data-tema=gelap] .cip.tolak{background:#43201d;color:#fca5a5}
+[data-tema=gelap] .hasil.masuk{background:#12352f}[data-tema=gelap] .hasil.awas{background:#3b2f0e}[data-tema=gelap] .hasil.tolak{background:#43201d}
+[data-tema=gelap] .mx,[data-tema=gelap] .mx .nm,[data-tema=gelap] .k-kpi div,[data-tema=gelap] .k-box{background:var(--card)}
+[data-tema=gelap] .mx thead .nm{background:var(--hijau)}
+[data-tema=gelap] :is(.k-kpi,.k-box,.k-isi) :is(b,h3,h4,td,li,p){color:var(--ink)}
+}
 </style>
+<script>try{if(localStorage.getItem('tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch{}</script>
 </head>
 <body>
 <form id="login">
@@ -109,9 +152,9 @@ td:first-child{color:var(--ink);font-weight:500}
 </form>
 <div id="app" hidden>
 <div class="atas"><img src="logo.png" alt="Al Lathiif" width="97" height="24"><button type="button" id="menu" aria-expanded="false" aria-controls="samping">Menu</button></div>
-<aside id="samping"><div class="merek"><img src="logo.png" alt="Al Lathiif" width="97" height="24"><span>Web admin</span></div>
+<aside id="samping"><div class="merek"><div><img src="logo.png" alt="Al Lathiif" width="97" height="24"><span>Web admin</span><a class="publik" href="https://masjid-al-lathiif.vercel.app/" target="_blank" rel="noopener">Buka Link Publik ↗</a></div><button type="button" id="ciut" aria-label="Sembunyikan menu">«</button></div>
 <nav id="tabs" aria-label="Menu admin"></nav>
-<div class="kaki"><span id="who"></span><div><a href="./">Lihat web</a><button id="out" class="s" hidden>Keluar</button></div></div></aside>
+<div class="kaki"><span id="who"></span><small id="surel"></small><button type="button" id="tema"></button><button type="button" id="out" hidden>Keluar</button></div></aside>
 <main><h1 id="judul"></h1><div id="view"></div></main>
 </div>
 <div id="msg" role="status"></div>
@@ -119,6 +162,7 @@ td:first-child{color:var(--ink);font-weight:500}
 <script src="keuangan.js"></script>
 <script src="hijri.js"></script>
 <script src="jumat.js"></script>
+<script src="tugas.js"></script>
 <script>
 const db=supabase.createClient('https://bnxbfnsojlouzxsmckuy.supabase.co','sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr');
 const $=s=>document.querySelector(s);
@@ -134,12 +178,12 @@ const STATUS={pending:'Menunggu',verified:'Diverifikasi',approved:'Disetujui',re
 const CIP={draft:['Draft','tunggu'],pending:['Menunggu','tunggu'],verified:['Diverifikasi','biru'],approved:['Disetujui','ok'],confirmed:['Terkonfirmasi','ok'],received:['Sudah diterima','ok'],posted:['Dibukukan','ok'],rejected:['Ditolak','tolak'],menunggu:['Menunggu diperiksa','tunggu'],diterima:['Diterima bendahara','biru'],disetujui:['Disetujui ketua','ok'],ditolak:['Ditolak','tolak'],aktif:['Aktif','biru'],selesai:['Selesai','ok']};
 const cip=s=>el('span',{class:'cip '+CIP[s][1]},CIP[s][0]);
 const BENTUK={utama:'Kajian / acara utama',halaqah:'Halaqah kecil'};
-const IKON={banding:'M7 20V8M11 20V4M15 20V11M19 20V7M3 20h18',kalkulasi:'M3 5h18v14H3zM3 10h18M9 5v14M15 5v14',trensdk:'M4 20V10M10 20V4M16 20v-7M22 20H2',ziswaf:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',analitik:'M4 19h16M5 15l4-5 4 3 6-8',bulanan:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15h8',neraca:'M12 4v16M6 20h12M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z',rap:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',pinjaman:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9h4.500a1.500 1.500 0 0 1 0 3H9v5M9 9v3M9 14.500h4',kolab:'M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M14 14.500a6 6 0 0 1 8 5.500',halaqah:'M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v14',sop:'M6 3h9l4 4v14H6zM9 11l2 2 4-4M9 17h6',sedekah:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',cekin:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z',sandi:'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3','kas':'M4 8h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM4 8l10-4v4M16 14h1','pekan':'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7','keluar':'M4 7h16v11H4zM4 11h16M12 3v0M8 15h3M17 21l3-3-3-3','lapor':'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6','ringkas':'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z','jadwal':'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M8 17h6','daftar':'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 11l2 2 4-4','konten':'M4 10v4h3l8 4V6L7 10zM18.5 9.5a4 4 0 0 1 0 5','uang':'M3 6h18v12H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6.5 12h.01M17.5 12h.01','ruang':'M5 21V3h11v18M3 21h18M12.5 12h.01M16 7h3v14','ramadan':'M19.5 14.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 9.5 10.5z','qurban':'M4 9l3 2h10l3-2M7 11v4a5 5 0 0 0 10 0v-4M7 11C5 9 5 6 6 4M17 11c2-2 2-5 1-7M10 16h4','dokumen':'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6','master':'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.300-8-3 3.600-3 8-3zM4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3','orang':'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4','audit':'M12 21a9 9 0 1 0-9-9M3 5v7h5M12 7v5l3 2'};
+const IKON={ceklis:'M9 4h6v3H9zM6 5H4v16h16V5h-2M8 13l2 2 4-4',tugas:'M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z',banding:'M7 20V8M11 20V4M15 20V11M19 20V7M3 20h18',kalkulasi:'M3 5h18v14H3zM3 10h18M9 5v14M15 5v14',trensdk:'M4 20V10M10 20V4M16 20v-7M22 20H2',ziswaf:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',analitik:'M4 19h16M5 15l4-5 4 3 6-8',bulanan:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15h8',neraca:'M12 4v16M6 20h12M4 8h16M7 8l-3 6h6zM17 8l-3 6h6z',rap:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',pinjaman:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9h4.500a1.500 1.500 0 0 1 0 3H9v5M9 9v3M9 14.500h4',kolab:'M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a6 6 0 0 1 12 0M14 14.500a6 6 0 0 1 8 5.500',halaqah:'M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v14',sop:'M6 3h9l4 4v14H6zM9 11l2 2 4-4M9 17h6',sedekah:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',cekin:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z',sandi:'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3','kas':'M4 8h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM4 8l10-4v4M16 14h1','pekan':'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7','keluar':'M4 7h16v11H4zM4 11h16M12 3v0M8 15h3M17 21l3-3-3-3','lapor':'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6','ringkas':'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z','jadwal':'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M8 17h6','daftar':'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 11l2 2 4-4','konten':'M4 10v4h3l8 4V6L7 10zM18.5 9.5a4 4 0 0 1 0 5','uang':'M3 6h18v12H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6.5 12h.01M17.5 12h.01','ruang':'M5 21V3h11v18M3 21h18M12.5 12h.01M16 7h3v14','ramadan':'M19.5 14.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 9.5 10.5z','qurban':'M4 9l3 2h10l3-2M7 11v4a5 5 0 0 0 10 0v-4M7 11C5 9 5 6 6 4M17 11c2-2 2-5 1-7M10 16h4','dokumen':'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6','master':'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.300-8-3 3.600-3 8-3zM4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3','orang':'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4','audit':'M12 21a9 9 0 1 0-9-9M3 5v7h5M12 7v5l3 2'};
 function ikon(k){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const[a,b]of Object.entries({width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))s.setAttribute(a,b);const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',IKON[k]);s.append(p);return s}
 let me,tab='ringkas',edit=null;
 const boleh=(...p)=>me.peran==='super'||p.includes(me.peran);
 const umum=()=>!['operasional','bankinfaq'].includes(me.peran);
-const TABS=[['ringkas','Ringkasan',umum],['daftar','Pendaftaran',()=>boleh('sekretariat','panitia')],['sedekah','Sedekah barang & jasa',()=>boleh('ketua','sekretariat','bendahara','panitia','pengawas')],['kalkulasi','Kalkulasi iftar & sahur',()=>boleh('ketua','sekretariat','bendahara','panitia','pengawas')],['banding','Banding Ramadhan',()=>boleh('ketua','sekretariat','bendahara','panitia','pengawas')],['trensdk','Analitik sedekah',()=>boleh('ketua','sekretariat','bendahara','panitia','pengawas')],['cekin','Check-in itikaf',()=>boleh('sekretariat','panitia')],['jadwal','Jadwal pekanan',()=>boleh('ketua','sekretariat','konten')],['konten','Pengumuman & khatib',()=>boleh('ketua','sekretariat','konten')],['ziswaf','Pembayaran ZISWAF Ramadhan',()=>boleh('ketua','bendahara','panitia','pengawas')],['uang','Keuangan ZISWAF',()=>boleh('ketua','bendahara','pengawas')],['keluar','Pengeluaran bendahara',()=>boleh('ketua','bendahara','pengawas')],['kas','Kas kecil',()=>boleh('ketua','bendahara','pengawas','operasional')],['lapor','Laporan keuangan',()=>boleh('ketua','bendahara','pengawas')],['analitik','Analitik',()=>boleh('ketua','bendahara','pengawas')],['bulanan','Laporan bulanan & pekanan',()=>boleh('ketua','bendahara','pengawas','sekretariat')],['neraca','Neraca saldo',()=>boleh('ketua','bendahara','pengawas')],['rap','RAP 2027–2032',()=>boleh('ketua','bendahara','pengawas')],['pekan','Laporan mingguan',()=>boleh('ketua','bendahara','pengawas','sekretariat')],['ruang','Peminjaman ruangan',()=>boleh('ketua','sekretariat')],['kolab','Reservasi kolaborasi',()=>boleh('ketua','sekretariat')],['halaqah','Halaqah & Liqo',()=>boleh('ketua','sekretariat')],['sop','SOP kegiatan',umum],['pinjaman','Pinjaman Saling Bantu',()=>boleh('bankinfaq','ketua')],['ramadan','Ramadan',umum],['qurban','Qurban',umum],['dokumen','Dokumen',umum],['master','Data masjid',umum],['orang','Pengurus',()=>boleh()],['audit','Riwayat',()=>boleh('ketua','pengawas')],['sandi','Ganti kata sandi',()=>true]];
+const TABS=[['ringkas','Ringkasan',umum],['ceklis','Checklist Acara',()=>boleh('ketua','sekretariat','bendahara','panitia','konten','operasional','pengawas')],['tugas','Tugas',()=>boleh('ketua','sekretariat','bendahara','panitia','konten','operasional','pengawas')],['daftar','Pendaftaran',()=>boleh('sekretariat','panitia')],['sedekah','Sedekah barang & jasa',()=>boleh('ketua','sekretariat','bendahara','panitia','pengawas')],['kalkulasi','Kalkulasi iftar & sahur',()=>boleh('ketua','sekretariat','bendahara','panitia','pengawas')],['banding','Banding Ramadhan',()=>boleh('ketua','sekretariat','bendahara','panitia','pengawas')],['trensdk','Analitik sedekah',()=>boleh('ketua','sekretariat','bendahara','panitia','pengawas')],['cekin','Check-in itikaf',()=>boleh('sekretariat','panitia')],['jadwal','Jadwal pekanan',()=>boleh('ketua','sekretariat','konten')],['konten','Pengumuman & khatib',()=>boleh('ketua','sekretariat','konten')],['ziswaf','Pembayaran ZISWAF Ramadhan',()=>boleh('ketua','bendahara','panitia','pengawas')],['uang','Keuangan ZISWAF',()=>boleh('ketua','bendahara','pengawas')],['keluar','Pengeluaran bendahara',()=>boleh('ketua','bendahara','pengawas')],['kas','Kas kecil',()=>boleh('ketua','bendahara','pengawas','operasional')],['lapor','Laporan keuangan',()=>boleh('ketua','bendahara','pengawas')],['analitik','Analitik',()=>boleh('ketua','bendahara','pengawas')],['bulanan','Laporan bulanan & pekanan',()=>boleh('ketua','bendahara','pengawas','sekretariat')],['neraca','Neraca saldo',()=>boleh('ketua','bendahara','pengawas')],['rap','RAP 2027–2032',()=>boleh('ketua','bendahara','pengawas')],['pekan','Laporan mingguan',()=>boleh('ketua','bendahara','pengawas','sekretariat')],['ruang','Peminjaman ruangan',()=>boleh('ketua','sekretariat')],['kolab','Reservasi kolaborasi',()=>boleh('ketua','sekretariat')],['halaqah','Halaqah & Liqo',()=>boleh('ketua','sekretariat')],['sop','SOP kegiatan',umum],['pinjaman','Pinjaman Saling Bantu',()=>boleh('bankinfaq','ketua')],['ramadan','Ramadan',umum],['qurban','Qurban',umum],['dokumen','Dokumen',umum],['master','Data masjid',umum],['orang','Pengurus',()=>boleh()],['audit','Riwayat',()=>boleh('ketua','pengawas')],['sandi','Ganti kata sandi',()=>true]];
 
 const GALAT={'23P01':'Jadwal ruangan bentrok dengan yang sudah disetujui','23505':'Data dengan nama atau kode yang sama sudah ada','23503':'Data ini masih dipakai oleh data lain','23502':'Ada isian wajib yang masih kosong','23514':'Isian tidak sesuai ketentuan (cek angka, jam, dan tautan)','42501':'Peran Anda tidak berhak melakukan ini'};
 async function q(p){const{data,error}=await p;if(error)throw new Error(GALAT[error.code]||error.message);return data}
@@ -340,7 +384,15 @@ function khatibBagian(k){
  return[el('h2',{},'Khatib Jumat'),f,h,
   table(['Tanggal','Khatib','Tema khutbah','Profil singkat','Aksi'],k.map(x=>[[x.tanggal,el('br'),el('span',{class:'mute'},window.HIJRI(x.tanggal)),el('br'),'Adzan '+(x.adzan?.slice(0,5)||window.DZUHUR(x.tanggal))],x.nama,x.tema||'-',x.profil||'-',
    [btn('Edit Khatib',async()=>{edit={t:'khatib',id:x.tanggal};await render();$('form[data-k=khatib]')?.scrollIntoView({block:'center'})}),btn('Hapus',()=>confirm('Hapus khatib '+x.nama+' tanggal '+x.tanggal+'?')&&act(()=>q(db.from('khatib').delete().eq('tanggal',x.tanggal).select())))]]))]}
+const GRUP=[['Utama',['ringkas','ceklis','tugas']],['Konten situs',['konten','jadwal','sop','dokumen','master']],['Operasional',['daftar','cekin','ruang','kolab','halaqah','pinjaman','qurban']],['Ramadhan & sedekah',['ramadan','ziswaf','sedekah','kalkulasi','banding','trensdk']],['Keuangan',['uang','keluar','kas','pekan','lapor','bulanan','analitik','neraca','rap']],['Pengaturan',['orang','audit','sandi']]];
+const simpan=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},ambil=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const tutupGrup=new Set((ambil('grupTutup')||'').split('|'));
+function menuGrup(){const boleh_=TABS.filter(t=>t[2]()),sisa=boleh_.filter(t=>!GRUP.some(g=>g[1].includes(t[0]))).map(t=>t[0]);
+ return[...GRUP,['Lainnya',sisa]].map(([nama,ks])=>{const isi=ks.map(k=>boleh_.find(t=>t[0]===k)).filter(Boolean);return isi.length&&el('details',{class:'grup',open:!tutupGrup.has(nama)||ks.includes(tab)},el('summary',{onclick:e=>{const o=!e.currentTarget.parentNode.open;o?tutupGrup.delete(nama):tutupGrup.add(nama);simpan('grupTutup',[...tutupGrup].join('|'))}},nama),
+  isi.map(([k,name])=>el('button',{type:'button','aria-pressed':String(k===tab),onclick:()=>{tab=k;edit=null;menuSet(false);scrollTo(0,0);render()}},ikon(k),name)))}).filter(Boolean)}
+const labelTema=()=>{const g=document.documentElement.dataset.tema==='gelap';$('#tema').textContent=g?'Mode Siang  ☀️':'Mode Malam  🌙'};
 const VIEW={
+ ceklis:()=>lihatCeklis(),tugas:()=>lihatTugas(),
  async banding(){const uangBoleh=boleh('ketua','bendahara','pengawas'),[d,tx,th,[r]]=await Promise.all([semua('sedekah_barang','id'),uangBoleh?semua('transactions','id'):[],semua('ramadan_tahun','hijriah'),semua('ramadan_pengaturan','id')]),l=dataSedekah(d,tx);
   const kelola=boleh('ketua','sekretariat','panitia')?[el('h2',{},'Daftar tahun Ramadhan'),el('p',{class:'mute'},'Tahun yang sedang berjalan tercatat otomatis dari menu Ramadan. Tambahkan tahun sebelumnya di sini kalau datanya ingin dibandingkan.'),
    table(['Tahun','1 Ramadhan',''],th.map(t=>[t.hijriah+' H',tglP(t.mulai),t.mulai===r?.mulai?'Sedang diatur':btn('Hapus',()=>confirm('Hapus '+t.hijriah+' H dari daftar? Data sedekahnya tidak ikut terhapus.')&&act(()=>q(db.from('ramadan_tahun').delete().eq('hijriah',t.hijriah).select())))])),
@@ -589,15 +641,17 @@ const menuSet=o=>{$('#samping').classList.toggle('buka',o);$('#menu').setAttribu
 /* tiap h2 memulai kartu baru */
 function kartu(nodes){const out=[];for(const n of nodes){if(n.tagName==='H2'||!out.length)out.push(el('section',{class:'kartu'}));out.at(-1).append(n)}return out}
 async function render(){const n=++seq,v=$('#view');$('#judul').textContent=TABS.find(t=>t[0]===tab)[1];
- $('#tabs').replaceChildren(...TABS.filter(t=>t[2]()).map(([k,name])=>el('button',{type:'button','aria-pressed':String(k===tab),onclick:()=>{tab=k;edit=null;menuSet(false);scrollTo(0,0);render()}},ikon(k),name)));
+ $('#tabs').replaceChildren(...menuGrup());
  try{const nodes=await VIEW[tab]();if(n===seq)v.replaceChildren(...kartu(nodes.filter(Boolean)))}catch(e){if(n===seq)v.replaceChildren(el('p',{},'Gagal memuat: '+e.message))}}
-function keluarTampilan(){me=null;akunBaru=null;pratinjau=null;tab='ringkas';edit=null;seq++;$('#app').hidden=true;$('#view').replaceChildren();$('#login').hidden=false;$('#out').hidden=true;$('#who').textContent=''}
+function keluarTampilan(){me=null;akunBaru=null;pratinjau=null;tab='ringkas';edit=null;seq++;$('#app').hidden=true;$('#view').replaceChildren();$('#login').hidden=false;$('#out').hidden=true;$('#who').textContent='';$('#surel').textContent=''}
 async function masuk(){const{data:{session}}=await db.auth.getSession();if(!session)return keluarTampilan();
  const{data,error}=await db.from('admins').select('*').eq('user_id',session.user.id).maybeSingle();
  if(error||!data){await db.auth.signOut();keluarTampilan();return say(error?'Gagal: '+error.message:'Akun ini belum terdaftar sebagai pengurus')}
- me=data;if(!umum())tab=me.peran==='bankinfaq'?'pinjaman':'kas';$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;$('#who').textContent=me.nama+' · '+PERAN[me.peran];render()}
+ me=data;if(!umum())tab=me.peran==='bankinfaq'?'pinjaman':'kas';$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;$('#who').textContent=me.nama+' · '+PERAN[me.peran];$('#surel').textContent=session.user.email||'';render()}
 $('#login').addEventListener('submit',async e=>{e.preventDefault();const{error}=await db.auth.signInWithPassword({email:$('#email').value,password:$('#pass').value});if(error)return say('Gagal masuk: email atau kata sandi salah');$('#pass').value='';$('#pass').type='password';masuk()});
-$('#menu').addEventListener('click',()=>menuSet(!$('#samping').classList.contains('buka')));
+$('#menu').addEventListener('click',()=>{if($('#app').classList.contains('ciut'))return $('#app').classList.remove('ciut');menuSet(!$('#samping').classList.contains('buka'));scrollTo(0,0)});
+$('#ciut').addEventListener('click',()=>$('#app').classList.add('ciut'));
+$('#tema').addEventListener('click',()=>{const d=document.documentElement,g=d.dataset.tema!=='gelap';if(g)d.dataset.tema='gelap';else delete d.dataset.tema;simpan('tema',g?'gelap':'terang');labelTema()});labelTema();
 $('#lihat').addEventListener('click',e=>{const b=e.currentTarget,o=$('#pass').type==='password';$('#pass').type=o?'text':'password';b.setAttribute('aria-pressed',o);b.setAttribute('aria-label',o?'Sembunyikan kata sandi':'Tampilkan kata sandi')});
 $('#out').addEventListener('click',async()=>{await db.auth.signOut();keluarTampilan()});
 /* reservasi kolaborasi, halaqah, dan SOP */
