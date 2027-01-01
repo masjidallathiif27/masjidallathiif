@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "masjid-al-lathiif-admin.*" }], "destination": "/admin.html", "permanent": false }
+  ]
+}
