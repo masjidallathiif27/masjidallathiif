@@ -17,46 +17,73 @@ async function uangJumat(dari,sampai){
  const k=x=>x.pos+(x.nama?' - '+x.nama:'');
  return{sumber:'Hanya transaksi yang sudah disetujui ketua DKM.',saldo:d.pos,masuk:jumlahkan(d.masuk,k),keluar:jumlahkan(d.keluar,k)}}
 
-function pdfJumat({tanggal,khatib:k,teks,info,uang,dari,sampai}){
- const D=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),K=16,R=194,L=R-K;let y=17;
+const muatGambar=async url=>{try{const r=await fetch(url);if(!r.ok)return null;const b=await r.blob();return await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>ok(null);f.readAsDataURL(b)})}catch{return null}};
+const uangRp=n=>(n<0?'-':'')+rp(Math.abs(n));
+
+function pdfJumat({tanggal,khatib:k,teks,info,uang,dari,sampai,catatan,logo,rek,qris,gambarQris}){
+ const D=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),K=14,R=196,L=R-K,H=[33,79,65];let y=14;
  const aman=t=>String(t??'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^\x20-\x7e\xa1-\xff\n]/g,'');
- const huruf=(n,b,c=30)=>{D.setFont('helvetica',b?'bold':'normal');D.setFontSize(n);D.setTextColor(c)},ruang=n=>{if(y+n>283){D.addPage();y=17}};
- const para=(t,n=10,x=K,w=L)=>{huruf(n);for(const b of D.splitTextToSize(aman(t),w)){ruang(5);huruf(n);D.text(b,x,y);y+=n*.46}};
- const judul=t=>{ruang(16);y+=3;huruf(11,true);D.setTextColor(33,79,65);D.text(aman(t).toUpperCase(),K,y);y+=2;D.setDrawColor(33,79,65);D.line(K,y,R,y);y+=5};
- const baris=(a,b,tebal)=>{huruf(9.5,tebal);const s=D.splitTextToSize(aman(a),L-45);ruang(s.length*4.4+1);huruf(9.5,tebal);D.text(s,K,y);D.text(aman(b),R,y,{align:'right'});y+=s.length*4.4+.8};
- huruf(15,true);D.text("LAPORAN JUM'AT",105,y,{align:'center'});y+=6;huruf(11,true);D.text('DKM Masjid Al Lathiif',105,y,{align:'center'});y+=5.5;
- huruf(10);D.text(aman([window.HIJRI(tanggal),tglP(tanggal),'Adzan '+(k?.adzan?.slice(0,5)||window.DZUHUR(tanggal))].filter(Boolean).join('  /  ')),105,y,{align:'center'});y+=5;
- judul('Imam dan Khatib');
- for(const[l,v]of[['Imam dan Khatib',k?.nama||'Menyusul'],['Profil singkat',k?.profil],['Tema khutbah',k?.tema]]){huruf(10);const s=D.splitTextToSize(aman(v||'-'),L-46);ruang(s.length*4.6+1);huruf(10,true);D.text(l,K,y);D.text(':',K+40,y);huruf(10);D.text(s,K+45,y);y+=s.length*4.6+1}
+ const huruf=(n,b,c=30)=>{D.setFont('helvetica',b?'bold':'normal');D.setFontSize(n);D.setTextColor(...[].concat(c))},ruang=n=>{if(y+n>284){D.addPage();y=16}};
+ const para=(t,n=9.5,x=K,w=L,c=30)=>{huruf(n,false,c);for(const b of D.splitTextToSize(aman(t),w)){ruang(5);huruf(n,false,c);D.text(b,x,y);y+=n*.44}};
+ const judul=t=>{ruang(18);y+=2;D.setFillColor(232,241,236);D.rect(K,y-3.6,L,6,'F');huruf(10,true,H);D.text(aman(t).toUpperCase(),K+2,y+.6);y+=7};
+ const baris=(a,b,tebal)=>{huruf(9.5,tebal);const s=D.splitTextToSize(aman(a),L-45);ruang(s.length*4.2+1);huruf(9.5,tebal);D.text(s,K+2,y);D.text(aman(b),R-2,y,{align:'right'});y+=s.length*4.2+.4};
+ /* kepala */
+ if(logo){const p=D.getImageProperties(logo),f=Math.min(26/p.width,18/p.height);D.addImage(logo,'PNG',K,y-4+(18-p.height*f)/2,p.width*f,p.height*f)}
+ huruf(15,true,H);D.text("LAPORAN JUM'AT",105,y+1,{align:'center'});huruf(10.5,true);D.text('DKM Masjid Al Lathiif',105,y+7,{align:'center'});
+ huruf(9.5);D.text(aman(window.HIJRI(tanggal)+'  /  '+tglP(tanggal)+'  /  Adzan '+(k?.adzan?.slice(0,5)||window.DZUHUR(tanggal))+' WIB'),105,y+12.5,{align:'center'});
+ y+=17;D.setDrawColor(...H);D.setLineWidth(.6);D.line(K,y,R,y);D.setLineWidth(.2);y+=5;
+ /* tabel khatib */
+ D.setDrawColor(185);
+ for(const[l,v]of[['IMAM DAN KHATIB',k?.nama||'Menyusul'],['PROFIL SINGKAT',k?.profil],['TEMA KHUTBAH',k?.tema]]){huruf(9.5);const s=D.splitTextToSize(aman(v||'-'),L-50),h=s.length*4.3+3;D.rect(K,y,44,h);D.rect(K+44,y,L-44,h);huruf(9,true);D.text(l,K+2,y+4.6);huruf(9.5,l.startsWith('IMAM'));D.text(s,K+47,y+4.6);y+=h}
+ y+=4;
  if(teks.sebelum){judul('Sebelum melanjutkan informasi');para(teks.sebelum)}
- judul('Laporan Keuangan Bendahara DKM');huruf(9,false,90);D.text(aman('Jumat '+tglP(dari)+' sampai Kamis '+tglP(sampai)),K,y);y+=6;
+ judul('Laporan Keuangan Bendahara DKM');huruf(9,false,90);D.text(aman('Periode Jumat '+tglP(dari)+' sampai Kamis '+tglP(sampai)),K+2,y-1);y+=3.5;
  if(!uang)para('Laporan keuangan pekan ini belum tersedia.');
- else{for(const[t,r]of[['Penerimaan',uang.masuk],['Pengeluaran',uang.keluar]]){baris(t,rp(r.reduce((a,x)=>a+x.total,0)),true);if(!r.length)baris('  Tidak ada transaksi tercatat','');for(const x of r)baris('  '+x.nama,rp(x.total));y+=1.5}
-  if(uang.saldo.length){baris('Saldo per pos (awal pekan -> akhir pekan)','',true);for(const p of uang.saldo)baris('  '+p.judul+': '+rp(p.awal)+' ->',rp(p.akhir))}
-  huruf(8,false,110);ruang(5);D.text(aman(uang.sumber),K,y);y+=3}
- if(teks.ajakan){y+=3;para(teks.ajakan)}
- if(info.length){judul('Pengumuman DKM');for(const a of info){ruang(8);huruf(10,true);D.text(D.splitTextToSize(aman(a.judul),L)[0],K,y);y+=4.8;para(a.isi);y+=2}}
+ else{const jm=r=>r.reduce((a,x)=>a+x.total,0),saldo=f=>uang.saldo.reduce((a,p)=>a+Number(p[f]),0);
+  const kotak=[...(uang.saldo.length?[['Saldo awal',saldo('awal')]]:[]),['Penerimaan',jm(uang.masuk)],['Pengeluaran',jm(uang.keluar)],...(uang.saldo.length?[['Saldo akhir',saldo('akhir')]]:[])],w=L/kotak.length;
+  ruang(16);kotak.forEach(([l,n],i)=>{D.setDrawColor(185);D.rect(K+i*w,y-2,w,12);huruf(8,false,100);D.text(l,K+i*w+w/2,y+2,{align:'center'});huruf(10.5,true,n<0?[180,35,24]:30);D.text(uangRp(n),K+i*w+w/2,y+7.5,{align:'center'})});y+=15;
+  for(const[t,r]of[['Rincian penerimaan',uang.masuk],['Rincian pengeluaran',uang.keluar]]){baris(t,'',true);if(!r.length)baris('Tidak ada transaksi tercatat','-');for(const x of r)baris(x.nama,rp(x.total));y+=1}
+  if(uang.saldo.length>1){baris('Saldo akhir per pos','',true);for(const p of uang.saldo)baris(p.judul,uangRp(p.akhir))}
+  huruf(7.5,false,120);ruang(5);D.text(aman(uang.sumber),K+2,y);y+=3.5}
+ if(catatan){huruf(9);const s=D.splitTextToSize(aman('Catatan bendahara: '+catatan),L-6),h=s.length*4+4;ruang(h+2);D.setFillColor(255,246,214);D.rect(K,y-2,L,h,'F');huruf(9);D.text(s,K+3,y+2.6);y+=h+2}
+ if(teks.ajakan){judul('Ajakan dukung dakwah');para(teks.ajakan);
+  for(const r of rek){ruang(5);y+=.5;para(r.bank+' '+r.nomor+' a.n. '+r.atas_nama+(r.peruntukan?' ('+r.peruntukan+')':''),9.5)}
+  if(gambarQris){ruang(40);D.addImage(gambarQris,gambarQris.startsWith('data:image/png')?'PNG':'JPEG',K+2,y,32,32);huruf(9,true);D.text(aman('QRIS a.n. '+qris.atas_nama),K+38,y+16);y+=35}}
+ if(info.length){judul('Pengumuman DKM');for(const a of info){ruang(8);huruf(9.5,true);D.text(D.splitTextToSize(aman(a.judul),L)[0],K,y);y+=4.4;para(a.isi);y+=1.5}}
  for(const[f,l]of TEKS_J.slice(2))if(teks[f]){judul(l);para(teks[f])}
+ const n=D.getNumberOfPages();if(n>1)for(let i=1;i<=n;i++){D.setPage(i);huruf(8,false,120);D.text('Halaman '+i+' dari '+n,R,291,{align:'right'})}
  return D.output('blob')}
 
-async function terbitJumat(tanggal){
+async function susunJumat(tanggal,catatan){
  const dari=geser(tanggal,-7),sampai=geser(tanggal,-1);
- const[khatib,teks,info,uang]=await Promise.all([q(db.from('khatib').select('*').eq('tanggal',tanggal)),q(db.from('laporan_jumat_teks').select('*')),q(db.from('announcements').select('judul,isi,tanggal').eq('terbit',true).gte('tanggal',dari).lte('tanggal',tanggal).order('tanggal')),uangJumat(dari,sampai).catch(()=>null)]);
- const kurang=[!khatib[0]&&'nama khatib belum diisi',!uang&&'laporan keuangan pekan ini belum tersedia',sampai>hariIni()&&'pekan keuangan belum selesai (sampai Kamis '+tglP(sampai)+')'].filter(Boolean);
- if(kurang.length&&!confirm('Perhatian: '+kurang.join('; ')+'. Tetap buat PDF?'))throw new Error('PDF tidak jadi dibuat');
+ const[khatib,teks,info,uang,rek,qris]=await Promise.all([q(db.from('khatib').select('*').eq('tanggal',tanggal)),q(db.from('laporan_jumat_teks').select('*')),q(db.from('announcements').select('judul,isi,tanggal').eq('terbit',true).gte('tanggal',dari).lte('tanggal',tanggal).order('tanggal')),uangJumat(dari,sampai).catch(()=>null),q(db.from('rekening_donasi').select('*').eq('terbit',true).order('id')),q(db.from('qris_donasi').select('*').eq('terbit',true))]);
+ const kurang=[!khatib[0]&&'nama khatib belum diisi',khatib[0]&&!khatib[0].tema&&'tema khutbah masih kosong',!uang&&'laporan keuangan pekan ini belum tersedia',sampai>=hariIni()&&'pekan keuangan belum selesai (sampai Kamis '+tglP(sampai)+')'].filter(Boolean);
  if(!window.jspdf)await muatPdf();
- const blob=pdfJumat({tanggal,khatib:khatib[0],teks:teks[0]||{},info,uang,dari,sampai});
+ const[logo,gambarQris]=await Promise.all([muatGambar('logo.png'),qris[0]?muatGambar(urlQris(qris[0])):null]);
+ return{kurang,blob:pdfJumat({tanggal,khatib:khatib[0],teks:teks[0]||{},info,uang,dari,sampai,catatan,logo,rek,qris:qris[0],gambarQris})}}
+
+async function pratinjauJumat(tanggal,catatan){
+ const w=window.open('','_blank');
+ try{const{blob,kurang}=await susunJumat(tanggal,catatan),u=URL.createObjectURL(blob);
+  if(w)w.location=u;else el('a',{href:u,download:'Pratinjau-Laporan-Jumat-'+tanggal+'.pdf'}).click();
+  say(kurang.length?'Perhatian: '+kurang.join('; '):'Pratinjau dibuka (belum dibagikan)')}
+ catch(e){w?.close();say('Gagal: '+e.message)}}
+
+async function terbitJumat(tanggal,catatan){
+ const{blob,kurang}=await susunJumat(tanggal,catatan);
+ if(kurang.length&&!confirm('Perhatian: '+kurang.join('; ')+'. Tetap buat PDF?'))throw new Error('PDF tidak jadi dibuat');
  let[r]=await q(db.from('laporan_jumat').select('*').eq('tanggal',tanggal));
  if(!r)[r]=await q(db.from('laporan_jumat').insert({tanggal}).select());
  const{error}=await rakJ().upload(jalurJ(r),blob,{contentType:'application/pdf',cacheControl:'60',upsert:true});
  if(error)throw new Error('PDF belum bisa diunggah ('+error.message+')');
- return q(db.from('laporan_jumat').update({pdf_siap:true,diperbarui:new Date().toISOString()}).eq('tanggal',tanggal).select())}
+ return q(db.from('laporan_jumat').update({pdf_siap:true,catatan:catatan||null,diperbarui:new Date().toISOString()}).eq('tanggal',tanggal).select())}
 
 async function bagianJumat(){
  if(!boleh('ketua','sekretariat','konten','bendahara'))return[];
  const[l,teks]=await Promise.all([semua('laporan_jumat','tanggal'),q(db.from('laporan_jumat_teks').select('*'))]),t=teks[0]||{};muatPdf().catch(()=>{});
- const info=el('p',{class:'mute'}),tampil=v=>{info.textContent=v?window.HIJRI(v)+' · keuangan '+tglP(geser(v,-7))+' sampai '+tglP(geser(v,-1)):''};
- const f=form([field('Tanggal Jumat','tanggal',{type:'date',value:jumatDekat(),oninput:e=>tampil(e.target.value)})],'Buat / perbarui PDF',v=>{if(new Date(v.tanggal+'T00:00Z').getUTCDay()!==5)throw new Error('Tanggal yang dipilih bukan hari Jumat');return terbitJumat(v.tanggal)});tampil(jumatDekat());
+ const info=el('p',{class:'mute'}),isiCatatan=v=>l.find(r=>r.tanggal===v)?.catatan||'',tampil=v=>{info.textContent=v?window.HIJRI(v)+' · keuangan '+tglP(geser(v,-7))+' sampai '+tglP(geser(v,-1)):''};
+ const f=form([field('Tanggal Jumat','tanggal',{type:'date',value:jumatDekat(),oninput:e=>{tampil(e.target.value);e.target.form.elements.catatan.value=isiCatatan(e.target.value)}}),field('Catatan bendahara pekan ini (opsional)','catatan',{area:true,maxlength:600,required:false,value:isiCatatan(jumatDekat()),placeholder:'Misalnya: penerimaan via BSI belum terlaporkan'})],'Buat / perbarui PDF',v=>{if(new Date(v.tanggal+'T00:00Z').getUTCDay()!==5)throw new Error('Tanggal yang dipilih bukan hari Jumat');return terbitJumat(v.tanggal,v.catatan.trim())});tampil(jumatDekat());
+ f.append(btn('Pratinjau',()=>{const v=Object.fromEntries(new FormData(f));if(new Date(v.tanggal+'T00:00Z').getUTCDay()!==5)return say('Tanggal yang dipilih bukan hari Jumat');pratinjauJumat(v.tanggal,v.catatan.trim())}));
  const cabut=r=>confirm('Cabut link laporan ini? Link yang sudah dibagikan tidak bisa dibuka lagi.')&&act(async()=>{await q(rakJ().remove([jalurJ(r)]));return q(db.from('laporan_jumat').update({pdf_siap:false,token:crypto.randomUUID()}).eq('tanggal',r.tanggal).select())});
  return[el('h2',{},"Laporan Pengumuman Jum'at"),el('p',{class:'mute'},"Berisi khatib, pengumuman yang terbit pekan itu, dan laporan keuangan Jumat sampai Kamis. Siapa pun yang punya link bisa membuka PDF. Setelah mengubah data, tekan Buat / perbarui PDF lagi; link-nya tetap sama."),f,info,
   table(['Jumat','Link PDF','Aksi'],l.map(r=>[[tglP(r.tanggal),el('br'),el('span',{class:'mute'},window.HIJRI(r.tanggal))],r.pdf_siap?el('a',{href:tautanJ(r),target:'_blank',rel:'noopener'},'Klik untuk melihat PDF'):'Dicabut',r.pdf_siap?[btn('Salin link',async()=>{try{await navigator.clipboard.writeText(tautanJ(r));say('Link disalin')}catch{prompt('Salin link ini:',tautanJ(r))}}),btn('Kirim WA',()=>window.open('https://wa.me/?text='+encodeURIComponent("Laporan Jum'at "+tglP(r.tanggal)+' / '+window.HIJRI(r.tanggal)+' DKM Masjid Al Lathiif:\n'+tautanJ(r)),'_blank','noopener')),btn('Cabut link',()=>cabut(r))]:'-'])),
