@@ -113,15 +113,39 @@ nav{gap:10px}
 @media(min-width:861px){aside{overflow:hidden}aside nav{flex:1;min-height:0;overflow-y:auto;align-content:start;grid-auto-rows:max-content;margin:0 -4px;padding:0 4px}.kaki{border-top:1px solid var(--line);gap:8px}}
 @media(min-width:861px){#app.ciut{grid-template-columns:minmax(0,1fr)}#app.ciut aside{display:none}#app.ciut .atas{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}}
 @media(max-width:860px){aside .merek{display:flex;padding:8px 8px 12px}aside .merek img{display:none}#ciut{display:none}}
-h3{font-size:13px;color:var(--ink);margin:14px 0 6px}
-.acara{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
-.acara summary{cursor:pointer}.acara summary b{color:var(--ink);font-size:15px;margin-right:8px}
-.maju{display:flex;gap:10px;align-items:center;margin-top:8px}.maju>div{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.maju i{display:block;height:100%;background:#10b981}
-.butir{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
-.butir label{display:flex;gap:10px;align-items:center;flex:1;font-weight:400}.butir label input{width:18px;flex:none}.butir.beres span{text-decoration:line-through;color:var(--mute)}
-.papan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}
-.papan section{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}.papan h3{margin-top:0}
-.tugas{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;gap:6px;justify-items:start}.tugas b{color:var(--ink)}.tugas p{margin:0;white-space:pre-line}.lewat{color:#dc2626;font-weight:600}
+.kartu:has(>.lepas){background:none;border:0;padding:0;box-shadow:none}
+h3{font-size:13px;color:var(--ink);margin:0 0 8px;display:flex;justify-content:space-between}
+.judulan,.angka{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.judulan p{margin:0}.judulan button,.judulan div button{margin-left:6px}
+.blok{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;display:grid;gap:8px}.blok .angka{margin:0}
+.blok.saya{border-color:#10b981}.angka>div>b{font-size:30px;color:var(--ink)}.angka small{display:block}
+.jalur{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.jalur i{display:block;height:100%;background:#10b981}.jalur.merah i{background:#c2603f}
+.petak{display:grid;gap:8px}.petak>div{background:var(--bg);border-radius:8px;padding:8px;text-align:center}.petak small,.petak b{display:block}.petak b{color:var(--ink);font-size:15px}
+.tiga{grid-template-columns:repeat(3,1fr)}.lima{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.lima .s2{background:#f59e0b22}.lima .s3{background:#ef444422}.lima .s4{background:#10b98122}
+label.kecil{display:flex;align-items:center;gap:8px;flex:none}label.kecil select{width:auto}
+label.centang{display:flex;gap:8px;align-items:center;flex:none}label.centang input{width:18px}
+.orang{display:grid;grid-template-columns:minmax(80px,140px) 1fr 62px 52px;gap:10px;align-items:center}.orang.aku{background:#10b98118;border-radius:8px}.orang small{text-align:right}.orang em{display:block;color:#dc2626;font-style:normal}
+.tab{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:8px}.tab button{flex:1;border:0;background:none;white-space:nowrap}.tab button[aria-pressed=true]{background:var(--muda);color:var(--aksen)}
+.cipkat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.cipkat button{border-radius:99px;padding:3px 11px;font-size:12px}.cipkat button[aria-pressed=true]{background:#059669;border-color:#059669;color:#fff}
+.hari{display:flex;justify-content:space-between;margin:12px 0 6px;color:var(--mute)}.hari b{color:var(--ink)}
+.butir{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}.butir>input{width:20px;height:20px;flex:none}
+.butir.beres .teks{text-decoration:line-through;color:var(--mute)}
+button.teks{border:0;background:none;padding:0;text-align:left;color:var(--ink);font-weight:500}button.teks:disabled{opacity:1}
+.tanda{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.tanda .cip{font-size:11px;padding:1px 8px}.lewat{color:#dc2626;font-weight:600;font-size:12px}
+.acara{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}.acara summary{cursor:pointer}.acara summary b{color:var(--ink);margin-right:8px}
+.papan{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:10px;align-items:start;overflow-x:auto;padding-bottom:8px}
+.papan section{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+.tugas{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;display:grid;gap:4px}
+.atasT{display:flex;justify-content:space-between;align-items:center;gap:8px}.tugas .teks{font-size:13px}
+select.pindah{height:26px;padding:0 6px;font-size:12px}
+.avs{display:flex;flex:none}.av{width:20px;height:20px;border-radius:99px;display:grid;place-items:center;font-size:10px;font-weight:600;font-style:normal;color:#fff;background:#64748b;margin-left:-4px}
+.saringT{display:flex;gap:8px;flex-wrap:wrap}
+.fab{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border-radius:99px;background:#059669;border:0;color:#fff;font-size:28px;line-height:1;z-index:6}.fab:hover{background:#047857}
+.kal{display:grid;grid-template-columns:repeat(7,minmax(90px,1fr));gap:4px;min-width:650px;padding:0 20px 12px}.kal>b{text-align:center;font-size:12px;color:var(--mute)}.kal>div{border:1px solid var(--line);border-radius:8px;min-height:84px;padding:4px;display:grid;gap:3px;align-content:start;background:var(--card)}.kal .luar{opacity:.45}.kal .kini{border-color:#10b981}
+.kal button,.garis button{font-size:11px;padding:2px 6px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:100%}.telat{border-color:#dc2626!important}.kal button.beres{text-decoration:line-through;color:var(--mute)}
+.garis{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.garis button{flex:0 0 180px;white-space:normal;border-top:3px solid #10b981}.garis small{display:block;color:var(--mute)}
+dialog.kotak{width:min(680px,calc(100vw - 24px));max-height:88vh;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--teks);padding:18px}dialog.kotak::backdrop{background:#0009}
+.kepala{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+fieldset.pics{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:12px;border:1px solid var(--line);border-radius:8px}fieldset.pics label{display:flex;gap:6px;align-items:center;flex:none}fieldset.pics input{width:18px}
 /* mode malam */
 @media screen{
 :root[data-tema=gelap]{color-scheme:dark;--bg:#0f172a;--card:#131c2e;--ink:#f1f5f9;--teks:#cbd5e1;--mute:#94a3b8;--line:#243049;--tepi:#334155;--hijau:#2f7256;--hijau2:#275f48;--muda:#12352f;--aksen:#34d399}
@@ -166,7 +190,7 @@ h3{font-size:13px;color:var(--ink);margin:14px 0 6px}
 <script>
 const db=supabase.createClient('https://bnxbfnsojlouzxsmckuy.supabase.co','sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr');
 const $=s=>document.querySelector(s);
-const say=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(say.h);say.h=setTimeout(()=>m.style.display='none',5000)};
+const say=t=>{if(t.startsWith('Gagal')&&document.querySelector('dialog[open]'))return alert(t);const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(say.h);say.h=setTimeout(()=>m.style.display='none',5000)};
 /* semua teks dimasukkan sebagai node teks, bukan HTML */
 function el(tag,attrs={},...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k.startsWith('on'))n[k]=v;else if(v!==false&&v!=null)n.setAttribute(k,v===true?'':v)}n.append(...kids.flat().filter(x=>x!=null&&x!==false));return n}
 const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
