@@ -50,7 +50,7 @@ function panelDrive(url,aset,buku){const tertunda=[['aset',aset],['buku',buku]].
    return q(db.from('aset_pengaturan').update({drive_url:u}).eq('id',1).select())}));
  return el('div',{class:'blok'},el('b',{},url?'Foto disimpan di Google Drive (folder "Foto Aset Masjid Al Lathiif")':'Google Drive belum tersambung'),
   !url&&el('p',{class:'mute'},'Sementara itu foto disimpan tertutup di server web, dan bisa dipindahkan ke Drive setelah tersambung.'),
-  url&&tertunda.length>0&&tulisAset()&&btn('Pindahkan '+tertunda.length+' foto ke Google Drive',pindah),atur||(!url&&el('p',{class:'mute'},'Minta ketua DKM atau Super Admin menyambungkannya.')))}
+  url&&tertunda.length>0&&tulisAset()&&btn('Pindahkan '+tertunda.length+' foto ke Google Drive',pindah),atur||(!url&&el('p',{class:'mute'},'Minta ketua pengurus atau Super Admin menyambungkannya.')))}
 
 /* ---------- label ---------- */
 async function cetakLabel(rows,teks){if(!rows.length)return say('Tidak ada data untuk dicetak');

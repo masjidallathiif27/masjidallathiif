@@ -779,7 +779,7 @@ const MITRA=['Markaz Ilmu','Soul Sister'];
 const kolab=()=>ACTS.filter(a=>a.cat==='Kolaborasi');
 const POS=['Operasional rutin','Zakat','Wakaf','Pelayanan jemaah','Bank infaq','Unit usaha wakaf produktif'];
 const ZIS=[['Zakat fitrah','Zakat','zakat'],['Zakat maal','Zakat','zakat'],['Zakat perdagangan','Zakat','zakat'],['Fidyah','Zakat','zakat'],['Infaq','Operasional rutin','operasional'],['Sedekah','Operasional rutin','operasional'],['Operasional Rutin Masjid','Operasional rutin','operasional'],['Wakaf','Wakaf','wakaf'],['Pelayanan Jemaah','Pelayanan jemaah','pelayanan'],['Wakaf Dana Abadi Bank Infaq (Qordul Hasan)','Bank infaq','bank-infaq']];
-const ROLES={'Super Admin':['dash','agenda','ruang','keu','ramadan','itikaf','peserta','param','audit'],'Ketua DKM':['dash','agenda','ruang','keu','ramadan','audit'],'Sekretariat':['dash','agenda','ruang','peserta'],'Bendahara':['dash','keu'],'Panitia Ramadan':['dash','ramadan','itikaf','peserta'],'Admin Konten':['dash','agenda'],'Pengawas':['dash','keu','audit']};
+const ROLES={'Super Admin':['dash','agenda','ruang','keu','ramadan','itikaf','peserta','param','audit'],'Ketua Pengurus':['dash','agenda','ruang','keu','ramadan','audit'],'Sekretariat':['dash','agenda','ruang','peserta'],'Bendahara':['dash','keu'],'Panitia Ramadan':['dash','ramadan','itikaf','peserta'],'Admin Konten':['dash','agenda'],'Pengawas':['dash','keu','audit']};
 const MENU={dash:'Dashboard',agenda:'Kegiatan & publikasi',ruang:'Ploting ruangan',keu:'Keuangan',ramadan:'Tarawih & konsumsi',itikaf:'Check-in itikaf',peserta:'Pendaftar',param:'Parameter kalkulator',audit:'Audit log'};
 const ROOMS=['Ruang utama','Ruang kajian lantai 2','Ruang akhwat','Ruang anak'];
 
@@ -795,12 +795,12 @@ const seed=()=>({
  khatib:Array.from({length:4},(_,i)=>IMAM[(i+2)%5]),
  tx:[
   ['2026-12-01','in','Bank infaq','Kotak infaq Jumat',4850000,'posted','Bendahara','Pengawas'],
-  ['2026-12-02','out','Operasional rutin','Listrik dan air November',2125000,'posted','Bendahara','Ketua DKM'],
-  ['2026-12-03','in','Zakat','Zakat maal jamaah',12500000,'posted','Bendahara','Ketua DKM'],
+  ['2026-12-02','out','Operasional rutin','Listrik dan air November',2125000,'posted','Bendahara','Ketua Pengurus'],
+  ['2026-12-03','in','Zakat','Zakat maal jamaah',12500000,'posted','Bendahara','Ketua Pengurus'],
   ['2026-12-03','in','Wakaf','Wakaf sound system',3000000,'verified','Bendahara',''],
-  ['2026-12-04','in','Pelayanan jemaah','Sedekah konsumsi kajian',1750000,'posted','Bendahara','Ketua DKM'],
-  ['2026-12-04','out','Pelayanan jemaah','Konsumsi Sabtu Subuh Warga',900000,'posted','Bendahara','Ketua DKM'],
-  ['2026-12-05','in','Unit usaha wakaf produktif','Hasil sewa kios wakaf',2400000,'posted','Bendahara','Ketua DKM'],
+  ['2026-12-04','in','Pelayanan jemaah','Sedekah konsumsi kajian',1750000,'posted','Bendahara','Ketua Pengurus'],
+  ['2026-12-04','out','Pelayanan jemaah','Konsumsi Sabtu Subuh Warga',900000,'posted','Bendahara','Ketua Pengurus'],
+  ['2026-12-05','in','Unit usaha wakaf produktif','Hasil sewa kios wakaf',2400000,'posted','Bendahara','Ketua Pengurus'],
   ['2026-12-06','in','Operasional rutin','Transfer jamaah',500000,'draft','Bendahara','']].map((t,i)=>({id:'TX-'+(1001+i),d:t[0],dir:t[1],pos:t[2],ket:t[3],amt:t[4],st:t[5],by:t[6],ap:t[7]})),
  book:[{room:'Ruang akhwat',d:'2026-12-11',s:'13:30',e:'15:00',ket:'Meeting Akhwat',st:'approved'},{room:'Ruang kajian lantai 2',d:'2026-12-10',s:'19:00',e:'21:00',ket:'NDA hari Kamis',st:'pending'}],
  reg:[{ref:'REG-7KQ2M',prog:'NDA KIDZ',name:'Aisyah',wa:'0812xxxx',st:'confirmed'}],
@@ -931,7 +931,7 @@ async function kirimBarang(k){const v=i=>$(i)?.value.trim()||'',n=v('#sdkN'),jn=
 document.addEventListener('click',e=>{const a=e.target.closest('[data-kamp]');if(!a)return;const k=KP.find(x=>x.id===+a.dataset.kamp);if(posKat()!==k.pos){const z=ZIS.find(z=>z[1]===k.pos);if(z){$('#donCat').value=z[0];rekKategori()}}pilihKamp(k.id);if(!$('#p-donasi').hidden){e.preventDefault();$('#donAmt').focus()}});
 function renderCamps(){const h=KP?.length?KP.map(k=>{const pc=Math.floor(k.terkumpul/k.target*100);return`<div style="padding:14px 0;border-top:1px solid var(--line)"><b>${esc(k.nama)}</b>${k.keterangan?`<p class="small mute" style="margin:4px 0 0">${esc(k.keterangan)}</p>`:''}<div class="bar" style="margin:10px 0 6px" role="progressbar" aria-label="${esc(k.nama)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,pc)}"><i style="width:${Math.min(100,pc)}%"></i></div><div class="small">${rp(k.terkumpul)} dari ${rp(k.target)} (${pc}%)</div>${k.selesai?`<div class="small mute">Sampai ${tgl0(k.selesai).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div>`:''}${ZIS.some(z=>z[1]===k.pos)?`<a class="btn ghost" style="margin-top:10px" href="#donasi" data-kamp="${k.id}">Donasi untuk ini</a>`:''}</div>`}):null;
  const kosong=`<p class="small" style="margin-top:12px">${KP?'Belum ada kampanye aktif.':kpMsg}</p>`;
- $('#camps').innerHTML=h?h.slice(0,2).join(''):kosong;$('#camps2').innerHTML=h?h.join('')+'<p class="small mute" style="margin:0">Dana dihitung setelah diverifikasi bendahara dan disetujui ketua DKM.</p>':kosong}
+ $('#camps').innerHTML=h?h.slice(0,2).join(''):kosong;$('#camps2').innerHTML=h?h.join('')+'<p class="small mute" style="margin:0">Dana dihitung setelah diverifikasi bendahara dan disetujui ketua pengurus.</p>':kosong}
 async function muatKamp(){try{KP=await rpc('kampanye_publik')}catch(e){console.warn(e);KP=null;kpMsg='Kampanye belum bisa dimuat. Coba muat ulang halaman.'}renderCamps();pilihKamp(+$('#donKamp').value)}
 $('#fDon').addEventListener('submit',e=>{e.preventDefault();const f=e.target,sk=sdkIni();if(sk!=='Uang')return kirim(f,()=>kirimBarang(sk));const amt=+$('#donAmt').value.replace(/\D/g,'');if(!amt)return toast('Nominal belum diisi.');
  const cat=$('#donCat').value;kirim(f,async()=>{const r=await rpc('donasi',{p_pos:ZIS.find(z=>z[0]===cat)[1],p_kategori:cat==='Sedekah'&&$('#sdkU').value!=='Umum'?'Sedekah uang untuk '+$('#sdkU').value:cat,p_nama:$('#donName').value+(cat==='Sedekah'&&$('#sdkUs').value.trim()?` (${$('#sdkUs').value.trim()})`:''),p_nominal:amt,p_wa:$('#donWa').value,...($('#donKamp').value?{p_kampanye:+$('#donKamp').value}:{})});
@@ -1087,7 +1087,7 @@ async function muatLap(){let web=null;
  try{const r=await fetch('laporan-arsip.json');if(!r.ok)throw new Error(r.status);const ar=await r.json();try{web=await rpc('laporan_keuangan')}catch(e){console.warn(e)}
   LAP=gabungLap(ar,web);$('#lapSaldo').innerHTML=LAP.map(p=>{const z=blnAda(p).at(-1);return`<div class="card"><div class="small mute">${esc(p.judul)}</div><div style="font-size:24px;font-weight:600;font-variant-numeric:tabular-nums">${rp(saldoDi(p,z))}</div><div class="small mute">Saldo per ${blnP(z)}</div></div>`}).join('');
   $('#lapPos').innerHTML=LAP.map(p=>`<option value="${esc(p.pos)}">${esc(p.judul)}</option>`).join('');$('#lapIsi').hidden=false;renderLap();
-  $('#lapKet').textContent='Bersumber dari Laporan Pertanggungjawaban Pengurus DKM 2023–2026; Pos Rutin sudah sampai Desember 2026 mengikuti rekap Keuangan DKM 2026. Sesudahnya dihitung dari transaksi yang sudah diverifikasi bendahara dan disetujui ketua DKM.'+(web?'':' Transaksi terbaru belum bisa dimuat; coba muat ulang halaman.')}
+  $('#lapKet').textContent='Bersumber dari Laporan Pertanggungjawaban Pengurus DKM 2023–2026; Pos Rutin sudah sampai Desember 2026 mengikuti rekap Keuangan DKM 2026. Sesudahnya dihitung dari transaksi yang sudah diverifikasi bendahara dan disetujui ketua pengurus.'+(web?'':' Transaksi terbaru belum bisa dimuat; coba muat ulang halaman.')}
  catch(e){console.warn(e);$('#lapKet').textContent='Laporan belum bisa dimuat. Coba muat ulang halaman.'}
  try{if(!db)throw new Error('offline');const{data,error}=await db.from('zis_ramadan').select('*').eq('terbit',true).order('tahun',{ascending:false});if(error)throw error;renderZis(data)}catch(e){console.warn(e)}}
 function renderAll(){if(typeof renderQurban==='function'&&$('#qGroups'))try{renderQurban()}catch(e){}renderHome();renderChips();renderAgenda();renderProgram();renderRamadan();renderCamps();renderItk()}

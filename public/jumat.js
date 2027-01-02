@@ -15,7 +15,7 @@ async function uangJumat(dari,sampai){
  if(!d&&boleh('bendahara','ketua','pengawas')&&sampai<=hariIni())d=await q(db.rpc('laporan_mingguan_data',{p_dari:dari,p_sampai:sampai}));
  if(!d)return null;
  const k=x=>x.pos+(x.nama?' - '+x.nama:'');
- return{sumber:'Hanya transaksi yang sudah disetujui ketua DKM.',saldo:d.pos,masuk:jumlahkan(d.masuk,k),keluar:jumlahkan(d.keluar,k)}}
+ return{sumber:'Hanya transaksi yang sudah disetujui ketua pengurus.',saldo:d.pos,masuk:jumlahkan(d.masuk,k),keluar:jumlahkan(d.keluar,k)}}
 
 const muatGambar=async url=>{try{const r=await fetch(url);if(!r.ok)return null;const b=await r.blob();return await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>ok(null);f.readAsDataURL(b)})}catch{return null}};
 const uangRp=n=>(n<0?'-':'')+rp(Math.abs(n));

@@ -4,7 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 // dan perannya diberikan lewat tambah_pengurus() atas nama pemanggil supaya tercatat di Riwayat.
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const jawab = (status: number, isi: unknown) => new Response(JSON.stringify(isi), { status, headers: { ...cors, "Content-Type": "application/json" } });
-const PERAN = ["super", "ketua", "sekretariat", "bendahara", "panitia", "konten", "pengawas", "operasional", "bankinfaq"];
+const PERAN = ["super", "ketua", "sekretariat", "bendahara", "imaroh", "riayah", "tatib", "humas", "majelis", "penasehat", "pengawas", "panitia", "konten", "operasional", "bankinfaq"];
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
