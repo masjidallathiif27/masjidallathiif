@@ -1,5 +1,5 @@
 /* Checklist Acara (pra-event, hari H, pasca-event) dan Tugas (Kanban, Kalender, Timeline). Butir checklist ikut tampil di Tugas. */
-const PENULIS_T=['ketua','sekretariat','bendahara','panitia','konten','operasional'],PENGHAPUS_T=['ketua','sekretariat','panitia'];
+const PENULIS_T=['ketua','sekretariat','bendahara','panitia','konten','operasional','tatib','akhwat','ceklis'],PENGHAPUS_T=['ketua','sekretariat','panitia'];
 const KAT=['Administrasi','Logistik','Keuangan','Petugas','Vendor','Konsumsi','Jamaah','Media','Program','Sound & Produksi','Lainnya'];
 const ST=['Not Started','In Progress','Waiting','Issue','Completed'],KOL=['To Do','In Progress','Review','Done'],PRIO=['Tinggi','Sedang','Rendah'];
 const KE_KOL={'Not Started':'To Do','In Progress':'In Progress','Waiting':'Review','Issue':'In Progress','Completed':'Done'},KE_ST={'To Do':'Not Started','In Progress':'In Progress','Review':'Waiting','Done':'Completed'};

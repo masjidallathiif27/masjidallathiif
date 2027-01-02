@@ -4,7 +4,6 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 // dan perannya diberikan lewat tambah_pengurus() atas nama pemanggil supaya tercatat di Riwayat.
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const jawab = (status: number, isi: unknown) => new Response(JSON.stringify(isi), { status, headers: { ...cors, "Content-Type": "application/json" } });
-const PERAN = ["super", "ketua", "sekretariat", "bendahara", "imaroh", "riayah", "tatib", "humas", "akhwat", "majelis", "penasehat", "pengawas", "panitia", "konten", "operasional", "bankinfaq"];
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -22,7 +21,8 @@ Deno.serve(async (req: Request) => {
     const email = String(isi?.email ?? "").trim().toLowerCase(), nama = String(isi?.nama ?? "").trim(), sandi = String(isi?.sandi ?? ""), peran = String(isi?.peran ?? "");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return jawab(400, { galat: "Email tidak benar" });
     if (!nama || nama.length > 100) return jawab(400, { galat: "Isi nama pengurus" });
-    if (!PERAN.includes(peran)) return jawab(400, { galat: "Pilih peran" });
+    const { data: ada } = await pemanggil.from("peran").select("kode").eq("kode", peran).maybeSingle();
+    if (!ada) return jawab(400, { galat: "Pilih peran" });
     if (sandi.length < 10 || sandi.length > 72) return jawab(400, { galat: "Kata sandi minimal 10 karakter" });
 
     const server = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, opsi);
