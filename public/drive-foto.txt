@@ -1,0 +1,47 @@
+/* Penyimpan foto aset Masjid Al Lathiif ke Google Drive.
+   Tempel di script.google.com, lalu Terapkan > Deployment baru > Aplikasi web
+   (Jalankan sebagai: Saya. Yang memiliki akses: Siapa saja).
+   "Siapa saja" aman karena setiap permintaan diperiksa: hanya akun pengurus web admin yang dilayani. */
+const SUPABASE = 'https://bnxbfnsojlouzxsmckuy.supabase.co';
+const KUNCI = 'sb_publishable_6SaXoZKFUV2yOPAt-l5erw_TIRt0YHr';
+const NAMA_FOLDER = 'Foto Aset Masjid Al Lathiif';
+
+function folder_() {
+  const p = PropertiesService.getScriptProperties();
+  const id = p.getProperty('folder');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const f = DriveApp.createFolder(NAMA_FOLDER);
+  p.setProperty('folder', f.getId());
+  return f;
+}
+function akses_(token) {
+  const r = UrlFetchApp.fetch(SUPABASE + '/rest/v1/rpc/akses_aset', {
+    method: 'post', contentType: 'application/json', payload: '{}', muteHttpExceptions: true,
+    headers: { apikey: KUNCI, Authorization: 'Bearer ' + token }
+  });
+  return r.getResponseCode() === 200 ? JSON.parse(r.getContentText()) : 'tidak';
+}
+function jawab_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+function doPost(e) {
+  try {
+    const m = JSON.parse(e.postData.contents);
+    const hak = akses_(String(m.token || ''));
+    if (hak !== 'tulis' && hak !== 'baca') throw new Error('Akun tidak berhak');
+    if (m.aksi === 'cek') return jawab_({ ok: true, folder: folder_().getUrl() });
+    if (m.aksi === 'unggah') {
+      if (hak !== 'tulis') throw new Error('Akun hanya boleh melihat');
+      const nama = String(m.nama || 'foto').replace(/[^\w. -]/g, '_') + '.jpg';
+      const f = folder_().createFile(Utilities.newBlob(Utilities.base64Decode(m.data), 'image/jpeg', nama));
+      return jawab_({ ok: true, id: f.getId() });
+    }
+    if (m.aksi === 'ambil') {
+      const f = DriveApp.getFileById(String(m.id)), induk = f.getParents(), fid = folder_().getId();
+      let boleh = false;
+      while (induk.hasNext()) if (induk.next().getId() === fid) boleh = true;
+      if (!boleh) throw new Error('Berkas di luar folder foto aset');
+      return jawab_({ ok: true, data: Utilities.base64Encode(f.getBlob().getBytes()) });
+    }
+    throw new Error('Perintah tidak dikenal');
+  } catch (x) { return jawab_({ ok: false, pesan: String(x.message || x) }); }
+}

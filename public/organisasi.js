@@ -72,7 +72,7 @@ const terbitPdf=(kunci,susun)=>act(async()=>{const d=await susun(),blob=await pd
  if(!r)[r]=await q(db.from('org_dokumen').insert({kunci,judul:judul.slice(0,200),berkas}).select());
  const{error}=await rakO().upload(jalurO(r),blob,{contentType:'application/pdf',cacheControl:'60',upsert:true});if(error)throw new Error('PDF belum bisa diunggah ('+error.message+')');
  return q(db.from('org_dokumen').update({siap:true,diperbarui:new Date().toISOString()}).eq('kunci',kunci).select())});
-const salin=async u=>{try{await navigator.clipboard.writeText(u);say('Link disalin')}catch{prompt('Salin link ini:',u)}};
+const salin=async(u,pesan='Link disalin')=>{try{await navigator.clipboard.writeText(u);say(pesan)}catch{prompt('Salin teks ini:',u)}};
 const cabut=r=>confirm('Cabut link ini? Yang sudah dibagikan tidak bisa dibuka lagi.')&&act(async()=>{await q(rakO().remove([jalurO(r)]));return q(db.from('org_dokumen').update({siap:false,token:crypto.randomUUID()}).eq('kunci',r.kunci).select())});
 /* tombol PDF untuk satu dokumen */
 function tombolPdf(dok,kunci,susun,label=''){const r=dok.find(x=>x.kunci===kunci),bisa=boleh(...ORG_AWAS);
